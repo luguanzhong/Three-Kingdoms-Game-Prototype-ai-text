@@ -23,6 +23,8 @@ python run_tests.py --fast    # 跑测试，约 11 秒
 
 ---
 
+> **许可**：本项目代码以 MIT 发布（见 [LICENSE](LICENSE)）；仓库内引用的第三方素材（字体、地图）**不在 MIT 范围内**，各自的许可以及官方标准地图为何不入库，见 [THIRD_PARTY.md](THIRD_PARTY.md)。
+
 ## 目录
 
 1. [项目简介](#一项目简介)

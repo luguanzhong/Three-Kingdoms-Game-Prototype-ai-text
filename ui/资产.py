@@ -224,19 +224,34 @@ def 校验台账():
             错误.append(f"{位置}：归属非法「{条.get('归属')}」（应为 {'/'.join(允许归属)}）")
         文件 = 条.get("文件") or ""
         全路径 = os.path.join(根, 文件)
-        if 文件 and not os.path.isfile(全路径):
-            错误.append(f"{位置}：文件不存在 {文件}")
-        elif 文件:
-            if str(条.get("校验", "")).startswith("sha256:"):
-                with open(全路径, "rb") as 文件:
-                    实际 = hashlib.sha256(文件.read()).hexdigest()
+        未入库 = 条.get("入库") is False
+        if 未入库:
+            # 「入库: false」= 这份第三方资产**故意不放进仓库**（目前只有官方标准地图：
+            # 修改后公开传播需重新送审，所以只保存在本机被 gitignore 的 参考地图/ 里）。
+            # 因此不要求文件存在 —— 全新克隆上本来就没有它；但要求：
+            #   ① 路径不得落在 assets/ 之内（否则等于又把它塞回资产目录）
+            #   ② 许可文本仍必须在仓库里（溯源 D 层不能因为"文件不在"就断掉）
+            规范 = 文件.replace("\\", "/")
+            if 规范.startswith(("fonts/", "images/", "audio/", "assets/")):
+                错误.append(f"{位置}：标了「入库: false」，但「文件」仍在资产目录内（{文件}）")
+            elif os.path.isfile(全路径) and str(条.get("校验", "")).startswith("sha256:"):
+                with open(全路径, "rb") as 文件句柄:
+                    实际 = hashlib.sha256(文件句柄.read()).hexdigest()
                 if 实际 != 条["校验"].split(":", 1)[1]:
-                    错误.append(f"{位置}：校验值不一致（文件被改动过？重跑 tools/资产台账.py 填校验值）")
-            许可文件 = 条.get("许可文件")
-            if 许可文件 and not os.path.isfile(os.path.join(根, 许可文件)):
-                错误.append(f"{位置}：许可文本缺失 {许可文件}（第三方资产必须随附许可）")
-            elif not 许可文件 and 条.get("归属") == "第三方":
-                错误.append(f"{位置}：第三方资产必须登记「许可文件」")
+                    错误.append(f"{位置}：本地那份副本校验值不一致（重跑 tools/资产台账.py 填校验值）")
+        elif 文件 and not os.path.isfile(全路径):
+            错误.append(f"{位置}：文件不存在 {文件}")
+        elif 文件 and str(条.get("校验", "")).startswith("sha256:"):
+            with open(全路径, "rb") as 文件句柄:
+                实际 = hashlib.sha256(文件句柄.read()).hexdigest()
+            if 实际 != 条["校验"].split(":", 1)[1]:
+                错误.append(f"{位置}：校验值不一致（文件被改动过？重跑 tools/资产台账.py 填校验值）")
+        # 许可文本与文件在不在**无关**：第三方资产永远要随附许可
+        if 条.get("许可文件"):
+            if not os.path.isfile(os.path.join(根, 条["许可文件"])):
+                错误.append(f"{位置}：许可文本缺失 {条['许可文件']}（第三方资产必须随附许可）")
+        elif 条.get("归属") == "第三方":
+            错误.append(f"{位置}：第三方资产必须登记「许可文件」")
     # 反向检查：磁盘上有资产文件却没登记
     登记过 = {(条.get("文件") or "").replace("/", os.sep) for 条 in 条目们}
     for 子目录 in ("fonts", "images", "audio"):

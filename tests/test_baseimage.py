@@ -47,13 +47,42 @@ class 底图配准(unittest.TestCase):
         self.数据 = 读配准()
 
     def test_图像存在且尺寸一致(self):
-        """换底图后必须重跑工具 —— 否则这里的尺寸对不上，会直接判红。"""
+        """**本机有底图时**必须尺寸一致（换图不重跑配准就该判红）。
+
+        官方底图按政策**不入仓库**（assets/manifest.json 的「入库: false」：
+        修改后公开传播需重新送审），全新克隆上取不到它 —— 此时跳过而不是判红，
+        否则公开仓库的克隆跑不绿。政策本身由 test_底图不得入库 这条断言把关。
+        """
         相对 = self.数据["图像"]
         路径 = os.path.join(夹具.仓库根目录, 相对)
-        self.assertTrue(os.path.isfile(路径), f"配准文件里写的底图不存在：{相对}")
+        if not os.path.isfile(路径):
+            self.skipTest(f"本机没有底图副本（政策：官方底图不入库）：{相对}")
         信息, _, _ = 配准.读PNG块们(路径)
         self.assertEqual([信息["宽"], 信息["高"]], self.数据["图像宽高"],
                          "底图尺寸与配准文件不一致（换了图没重跑配准？）")
+
+    def test_底图不得入库(self):
+        """方案 A 的政策断言：官方底图**不得**放在资产目录里，台账必须标「入库: false」。
+
+        这条替代了"仓库里必须有一张底图"的旧前提 —— 不是放宽，而是换了要守的规矩：
+        · 位图不许再出现在 assets/images/（否则等于又公开一份未送审的修改版地图）
+        · 台账必须留记录（来源/许可/校验值/去向），溯源不能因为"文件不在"就断掉
+        · 必须写明"需重新送审"这一风险与替换路径
+        """
+        图片目录 = os.path.join(夹具.仓库根目录, "assets", "images")
+        位图 = ([名 for 名 in os.listdir(图片目录)
+               if 名.lower().endswith((".png", ".jpg", ".jpeg"))]
+              if os.path.isdir(图片目录) else [])
+        self.assertEqual(位图, [], f"资产目录里不应再放官方底图位图：{位图}")
+        import 资产 as 资产模块
+        台账, _ = 资产模块.载入台账()
+        条 = next((t for t in 台账["资产"] if "地图" in (t.get("名称") or "")), None)
+        self.assertIsNotNone(条, "台账里应保留官方底图的记录（溯源 A/D 层）")
+        self.assertIs(条.get("入库"), False, "官方底图必须标「入库: false」")
+        self.assertIn("参考地图", 条.get("文件") or "", "「文件」应指向本机目录")
+        self.assertTrue(条.get("许可文件"), "仍必须登记许可/使用说明文件")
+        self.assertIn("送审", 条.get("说明") or "", "必须写明需要重新送审这一风险")
+        self.assertIn("替换计划", 条, "必须写清日后怎么换掉它")
 
     def test_投影参数与游戏配置一致(self):
         """配准是按当时的投影算出来的；投影改了就必须重跑，否则两套坐标会对不上。"""

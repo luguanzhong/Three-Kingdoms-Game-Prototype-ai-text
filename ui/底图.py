@@ -30,7 +30,9 @@ import 地图  # noqa: E402  （同目录：投影与配置路径都走它）
 最大缩小 = 60         # n 的上限
 最小倍率 = 1.0 / 最大缩小
 最大倍率 = float(最大放大)
-默认图像 = os.path.join("assets", "images", "标准地图-中国.png")
+# 官方底图不入仓库，默认找本机目录；若有人把它放回 assets/images/，下面也能找到
+默认图像 = os.path.join("参考地图", "标准地图-中国.png")
+备选图像 = (os.path.join("assets", "images", "标准地图-中国.png"),)
 
 
 def 配准路径():
@@ -81,7 +83,14 @@ class 底图图层(object):
         系数 = 数据["像素到世界"]["系数"]
         self.a, self.b, self.c, self.d, self.e, self.f = [float(值) for 值 in 系数]
         相对 = 数据.get("图像") or 默认图像
-        self.图像路径 = 图像路径 or os.path.join(项目根目录(), 相对)
+        if 图像路径:
+            self.图像路径 = 图像路径
+        else:
+            候选 = [相对] + [p for p in 备选图像 if p != 相对]
+            self.图像路径 = next(
+                (os.path.join(项目根目录(), p) for p in 候选
+                 if os.path.isfile(os.path.join(项目根目录(), p))),
+                os.path.join(项目根目录(), 相对))
         self.图像宽, self.图像高 = [int(值) for 值 in 数据["图像宽高"]]
         self.源图 = None
         self.错误 = []

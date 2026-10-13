@@ -54,7 +54,9 @@ class 配准数据(unittest.TestCase):
         根 = tkinter.Tk()                      # PhotoImage 需要一个活着的根窗口
         try:
             图层 = 底图.底图图层(self.数据)
-            self.assertTrue(图层.可用(), f"底图图片没找到：{图层.图像路径}")
+            if not 图层.可用():
+                # 官方底图不入库（政策），全新克隆上取不到 —— 跳过，不判红
+                self.skipTest(f"本机没有底图副本（政策：官方底图不入库）：{图层.图像路径}")
             源 = 图层.取源图()
             self.assertIsNotNone(源, f"底图读不出来：{图层.错误}")
             self.assertEqual((源.width(), 源.height()), (图层.图像宽, 图层.图像高),
@@ -148,10 +150,10 @@ class 画布集成(unittest.TestCase):
         self.根.update()
         self.画布.设显示底图(True)
         self.根.update()
+        if self.画布.底图层 is None or not self.画布.底图层.可用():
+            self.skipTest("本机没有底图副本（政策：官方底图不入库），跳过几何校验")
         项们 = [项 for 项 in self.画布.find_all() if self.画布.type(项) == "image"]
         self.assertEqual(len(项们), 1, f"应恰好有一张底图，实际 {len(项们)}")
-        if not self.画布.底图层.可用():
-            self.skipTest("底图图片缺失，跳过几何校验")
         图层 = self.画布.底图层
         倍率 = 图层.世界每像素() * self.画布.缩放
         m, n, 精确 = 图层.吸附档位(倍率)
@@ -176,6 +178,10 @@ class 画布集成(unittest.TestCase):
         self.assertLess(abs(框[1] - 应锚[1]), 2, f"左上角纵向错位：{框[1]} vs {应锚[1]:.1f}")
 
     def test_底图在最下层(self):
+        # 底图层是懒加载的：先让它载入，再判断本机有没有那张图
+        图层 = self.画布.底图层 or self.画布.载入底图()
+        if 图层 is None or not 图层.可用():
+            self.skipTest("本机没有底图副本（政策：官方底图不入库），无位图可叠")
         self.画布.设显示底图(True)
         self.根.update()
         全部 = self.画布.find_all()

@@ -39,7 +39,8 @@ sys.path.insert(0, os.path.join(根目录, "src"))
 
 import 地图  # noqa: E402  （复用同一套投影与参数读取）
 
-默认底图 = os.path.join(根目录, "assets", "images", "标准地图-中国.png")
+# 官方底图**不入仓库**（见 assets/manifest.json 的「入库: false」），只在本机 参考地图/ 下
+默认底图 = os.path.join(根目录, "参考地图", "标准地图-中国.png")
 输出路径 = os.path.join(根目录, "config", "底图配准.json")
 掩膜缓存 = os.path.join(tempfile.gettempdir(), "蜀汉底图掩膜.bin")
 掩膜元信息 = os.path.join(tempfile.gettempdir(), "蜀汉底图掩膜.json")
@@ -825,7 +826,7 @@ def 主函数():
     解析.add_argument("--写回中央经线", action="store_true",
                       help="把拟合出的中央经线写回 config/投影.json（游戏与配准必须同一个值）")
     解析.add_argument("--采样点", type=int, default=2600)
-    解析.add_argument("--叠加图", default=os.path.join(根目录, "docs", "images", "底图配准核验.png"))
+    解析.add_argument("--叠加图", default=os.path.join(根目录, "参考地图", "底图配准核验.png"))
     命令 = 解析.parse_args()
 
     元, 掩膜 = 取掩膜(命令.底图, 命令.重新解码)
