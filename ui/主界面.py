@@ -158,23 +158,44 @@ class 主窗口(tk.Tk):
             样式.theme_use("clam")
         except tk.TclError:
             pass
+        # 字号一律经 资产.字号() 取，不再写死数字 ——
+        # 否则 theme.json 的「字号」段声明了却不起作用（换皮又得回来改代码）。
         样式.configure(".", background=配色["底"], foreground=配色["主字"],
-                    font=资产.字体("正文", 10))
+                    font=资产.字体("正文", 资产.字号("正文", 10)))
         样式.configure("TFrame", background=配色["底"])
         样式.configure("TLabel", background=配色["底"], foreground=配色["主字"])
-        样式.configure("提示.TLabel", font=资产.字体("标题", 11, True),
+        样式.configure("提示.TLabel", font=资产.字体("标题", 资产.字号("提示", 11), True),
                     foreground=资产.颜色("深字"))
-        样式.configure("次.TLabel", foreground=配色["次字"], font=资产.字体("正文", 9))
-        样式.configure("标题.TLabel", font=资产.字体("标题", 11, True), foreground=资产.颜色("标题字"))
-        样式.configure("数值.TLabel", font=资产.字体("等宽", 11, True))
+        样式.configure("次.TLabel", foreground=配色["次字"],
+                    font=资产.字体("正文", 资产.字号("小字", 9)))
+        样式.configure("标题.TLabel", font=资产.字体("标题", 资产.字号("窗口标题", 11), True),
+                    foreground=资产.颜色("标题字"))
+        样式.configure("数值.TLabel", font=资产.字体("等宽", 资产.字号("数值", 11), True),
+                    foreground=资产.颜色("深字"))
         样式.configure("TLabelframe", background=配色["底"], bordercolor=配色["边"])
         样式.configure("TLabelframe.Label", background=配色["底"], foreground=资产.颜色("小标题字"),
-                    font=资产.字体("标题", 10, True))
+                    font=资产.字体("标题", 资产.字号("面板小标题", 10), True))
         样式.configure("TButton", padding=(6, 5))
-        样式.configure("行动.TButton", font=资产.字体("标题", 10, True), padding=(6, 8))
-        样式.configure("回合.TButton", font=资产.字体("标题", 11, True), padding=(6, 10))
-        样式.configure("Treeview", rowheight=23, fieldbackground=配色["面"])
-        样式.configure("Treeview.Heading", font=资产.字体("标题", 9, True))
+        样式.configure("行动.TButton", font=资产.字体("标题", 资产.字号("正文", 10), True),
+                    padding=(6, 8))
+        # 主操作（结束回合）必须一眼看出是主操作：用主题里的强调色，而不是与次操作同款。
+        样式.configure("回合.TButton", font=资产.字体("标题", 资产.字号("回合按钮", 11), True),
+                    padding=(6, 12), background=资产.颜色("强调按钮底"),
+                    foreground=资产.颜色("强调按钮字"), borderwidth=0)
+        样式.map("回合.TButton",
+                 background=[("pressed", 资产.颜色("强调按钮悬停")),
+                             ("active", 资产.颜色("强调按钮悬停"))],
+                 foreground=[("disabled", 配色["次字"])])
+        # 行高跟着表格字号走：字号调大时行不会被裁掉
+        样式.configure("Treeview", rowheight=资产.字号("表格", 9) + 14,
+                    fieldbackground=配色["面"], background=配色["面"],
+                    foreground=配色["主字"])
+        样式.configure("Treeview.Heading", font=资产.字体("标题", 资产.字号("表格", 9), True),
+                    background=资产.颜色("标题字"), foreground=资产.颜色("强调按钮字"),
+                    relief="flat", padding=(2, 4))
+        样式.map("Treeview.Heading", background=[("active", 配色["边"])])
+        样式.map("Treeview", background=[("selected", 资产.颜色("强调"))],
+                 foreground=[("selected", 资产.颜色("强调按钮字"))])
 
     # ── 菜单栏 ──
     def _建菜单(self):
@@ -236,24 +257,31 @@ class 主窗口(tk.Tk):
         工具 = ttk.Frame(中)
         工具.grid(row=0, column=0, sticky="ew", pady=(0, 4))
         ttk.Label(工具, text="战区地图", style="标题.TLabel").pack(side="left")
-        for 文字, 命令 in (("放大 ＋", lambda: self._地图缩放(1.3)),
-                        ("缩小 －", lambda: self._地图缩放(1 / 1.3)),
-                        ("适应全图", lambda: self._地图动作("适应全图")),
-                        ("居中战场", lambda: self._地图动作("居中战场"))):
-            ttk.Button(工具, text=文字, width=9, command=命令).pack(side="right", padx=2)
+        self.地图提示 = ttk.Label(工具, text="", style="次.TLabel")
+        self.地图提示.pack(side="left", padx=(10, 0))
+
+        # 右侧控件统一放进一个容器、内部从左到右排。
+        # 原先全部直接 pack(side="right")，Tk 会把后 pack 的放到更左边，
+        # 于是显示顺序与书写顺序完全相反（读作「底图→骨架→居中→适应→缩小→放大」），很别扭。
+        右侧 = ttk.Frame(工具)
+        右侧.pack(side="right")
+        # 官方底图开关（默认关闭：关闭时缩放与绘制行为与以前完全一致）
+        self.底图开关 = tk.BooleanVar(value=False)
+        ttk.Checkbutton(右侧, text="官方底图", variable=self.底图开关,
+                       command=self._切换底图).pack(side="left", padx=(0, 8))
         # 郡界骨架开关（骨架是几何推断，必须能一眼关掉、也要能一眼看出它是骨架）
         self.骨架开关 = tk.BooleanVar(value=True)
         self.粗骨架开关 = tk.BooleanVar(value=False)
-        ttk.Checkbutton(工具, text="郡界骨架", variable=self.骨架开关,
-                       command=self._切换骨架).pack(side="right", padx=(8, 0))
-        ttk.Checkbutton(工具, text="含仅治所（虚线·更不可信）", variable=self.粗骨架开关,
-                       command=self._切换骨架).pack(side="right", padx=(8, 0))
-        # 官方底图开关（默认关闭：关闭时缩放与绘制行为与以前完全一致）
-        self.底图开关 = tk.BooleanVar(value=False)
-        ttk.Checkbutton(工具, text="官方底图", variable=self.底图开关,
-                       command=self._切换底图).pack(side="right", padx=(8, 0))
-        self.地图提示 = ttk.Label(工具, text="", style="次.TLabel")
-        self.地图提示.pack(side="left", padx=(10, 0))
+        ttk.Checkbutton(右侧, text="郡界骨架", variable=self.骨架开关,
+                       command=self._切换骨架).pack(side="left", padx=(0, 8))
+        ttk.Checkbutton(右侧, text="含仅治所（虚线·更不可信）", variable=self.粗骨架开关,
+                       command=self._切换骨架).pack(side="left", padx=(0, 16))
+        # 地图动作按「先粗后细、先 − 后 ＋」的自然顺序排列
+        for 文字, 命令 in (("居中战场", lambda: self._地图动作("居中战场")),
+                        ("适应全图", lambda: self._地图动作("适应全图")),
+                        ("缩小 －", lambda: self._地图缩放(1 / 1.3)),
+                        ("放大 ＋", lambda: self._地图缩放(1.3))):
+            ttk.Button(右侧, text=文字, width=9, command=命令).pack(side="left", padx=2)
 
         if self.地图数据 is None:
             框 = ttk.LabelFrame(中, text=" 战区地图 ", padding=10)
@@ -358,6 +386,8 @@ class 主窗口(tk.Tk):
         表.tag_configure("殁", foreground=资产.颜色("已殁灰"))
         表.tag_configure("俘", foreground=资产.颜色("危险"))
         表.tag_configure("伤", foreground=资产.颜色("重伤橙"))
+        # 斑马纹只改背景，与上面三个只改前景的状态色互不冲突（Tk 会应用全部匹配的 tag）
+        表.tag_configure("斑马", background=资产.颜色("行底斑马"))
         return 表
 
     def _建行动面板(self, 父):
@@ -728,9 +758,16 @@ class 主窗口(tk.Tk):
         窗口.geometry(f"+{max(x, 0)}+{max(y, 0)}")
 
     def _填表(self, 表, 行们):
+        """填表。奇偶行交替底色（斑马纹）：6 列 9pt 的表格靠底色更易横向对读。
+        状态色 tag 只改前景、斑马纹只改背景，同时挂上不冲突。"""
         表.delete(*表.get_children())
-        for 行 in 行们:
-            表.insert("", "end", values=行[:-1], tags=(行[-1],) if 行[-1] else ())
+        for 序号, 行 in enumerate(行们):
+            标签 = []
+            if 行[-1]:
+                标签.append(行[-1])          # 状态色优先，避免被斑马纹覆盖
+            if 序号 % 2:
+                标签.append("斑马")
+            表.insert("", "end", values=行[:-1], tags=tuple(标签))
 
     def 刷新槽位(self):
         for 项 in self.会话.槽位概览():
