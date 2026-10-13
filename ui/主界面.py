@@ -145,6 +145,10 @@ class 主窗口(tk.Tk):
         self.自动演示中 = False
         self.地图数据, self.地图错误 = 地图.载入地图数据()
         self.骨架数据, self.骨架错误 = 地图.载入郡界骨架()
+        # CHGIS 考证边界（可选层）：与骨架并列，读不到就置灰，绝不影响其他功能
+        self.考证数据, self.考证问题 = 地图.载入chgis边界()
+        # 第三层：推定边界（1820 府界归三国郡）—— 明确是推定，与考证层分开
+        self.推定数据, self.推定问题 = 地图.载入推定边界()
         self.图谱 = None
         self._建样式()
         self._建菜单()
@@ -276,6 +280,28 @@ class 主窗口(tk.Tk):
                        command=self._切换骨架).pack(side="left", padx=(0, 8))
         ttk.Checkbutton(右侧, text="含仅治所（虚线·更不可信）", variable=self.粗骨架开关,
                        command=self._切换骨架).pack(side="left", padx=(0, 16))
+        # 三个独立图层开关（州界 / 郡界 / 推定层）：
+        #   · 骨架＝几何推断（各州自色）· 考证＝CHGIS 数字化（统一青灰实线）· 推定＝1820 府界（赭色点划线）
+        #   · 州界与郡界是**两个独立图层**：郡界带填充，若把州界画在下面会被整层盖住，
+        #     所以同开时州界绘制在郡界之上（见 地图.py 的 _画考证州）。
+        self.考证州开关 = tk.BooleanVar(value=False)
+        self.考证郡开关 = tk.BooleanVar(value=False)
+        self.推定开关 = tk.BooleanVar(value=False)
+        self.考证州控件 = ttk.Checkbutton(右侧, text="考证州界", variable=self.考证州开关,
+                                      command=self._切换考证)
+        self.考证郡控件 = ttk.Checkbutton(右侧, text="考证郡界", variable=self.考证郡开关,
+                                      command=self._切换考证)
+        self.推定控件 = ttk.Checkbutton(右侧, text="推定边界(1820)", variable=self.推定开关,
+                                    command=self._切换推定)
+        for 控件 in (self.考证州控件, self.考证郡控件):
+            控件.pack(side="left", padx=(0, 6))
+        self.推定控件.pack(side="left", padx=(0, 16))
+        # 参考地图/ 不入库、也不进 exe —— 找不到是正常情况：各自独立置灰，互不影响
+        if self.考证数据 is None:
+            self.考证州控件.state(["disabled"])
+            self.考证郡控件.state(["disabled"])
+        if self.推定数据 is None:
+            self.推定控件.state(["disabled"])
         # 地图动作按「先粗后细、先 − 后 ＋」的自然顺序排列
         for 文字, 命令 in (("居中战场", lambda: self._地图动作("居中战场")),
                         ("适应全图", lambda: self._地图动作("适应全图")),
@@ -291,12 +317,20 @@ class 主窗口(tk.Tk):
                      style="次.TLabel", justify="left").pack(anchor="w")
         else:
             self.图谱 = 地图.地图画布(中, self.地图数据, 城池回调=self.城池被点击,
-                                骨架数据=self.骨架数据)
+                                骨架数据=self.骨架数据, 考证数据=self.考证数据,
+                                推定数据=self.推定数据)
             self.图谱.grid(row=1, column=0, sticky="nsew")
             有依据 = len(self.图谱.骨架郡们(False)) if self.骨架数据 else 0
             提示 = f"郡界骨架：{有依据} 郡（有属县依据）· 悬停可看古今对照"
             if self.骨架数据 is None:
                 提示 = "（郡界骨架未载入；" + (self.骨架错误[0] if self.骨架错误 else "") + "）"
+            if self.考证数据 is None:
+                提示 += "　｜　考证边界不可用"
+            else:
+                统 = self.考证数据["统计"]
+                提示 += f"　｜　考证 {统['州数']} 州 {统['郡数']} 郡"
+            if self.推定数据 is not None:
+                提示 += f"　｜　推定 {self.推定数据['统计']['郡数']} 郡"
             self.地图提示.configure(text=提示)
 
         self.书 = ttk.Notebook(中, height=176)
@@ -639,6 +673,41 @@ class 主窗口(tk.Tk):
         self._设状态(self.图谱.底图状态() + 额外)
         if self.图谱.底图问题:
             self._设状态(self.图谱.底图状态() + "；提示：" + self.图谱.底图问题[0])
+
+    def _切换考证(self):
+        """开关考证州界／郡界。两者独立；不可用时给出原因（不弹错、不崩）。"""
+        if self.图谱 is None:
+            return
+        if self.考证数据 is None:
+            self.考证州开关.set(False)
+            self.考证郡开关.set(False)
+            self.图谱.设显示考证州(False)
+            self.图谱.设显示考证郡(False)
+            if self.考证州开关.get() or self.考证郡开关.get():
+                self._设状态("考证边界不可用："
+                          + ("；".join(self.考证问题[:1]) or "参考地图/ 未提供"))
+            return
+        self.图谱.设显示考证州(self.考证州开关.get())
+        self.图谱.设显示考证郡(self.考证郡开关.get())
+        开着 = self.考证州开关.get() or self.考证郡开关.get()
+        self._设状态(self.图谱.考证状态()
+                  + ("　—— 留白处＝CHGIS 无数据，不是「无主」" if 开着 else ""))
+
+    def _切换推定(self):
+        """开关推定层（1820 府界归三国郡）。"""
+        if self.图谱 is None:
+            return
+        if self.推定开关.get() and self.推定数据 is None:
+            self.推定开关.set(False)
+            self.图谱.设显示推定(False)
+            self._设状态("推定边界不可用：" + ("；".join(self.推定问题[:1]) or "参考地图/ 未提供"))
+            return
+        self.图谱.设显示推定(self.推定开关.get())
+        if self.推定开关.get():
+            self._设状态(self.图谱.推定状态()
+                      + "　—— 名称与归属为最近邻推得、边界沿用 1820 走向，仅供参照")
+        else:
+            self._设状态("推定边界（1820府界）：关闭")
 
     def 城池被点击(self, 城名):
         """在地图上点了某座城：弹出详情，并可直接发起与该城相关的行动。
