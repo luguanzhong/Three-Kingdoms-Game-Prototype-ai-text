@@ -287,6 +287,39 @@ def 载入chgis边界(路径=None):
     return 考证边界.载入(路径)
 
 
+def 载入地形边界(路径=None):
+    """读取 CHGIS 之外的第二层"推断"—— `config/地形推断边界.json`（地形推断边界）。
+
+    这一层由 tools/地形边界生成.py 生成：用 SRTM/ETOPO1 高程 + HydroRIVERS 水系，
+    按「最小成本路径」划分（边界沿河谷与山脊走）。**它是地形推断，不是考证边界**，
+    数据自带「警告」字段与逐郡「待考据」标记，界面必须照此标注。
+
+    与另外两层的关系（叠放次序：考证在最上、地形推断居中、骨架最下）：
+      · Voronoi 骨架 = 郡治点位切泰森多边形，边界是直线段（最粗，最下）
+      · 地形推断   = 本篇，边界沿山川（居中）
+      · CHGIS 考证 = 数字化多边形（最有据，最上）
+
+    文件缺失时返回 (None, 说明)，开关置灰、不报错。
+    """
+    路径 = 路径 or os.path.join(配置路径("map.json").rsplit(os.sep, 1)[0],
+                              "地形推断边界.json")
+    if not os.path.isfile(路径):
+        return None, [f"还没有地形推断边界数据（{os.path.relpath(路径)}）；"
+                     f"跑一次 python tools/地形边界生成.py 就会生成"]
+    try:
+        with open(路径, encoding="utf-8") as 文件:
+            数据 = json.load(文件)
+    except (OSError, json.JSONDecodeError) as 异常:
+        return None, [f"地形推断边界数据读不了：{异常!r}"]
+    条们 = 数据.get("郡")
+    if not isinstance(条们, list) or not 条们:
+        return None, ["地形推断边界数据里没有「郡」列表"]
+    问题 = []
+    if not 数据.get("警告"):
+        问题.append("地形推断边界数据缺少「警告」字段（应为「地形推断，非考证」）")
+    return 数据, 问题
+
+
 def 载入推定边界(路径=None):
     """读取第三层「推定边界（1820 府界归三国郡）」。返回 (数据, 问题列表)。
 
@@ -308,13 +341,14 @@ class 地图画布(tk.Canvas):
     骨架明细门槛 = 2                                            # 点位数 ≥ 此值才算"有属县依据"的郡
 
     def __init__(self, 父窗口, 数据, 城池回调=None, 骨架数据=None, 考证数据=None,
-                 推定数据=None, **关键字):
+                 推定数据=None, 地形数据=None, **关键字):
         super().__init__(父窗口, background=配色["海"], highlightthickness=0,
                        cursor="fleur", **关键字)
         self.数据 = 数据
         self.骨架 = 骨架数据
         self.考证 = 考证数据          # CHGIS 考证边界（州/郡两个子层，各自开关）
-        self.推定 = 推定数据          # 推定边界（1820 府界归三国郡，第三层）
+        self.推定 = 推定数据          # 推定边界（1820 府界归三国郡）
+        self.地形 = 地形数据          # 地形推断边界（SRTM/ETOPO1 + HydroRIVERS）
         self.城池回调 = 城池回调
         self.缩放 = 1.0
         self.偏移x = 0.0
@@ -328,6 +362,7 @@ class 地图画布(tk.Canvas):
         self.显示考证州 = False       # CHGIS 考证·州界（默认关闭）
         self.显示考证郡 = False       # CHGIS 考证·郡界（默认关闭）
         self.显示推定 = False         # 推定边界（默认关闭）
+        self.显示地形 = False         # 地形推断边界（默认关闭）
         # ── 官方底图（默认关闭：关闭时缩放、绘制、命中判定与以前完全一致）──
         self.显示底图 = False
         self.底图层 = None            # ui/底图.py 的 底图图层
@@ -372,6 +407,23 @@ class 地图画布(tk.Canvas):
         """开关推定层（1820 府界归三国郡）。"""
         self.显示推定 = bool(显示)
         self.重绘()
+
+    def 设显示地形(self, 显示):
+        """开关地形推断边界层。关掉后画布上不留任何地形推断元素。"""
+        self.显示地形 = bool(显示)
+        self.重绘()
+
+    def 地形状态(self):
+        """状态栏用：必须把「推断」性质与数据来源一起说清楚。"""
+        if not self.显示地形:
+            return "地形推断边界：关闭"
+        if not self.地形:
+            return "地形推断边界：不可用（还没有 config/地形推断边界.json）"
+        统 = self.地形.get("统计") or {}
+        来源 = self.地形.get("来源") or {}
+        return (f"地形推断边界：{统.get('郡数', '?')} 郡 / {统.get('总点数', '?')} 点"
+              f"（{来源.get('DEM', '高程来源?')} + {来源.get('水系', '水系来源?')}）"
+              f"　—— 地形推断，非考证")
 
     # 兼容旧调用（早期版本只有一个考证总开关）：等价于州、郡一起开关
     def 设显示考证(self, 显示):
@@ -563,7 +615,8 @@ class 地图画布(tk.Canvas):
         self._画底图()
         self._画州域()
         self._画州名()
-        self._画郡界()          # 骨架（几何推断）
+        self._画郡界()          # 骨架（几何推断）—— 最下层
+        self._画地形推断()      # 地形推断（中层）
         self._画推定()          # 推定层（1820 府界）—— 在最下，避免压住有据可查的两层
         self._画考证郡()        # 考证·郡界（实线＋统一青灰填充）
         self._画考证州()        # 考证·州界（**画在郡界之上**，否则会被郡界整体盖住）
@@ -596,6 +649,27 @@ class 地图画布(tk.Canvas):
                                     width=1.4 if 有依据 else 0.8,
                                     dash=() if 有依据 else (4, 4),
                                     tags=("地图", "郡界"))
+
+    def _画地形推断(self):
+        """地形推断边界（SRTM/ETOPO1 高程 + HydroRIVERS 水系，按最小成本路径划分）。
+
+        风格三条轴与另两层区分开：
+          骨架＝各州自色淡填充＋虚线；**地形推断＝暖褐色填充＋实线**；考证＝青灰＋实线。
+        **待考据的郡用虚线描边** —— 项目里"虚线=不可信"是既定语汇（骨架层就靠它区分），
+        所以低锚点密度、无可比对权威数据的郡一眼就能看出来。
+        """
+        if not self.显示地形 or not self.地形:
+            return
+        填充 = 混合(配色["陆"], 资产.地图颜色("地形填充"), 0.30)
+        边色 = 资产.地图颜色("地形边")
+        for 条 in self.地形.get("郡") or []:
+            点列表 = 条.get("环") or []
+            if len(点列表) < 3:
+                continue
+            self.create_polygon(self._点列表到屏幕(点列表), fill=填充,
+                                outline=边色, width=1.2,
+                                dash=(6, 3) if 条.get("待考据") else (),
+                                tags=("地图", "地形", f"地形_{条.get('郡', '')}"))
 
     def _画考证州(self):
         """考证·州界：**实线、不填充**，且画在郡界之上 —— 否则会被带填充的郡界整层盖住。
@@ -1049,6 +1123,14 @@ class 地图画布(tk.Canvas):
             湖泊 = len([t for t in self.数据["水系"] if t.get("类型") == "湖泊"])
             行们.append((f"河流 {河流} 段 · 湖泊 {湖泊} 个（Natural Earth 公有领域）"
                         f"　—— 现代地理参照，非三国时期水系", 资产.地图颜色("水系主")))
+        if self.地形 and self.显示地形:
+            统 = self.地形.get("统计") or {}
+            来源 = self.地形.get("来源") or {}
+            DEM = "SRTM+ETOPO1" if "ETOPO1" in str(来源.get("DEM", "")) else "SRTM"
+            水系 = "HydroRIVERS" if "HydroRIVERS" in str(来源.get("水系", "")) else "Natural Earth"
+            行们.append((f"地形推断边界：{统.get('郡数', '?')} 郡（{DEM} 高程 · {水系} 水系）"
+                        f"　—— 地形推断，非考证；虚线郡＝待考据/低锚点密度，仅供参照",
+                        资产.地图颜色("地形边")))
         if self.推定 and self.显示推定:
             统 = self.推定["统计"]
             行们.append((f"推定边界（1820府界归三国郡·点划线）：{统['郡数']} 郡"

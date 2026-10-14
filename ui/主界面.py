@@ -149,6 +149,8 @@ class 主窗口(tk.Tk):
         self.考证数据, self.考证问题 = 地图.载入chgis边界()
         # 第三层：推定边界（1820 府界归三国郡）—— 明确是推定，与考证层分开
         self.推定数据, self.推定问题 = 地图.载入推定边界()
+        # 地形推断边界（SRTM/ETOPO1 + HydroRIVERS）—— 与骨架、考证并列的独立层
+        self.地形数据, self.地形问题 = 地图.载入地形边界()
         self.图谱 = None
         self._建样式()
         self._建菜单()
@@ -293,15 +295,21 @@ class 主窗口(tk.Tk):
                                       command=self._切换考证)
         self.推定控件 = ttk.Checkbutton(右侧, text="推定边界(1820)", variable=self.推定开关,
                                     command=self._切换推定)
+        self.地形开关 = tk.BooleanVar(value=False)
+        self.地形控件 = ttk.Checkbutton(右侧, text="地形推断边界", variable=self.地形开关,
+                                    command=self._切换地形)
         for 控件 in (self.考证州控件, self.考证郡控件):
             控件.pack(side="left", padx=(0, 6))
-        self.推定控件.pack(side="left", padx=(0, 16))
+        self.推定控件.pack(side="left", padx=(0, 6))
+        self.地形控件.pack(side="left", padx=(0, 16))
         # 参考地图/ 不入库、也不进 exe —— 找不到是正常情况：各自独立置灰，互不影响
         if self.考证数据 is None:
             self.考证州控件.state(["disabled"])
             self.考证郡控件.state(["disabled"])
         if self.推定数据 is None:
             self.推定控件.state(["disabled"])
+        if self.地形数据 is None:
+            self.地形控件.state(["disabled"])
         # 地图动作按「先粗后细、先 − 后 ＋」的自然顺序排列
         for 文字, 命令 in (("居中战场", lambda: self._地图动作("居中战场")),
                         ("适应全图", lambda: self._地图动作("适应全图")),
@@ -318,7 +326,7 @@ class 主窗口(tk.Tk):
         else:
             self.图谱 = 地图.地图画布(中, self.地图数据, 城池回调=self.城池被点击,
                                 骨架数据=self.骨架数据, 考证数据=self.考证数据,
-                                推定数据=self.推定数据)
+                                推定数据=self.推定数据, 地形数据=self.地形数据)
             self.图谱.grid(row=1, column=0, sticky="nsew")
             有依据 = len(self.图谱.骨架郡们(False)) if self.骨架数据 else 0
             提示 = f"郡界骨架：{有依据} 郡（有属县依据）· 悬停可看古今对照"
@@ -331,6 +339,8 @@ class 主窗口(tk.Tk):
                 提示 += f"　｜　考证 {统['州数']} 州 {统['郡数']} 郡"
             if self.推定数据 is not None:
                 提示 += f"　｜　推定 {self.推定数据['统计']['郡数']} 郡"
+            if self.地形数据 is not None:
+                提示 += f"　｜　地形推断 {self.地形数据['统计']['郡数']} 郡"
             self.地图提示.configure(text=提示)
 
         self.书 = ttk.Notebook(中, height=176)
@@ -692,6 +702,20 @@ class 主窗口(tk.Tk):
         开着 = self.考证州开关.get() or self.考证郡开关.get()
         self._设状态(self.图谱.考证状态()
                   + ("　—— 留白处＝CHGIS 无数据，不是「无主」" if 开着 else ""))
+
+    def _切换地形(self):
+        """开关地形推断边界层。不可用时给出原因（不弹错、不崩）。"""
+        if self.图谱 is None:
+            return
+        if self.地形开关.get() and self.地形数据 is None:
+            self.地形开关.set(False)
+            self.图谱.设显示地形(False)
+            self._设状态("地形推断边界不可用："
+                      + ("；".join(self.地形问题[:1]) or "数据文件不存在"))
+            return
+        self.图谱.设显示地形(self.地形开关.get())
+        self._设状态(self.图谱.地形状态()
+                  if self.地形开关.get() else "地形推断边界：关闭")
 
     def _切换推定(self):
         """开关推定层（1820 府界归三国郡）。"""

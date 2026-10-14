@@ -17,9 +17,9 @@ import unittest
     "引擎": ("test_rules", "test_boundaries", "test_endings", "test_architecture", "test_legacy_suite"),
     "数值": ("test_boundaries",),
     "地理": ("test_map", "test_tracing", "test_baseimage", "test_basemap", "test_projection",
-           "test_chgis", "test_outline"),
+           "test_chgis", "test_outline", "test_terrain"),
     "美术": ("test_assets", "test_baseimage", "test_basemap", "test_outline"),
-    "界面": ("test_gui_facade", "test_map", "test_assets", "test_basemap", "test_chgis"),
+    "界面": ("test_gui_facade", "test_map", "test_assets", "test_basemap", "test_chgis", "test_terrain"),
     "文案": (),          # 尚未抽离，暂无专属用例
     "测试": ("test_architecture",),
     "文档": (),
