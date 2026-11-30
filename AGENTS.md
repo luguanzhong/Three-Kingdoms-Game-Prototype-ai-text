@@ -70,7 +70,7 @@ E:\Python\python.exe tools\检查打包.py              # exe 是否过期
 - 分支 `main`；远程 `https://github.com/luguanzhong/Three-Kingdoms-Game-Prototype-ai-text.git`
 - **提交信息用 `git commit -F 文件`**（中文 `-m` 会失败）
 - **未经用户明确授权：不得 push / reset / clean / 强制 checkout / 删历史 / 擅自提交未完成的开发内容**
-- 当前状态：HEAD `2f86029be3b5`，领先 origin `11` 个提交，工作区 干净（本次盘点新增的 AGENTS.md 与 docs/工程管理/ 尚未提交）
+- 当前状态：HEAD `2f86029be3b5`，领先 origin `11` 个提交，工作区 干净（本轮的盘点文档已提交为 `9d449e9`，但**未推送**）
 
 ## 9. 资产管理规范
 
