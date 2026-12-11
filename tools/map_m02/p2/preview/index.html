@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>荆楚与汉中 · M0.2-P2 地形工作台</title><link rel="stylesheet" href="view.css">
+<script src="view.js" defer></script><script src="A.js" defer></script><script src="B.js" defer></script>
+</head><body><header><div><p>《九州经略》 · M0.2-P2</p><h1>高程、地形与水系</h1><p>Copernicus GLO-30 · EGM2008 · 现代地形试点</p></div>
+<nav aria-label="试点区"><button id="a" aria-pressed="true">荆楚—洞庭湖</button><button id="b" aria-pressed="false">汉中—秦岭</button><button id="home">回到全景</button><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button></nav></header>
+<main><section class="map"><canvas id="canvas" aria-label="地形地图，滚轮缩放，拖动平移"></canvas><footer><span id="coordinates">滚轮缩放 · 拖动平移</span><span id="status" role="status">读取本地地形</span></footer></section>
+<aside><section><h2 id="zone-title">荆楚—洞庭湖</h2><label><input type="checkbox" id="rivers" checked> 模型河线</label><label><input type="checkbox" id="reviews" checked> 优先复核点</label>
+<dl><div><dt>深蓝线</dt><dd>候选河网</dd></div><div><dt>红色标记</dt><dd>高程关系待核</dd></div></dl></section>
+<section class="links"><h2>地形图件</h2><a id="terrain" href="A-terrain.png">坡度与候选地形</a><a id="review" href="A-review.png">复核位置截图</a><a href="../P2工作台.qgs">QGIS 工作台</a></section></aside></main></body></html>

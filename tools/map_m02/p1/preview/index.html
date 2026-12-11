@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>荆楚水系试点 · M0.2-P1</title>
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview.js" defer></script>
+  <script src="tiles/index.js" defer></script>
+</head>
+<body>
+  <header class="banner">
+    <div>
+      <p class="project">《九州经略》 · M0.2-P1</p>
+      <h1>荆楚自然水系</h1>
+      <p class="subline">现代地理候选 · FAO AQUASTAT 河网与 ESA 常年水体</p>
+    </div>
+    <nav aria-label="地图视角">
+      <button id="home" type="button">试点全景</button>
+      <button id="lake" type="button">洞庭湖区</button>
+      <button id="frame-in" type="button" aria-label="放大">＋</button>
+      <button id="frame-out" type="button" aria-label="缩小">−</button>
+    </nav>
+  </header>
+  <main>
+    <section class="map-frame" aria-label="水系地图">
+      <canvas id="map" aria-label="水系地图，滚轮缩放，拖动平移，单击查询"></canvas>
+      <div class="map-foot"><span id="position">滚轮缩放 · 拖动平移 · 单击查询</span><span id="status" role="status">读取图块</span></div>
+    </section>
+    <aside aria-label="图层与地物查询">
+      <section class="card">
+        <h2>图层</h2>
+        <label><input type="checkbox" value="surfaces" checked><b class="dot water"></b>常年水体面</label>
+        <label><input type="checkbox" value="rivers" checked><b class="dot river"></b>候选河网</label>
+        <label><input type="checkbox" value="classic_lines"><b class="dot old"></b>R1 河线</label>
+        <label><input type="checkbox" value="classic_lakes"><b class="dot old"></b>R1 湖面</label>
+        <label><input type="checkbox" value="questions" checked><b class="dot question"></b>待核位置</label>
+      </section>
+      <section class="card query">
+        <h2>地物查询</h2>
+        <p id="details" aria-live="polite">单击水面、河线或待核位置查看来源。</p>
+      </section>
+      <p class="source">FAO AQUASTAT，2026 · HydroRIVERS / SRTM 数据谱系。ESA WorldCover 2021 v200 © ESA WorldCover 项目。数据提取与显示规则见 <a href="../数据来源与许可台账.md">数据台账</a>。</p>
+    </aside>
+  </main>
+</body>
+</html>
