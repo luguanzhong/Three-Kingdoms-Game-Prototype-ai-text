@@ -1,7 +1,7 @@
 # 11 Agent 协作与交接规范
 
 > 本 Agent（DeepSeek Harness 上的 Agent）与 **OpenAI Codex** 交替在
-> `C:\Users\20874\Desktop\三国test` 工作。ChatGPT 负责项目管理与提示词。
+> 由 `AGENTS.md` 确认的正式工程根目录工作。ChatGPT 负责项目管理与提示词。
 
 ## 铁律
 
