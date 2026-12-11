@@ -1,0 +1,5406 @@
+{
+  "county_adjacency_edges": [
+    {
+      "avg_border_slope_deg": 3.6,
+      "from_county": "baozhong",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.67,
+      "to_county": "chenggu"
+    },
+    {
+      "avg_border_slope_deg": 4.41,
+      "from_county": "baozhong",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.13,
+      "to_county": "jz-adm-136fb53b38436b4e269b"
+    },
+    {
+      "avg_border_slope_deg": 4.57,
+      "from_county": "baozhong",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.11,
+      "to_county": "mianyang"
+    },
+    {
+      "avg_border_slope_deg": 1.34,
+      "from_county": "baozhong",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.55,
+      "to_county": "nanzheng"
+    },
+    {
+      "avg_border_slope_deg": 4.87,
+      "from_county": "chenggu",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.28,
+      "to_county": "jz-adm-136fb53b38436b4e269b"
+    },
+    {
+      "avg_border_slope_deg": 5.19,
+      "from_county": "chenggu",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 113.97,
+      "to_county": "jz-adm-c64068338fc2f9e8f4ea"
+    },
+    {
+      "avg_border_slope_deg": 6.65,
+      "from_county": "chenggu",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.14,
+      "to_county": "jz-adm-f0ad833847e51845366f"
+    },
+    {
+      "avg_border_slope_deg": 4.38,
+      "from_county": "chenggu",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.3,
+      "to_county": "jz-adm-f23d4aa6abe8c92607c9"
+    },
+    {
+      "avg_border_slope_deg": 4.52,
+      "from_county": "chenggu",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 81.34,
+      "to_county": "nanzheng"
+    },
+    {
+      "avg_border_slope_deg": 4.21,
+      "from_county": "chenggu",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 195.23,
+      "to_county": "xicheng"
+    },
+    {
+      "avg_border_slope_deg": 3.57,
+      "from_county": "jz-adm-0152eaadde26ac7b2631",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.24,
+      "to_county": "jz-adm-2cb4b6d5ddfcd945ab3e"
+    },
+    {
+      "avg_border_slope_deg": 0.2,
+      "from_county": "jz-adm-0152eaadde26ac7b2631",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 48.68,
+      "to_county": "jz-adm-385e76e1a66fd9b3e7a0"
+    },
+    {
+      "avg_border_slope_deg": 0.6,
+      "from_county": "jz-adm-0152eaadde26ac7b2631",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 32.46,
+      "to_county": "jz-adm-4eb280ca3d743e428940"
+    },
+    {
+      "avg_border_slope_deg": 3.94,
+      "from_county": "jz-adm-0152eaadde26ac7b2631",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.68,
+      "to_county": "jz-adm-f2b89cda43a87b24ab39"
+    },
+    {
+      "avg_border_slope_deg": 0.09,
+      "from_county": "jz-adm-0344145d007c9b4b230a",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 64.97,
+      "to_county": "jz-adm-3915d642b264a85ea8f1"
+    },
+    {
+      "avg_border_slope_deg": 0.03,
+      "from_county": "jz-adm-0344145d007c9b4b230a",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.74,
+      "to_county": "jz-adm-9f4ce60734786273f072"
+    },
+    {
+      "avg_border_slope_deg": 0.64,
+      "from_county": "jz-adm-0344145d007c9b4b230a",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.71,
+      "to_county": "jz-adm-ba4ecdefbb5f0be216dc"
+    },
+    {
+      "avg_border_slope_deg": 0.28,
+      "from_county": "jz-adm-0344145d007c9b4b230a",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 64.98,
+      "to_county": "jz-adm-ce792de06483ea95f465"
+    },
+    {
+      "avg_border_slope_deg": 1.19,
+      "from_county": "jz-adm-0344145d007c9b4b230a",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 64.94,
+      "to_county": "jz-adm-f1654d4ee585b7eafbf6"
+    },
+    {
+      "avg_border_slope_deg": 2.84,
+      "from_county": "jz-adm-0463423fa09cc298a971",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 226.65,
+      "to_county": "jz-adm-04b416461b7afbeb9dc8"
+    },
+    {
+      "avg_border_slope_deg": 2.51,
+      "from_county": "jz-adm-0463423fa09cc298a971",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 339.27,
+      "to_county": "jz-adm-907f311b708988273ae4"
+    },
+    {
+      "avg_border_slope_deg": 2.78,
+      "from_county": "jz-adm-0463423fa09cc298a971",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 210.64,
+      "to_county": "jz-adm-ad1a79a4001baa1929ee"
+    },
+    {
+      "avg_border_slope_deg": 3.0,
+      "from_county": "jz-adm-0463423fa09cc298a971",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 129.71,
+      "to_county": "jz-adm-ba4ecdefbb5f0be216dc"
+    },
+    {
+      "avg_border_slope_deg": 3.93,
+      "from_county": "jz-adm-0463423fa09cc298a971",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 96.88,
+      "to_county": "jz-adm-bf344682f20755d03758"
+    },
+    {
+      "avg_border_slope_deg": 2.82,
+      "from_county": "jz-adm-04b416461b7afbeb9dc8",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 388.27,
+      "to_county": "jz-adm-bf344682f20755d03758"
+    },
+    {
+      "avg_border_slope_deg": 0.89,
+      "from_county": "jz-adm-04b416461b7afbeb9dc8",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 227.01,
+      "to_county": "jz-adm-f1654d4ee585b7eafbf6"
+    },
+    {
+      "avg_border_slope_deg": 0.51,
+      "from_county": "jz-adm-050c819a0b16075b007f",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.4,
+      "to_county": "jz-adm-191c614fb9e94585ff48"
+    },
+    {
+      "avg_border_slope_deg": 0.83,
+      "from_county": "jz-adm-050c819a0b16075b007f",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 145.87,
+      "to_county": "jz-adm-9a0bc3bb74e2099eca5e"
+    },
+    {
+      "avg_border_slope_deg": 0.61,
+      "from_county": "jz-adm-050c819a0b16075b007f",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 16.2,
+      "to_county": "jz-adm-ba0f39caf83887a27784"
+    },
+    {
+      "avg_border_slope_deg": 0.39,
+      "from_county": "jz-adm-050c819a0b16075b007f",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 129.76,
+      "to_county": "jz-adm-be581c1852cc6ce020c1"
+    },
+    {
+      "avg_border_slope_deg": 0.96,
+      "from_county": "jz-adm-050c819a0b16075b007f",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.36,
+      "to_county": "jz-adm-f23d4aa6abe8c92607c9"
+    },
+    {
+      "avg_border_slope_deg": 0.09,
+      "from_county": "jz-adm-0864cbf8cfe4b58348af",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 48.81,
+      "to_county": "jz-adm-13cc96c81b20a0eda865"
+    },
+    {
+      "avg_border_slope_deg": 0.74,
+      "from_county": "jz-adm-0864cbf8cfe4b58348af",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 178.83,
+      "to_county": "jz-adm-2edde66df679829ad862"
+    },
+    {
+      "avg_border_slope_deg": 1.5,
+      "from_county": "jz-adm-0864cbf8cfe4b58348af",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.52,
+      "to_county": "jz-adm-3db87c3e5e9419f7f2fc"
+    },
+    {
+      "avg_border_slope_deg": 0.9,
+      "from_county": "jz-adm-0864cbf8cfe4b58348af",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 113.85,
+      "to_county": "jz-adm-8300cf5eec8b07a18963"
+    },
+    {
+      "avg_border_slope_deg": 0.12,
+      "from_county": "jz-adm-0864cbf8cfe4b58348af",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.33,
+      "to_county": "jz-adm-e1d56a91de0e7a4dc57b"
+    },
+    {
+      "avg_border_slope_deg": 2.53,
+      "from_county": "jz-adm-0911d8484ce70bf410e2",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 242.65,
+      "to_county": "jz-adm-9429de32eadc2db1e12a"
+    },
+    {
+      "avg_border_slope_deg": 1.91,
+      "from_county": "jz-adm-0911d8484ce70bf410e2",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 387.43,
+      "to_county": "jz-adm-ba0f39caf83887a27784"
+    },
+    {
+      "avg_border_slope_deg": 0.05,
+      "from_county": "jz-adm-094384f861a708ba1b9f",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 80.81,
+      "to_county": "jz-adm-187e47e4590d835049d6"
+    },
+    {
+      "avg_border_slope_deg": 0.46,
+      "from_county": "jz-adm-094384f861a708ba1b9f",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.59,
+      "to_county": "jz-adm-289922721c7a4f769798"
+    },
+    {
+      "avg_border_slope_deg": 0.07,
+      "from_county": "jz-adm-094384f861a708ba1b9f",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 80.91,
+      "to_county": "jz-adm-2cc79a4d78e3a08a306c"
+    },
+    {
+      "avg_border_slope_deg": 1.86,
+      "from_county": "jz-adm-094384f861a708ba1b9f",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 194.2,
+      "to_county": "jz-adm-359ceacf6e0692ffdb98"
+    },
+    {
+      "avg_border_slope_deg": 2.77,
+      "from_county": "jz-adm-094384f861a708ba1b9f",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.51,
+      "to_county": "jz-adm-3addbe3850944247932b"
+    },
+    {
+      "avg_border_slope_deg": 0.02,
+      "from_county": "jz-adm-094384f861a708ba1b9f",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 48.6,
+      "to_county": "jz-adm-495c10f4c703a4945bfb"
+    },
+    {
+      "avg_border_slope_deg": 1.99,
+      "from_county": "jz-adm-094384f861a708ba1b9f",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 193.84,
+      "to_county": "jz-adm-73b631a0bdfccddff4a6"
+    },
+    {
+      "avg_border_slope_deg": 3.71,
+      "from_county": "jz-adm-094384f861a708ba1b9f",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 80.78,
+      "to_county": "jz-adm-907f311b708988273ae4"
+    },
+    {
+      "avg_border_slope_deg": 2.36,
+      "from_county": "jz-adm-09e098afd3743e80d253",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.47,
+      "to_county": "jz-adm-3addbe3850944247932b"
+    },
+    {
+      "avg_border_slope_deg": 0.17,
+      "from_county": "jz-adm-09e098afd3743e80d253",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 178.94,
+      "to_county": "jz-adm-3db87c3e5e9419f7f2fc"
+    },
+    {
+      "avg_border_slope_deg": 0.01,
+      "from_county": "jz-adm-09e098afd3743e80d253",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.27,
+      "to_county": "jz-adm-71097f2228ddff97e7c9"
+    },
+    {
+      "avg_border_slope_deg": 0.8,
+      "from_county": "jz-adm-09e098afd3743e80d253",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 162.6,
+      "to_county": "jz-adm-90652de5d5cad22a014a"
+    },
+    {
+      "avg_border_slope_deg": 1.66,
+      "from_county": "jz-adm-09e098afd3743e80d253",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 113.74,
+      "to_county": "jz-adm-993dac4ac68e6f77e5a5"
+    },
+    {
+      "avg_border_slope_deg": 0.01,
+      "from_county": "jz-adm-09e098afd3743e80d253",
+      "has_river_corridor": true,
+      "is_contested_edge": false,
+      "shared_border_km": 81.37,
+      "to_county": "jz-adm-b4fb69dcfaa3838166e3"
+    },
+    {
+      "avg_border_slope_deg": 0.03,
+      "from_county": "jz-adm-0c5f7f6207583d20869b",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 32.56,
+      "to_county": "jz-adm-3db87c3e5e9419f7f2fc"
+    },
+    {
+      "avg_border_slope_deg": 0.02,
+      "from_county": "jz-adm-0c5f7f6207583d20869b",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 48.85,
+      "to_county": "jz-adm-71097f2228ddff97e7c9"
+    },
+    {
+      "avg_border_slope_deg": 0.02,
+      "from_county": "jz-adm-0c5f7f6207583d20869b",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.73,
+      "to_county": "jz-adm-7f116a91685fba053aff"
+    },
+    {
+      "avg_border_slope_deg": 0.02,
+      "from_county": "jz-adm-0c5f7f6207583d20869b",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.69,
+      "to_county": "jz-adm-b4fb69dcfaa3838166e3"
+    },
+    {
+      "avg_border_slope_deg": 0.02,
+      "from_county": "jz-adm-0c5f7f6207583d20869b",
+      "has_river_corridor": true,
+      "is_contested_edge": false,
+      "shared_border_km": 81.43,
+      "to_county": "jz-adm-be9edaf8ee715aa514fa"
+    },
+    {
+      "avg_border_slope_deg": 1.47,
+      "from_county": "jz-adm-0f3ff8022431e6ae08f2",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 16.29,
+      "to_county": "jz-adm-33c498bee61ebd1ff504"
+    },
+    {
+      "avg_border_slope_deg": 0.36,
+      "from_county": "jz-adm-0f3ff8022431e6ae08f2",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.88,
+      "to_county": "jz-adm-44c1e313898871e00185"
+    },
+    {
+      "avg_border_slope_deg": 0.46,
+      "from_county": "jz-adm-0f3ff8022431e6ae08f2",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 48.88,
+      "to_county": "jz-adm-45325ae957b9a1ba4b69"
+    },
+    {
+      "avg_border_slope_deg": 0.38,
+      "from_county": "jz-adm-0f3ff8022431e6ae08f2",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 48.88,
+      "to_county": "jz-adm-b9ceda0909fd81e24fae"
+    },
+    {
+      "avg_border_slope_deg": 1.23,
+      "from_county": "jz-adm-12eb35039f643c91a976",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 374.82,
+      "to_county": "jz-adm-3ef42e40572246d92df9"
+    },
+    {
+      "avg_border_slope_deg": 1.44,
+      "from_county": "jz-adm-12eb35039f643c91a976",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 228.15,
+      "to_county": "jz-adm-4bdfa42c4af2d7a19d85"
+    },
+    {
+      "avg_border_slope_deg": 1.22,
+      "from_county": "jz-adm-12eb35039f643c91a976",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 211.87,
+      "to_county": "jz-adm-68293891534ed50d8001"
+    },
+    {
+      "avg_border_slope_deg": 2.05,
+      "from_county": "jz-adm-12eb35039f643c91a976",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.89,
+      "to_county": "jz-adm-a90898236ee54948f7e3"
+    },
+    {
+      "avg_border_slope_deg": 3.4,
+      "from_county": "jz-adm-136fb53b38436b4e269b",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 113.99,
+      "to_county": "jz-adm-5947b1c657c82c048b71"
+    },
+    {
+      "avg_border_slope_deg": 3.44,
+      "from_county": "jz-adm-136fb53b38436b4e269b",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 16.29,
+      "to_county": "jz-adm-9f009a88d81208527f62"
+    },
+    {
+      "avg_border_slope_deg": 4.85,
+      "from_county": "jz-adm-136fb53b38436b4e269b",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.28,
+      "to_county": "jz-adm-f0ad833847e51845366f"
+    },
+    {
+      "avg_border_slope_deg": 4.17,
+      "from_county": "jz-adm-136fb53b38436b4e269b",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 130.3,
+      "to_county": "jz-adm-f65aab65b2c4f1edaddc"
+    },
+    {
+      "avg_border_slope_deg": 4.59,
+      "from_county": "jz-adm-136fb53b38436b4e269b",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.56,
+      "to_county": "mianyang"
+    },
+    {
+      "avg_border_slope_deg": 3.18,
+      "from_county": "jz-adm-13cc96c81b20a0eda865",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.41,
+      "to_county": "jz-adm-244535caed3a112a90bb"
+    },
+    {
+      "avg_border_slope_deg": 4.79,
+      "from_county": "jz-adm-13cc96c81b20a0eda865",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.57,
+      "to_county": "jz-adm-569a1964883d2734e6ba"
+    },
+    {
+      "avg_border_slope_deg": 0.41,
+      "from_county": "jz-adm-13cc96c81b20a0eda865",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 113.92,
+      "to_county": "jz-adm-8300cf5eec8b07a18963"
+    },
+    {
+      "avg_border_slope_deg": 2.24,
+      "from_county": "jz-adm-13cc96c81b20a0eda865",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 113.93,
+      "to_county": "jz-adm-e1d56a91de0e7a4dc57b"
+    },
+    {
+      "avg_border_slope_deg": 2.32,
+      "from_county": "jz-adm-1795d9312bf603eaa733",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 325.61,
+      "to_county": "jz-adm-313aa52d03b4b28fd482"
+    },
+    {
+      "avg_border_slope_deg": 2.72,
+      "from_county": "jz-adm-1795d9312bf603eaa733",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 357.71,
+      "to_county": "jz-adm-5343827fa48caed7d513"
+    },
+    {
+      "avg_border_slope_deg": 4.48,
+      "from_county": "jz-adm-1795d9312bf603eaa733",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 32.56,
+      "to_county": "jz-adm-69050da77e65e8aad5ad"
+    },
+    {
+      "avg_border_slope_deg": 0.55,
+      "from_county": "jz-adm-1795d9312bf603eaa733",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.33,
+      "to_county": "jz-adm-ec8c4216037a43e767a3"
+    },
+    {
+      "avg_border_slope_deg": 4.58,
+      "from_county": "jz-adm-183afa4a60eeefc5e9ea",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.19,
+      "to_county": "jz-adm-18e38ef11e204514d138"
+    },
+    {
+      "avg_border_slope_deg": 2.84,
+      "from_county": "jz-adm-183afa4a60eeefc5e9ea",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 226.48,
+      "to_county": "jz-adm-6df191862390c29e0f8d"
+    },
+    {
+      "avg_border_slope_deg": 1.64,
+      "from_county": "jz-adm-183afa4a60eeefc5e9ea",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.44,
+      "to_county": "jz-adm-7e36d74e09435dee676e"
+    },
+    {
+      "avg_border_slope_deg": 2.96,
+      "from_county": "jz-adm-183afa4a60eeefc5e9ea",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 210.21,
+      "to_county": "jz-adm-98f96e5e475ae2ddfde5"
+    },
+    {
+      "avg_border_slope_deg": 4.89,
+      "from_county": "jz-adm-183afa4a60eeefc5e9ea",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.02,
+      "to_county": "jz-adm-a0a296ab4c4501d83628"
+    },
+    {
+      "avg_border_slope_deg": 5.71,
+      "from_county": "jz-adm-183afa4a60eeefc5e9ea",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.39,
+      "to_county": "jz-adm-a1f24aebb347690b59d1"
+    },
+    {
+      "avg_border_slope_deg": 4.29,
+      "from_county": "jz-adm-183afa4a60eeefc5e9ea",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 64.83,
+      "to_county": "jz-adm-d16cda0de6b083a91c9e"
+    },
+    {
+      "avg_border_slope_deg": 2.55,
+      "from_county": "jz-adm-1867e615dfd4bab6c2c0",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 80.45,
+      "to_county": "jz-adm-6ca751540dd3177382c2"
+    },
+    {
+      "avg_border_slope_deg": 1.34,
+      "from_county": "jz-adm-1867e615dfd4bab6c2c0",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 128.78,
+      "to_county": "jz-adm-72691877be1e5a9fa389"
+    },
+    {
+      "avg_border_slope_deg": 1.46,
+      "from_county": "jz-adm-1867e615dfd4bab6c2c0",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 257.8,
+      "to_county": "jz-adm-73b631a0bdfccddff4a6"
+    },
+    {
+      "avg_border_slope_deg": 1.54,
+      "from_county": "jz-adm-1867e615dfd4bab6c2c0",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 209.01,
+      "to_county": "jz-adm-d64cb074066465cd2ee5"
+    },
+    {
+      "avg_border_slope_deg": 2.25,
+      "from_county": "jz-adm-187e47e4590d835049d6",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.4,
+      "to_county": "jz-adm-18e38ef11e204514d138"
+    },
+    {
+      "avg_border_slope_deg": 1.29,
+      "from_county": "jz-adm-187e47e4590d835049d6",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 161.59,
+      "to_county": "jz-adm-2cc79a4d78e3a08a306c"
+    },
+    {
+      "avg_border_slope_deg": 0.81,
+      "from_county": "jz-adm-187e47e4590d835049d6",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 161.33,
+      "to_county": "jz-adm-73b631a0bdfccddff4a6"
+    },
+    {
+      "avg_border_slope_deg": 0.94,
+      "from_county": "jz-adm-18e38ef11e204514d138",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 194.05,
+      "to_county": "jz-adm-2cc79a4d78e3a08a306c"
+    },
+    {
+      "avg_border_slope_deg": 2.34,
+      "from_county": "jz-adm-18e38ef11e204514d138",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.24,
+      "to_county": "jz-adm-72691877be1e5a9fa389"
+    },
+    {
+      "avg_border_slope_deg": 1.02,
+      "from_county": "jz-adm-18e38ef11e204514d138",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.12,
+      "to_county": "jz-adm-73b631a0bdfccddff4a6"
+    },
+    {
+      "avg_border_slope_deg": 2.19,
+      "from_county": "jz-adm-18e38ef11e204514d138",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 80.67,
+      "to_county": "jz-adm-7e36d74e09435dee676e"
+    },
+    {
+      "avg_border_slope_deg": 2.56,
+      "from_county": "jz-adm-18e38ef11e204514d138",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 210.17,
+      "to_county": "jz-adm-98f96e5e475ae2ddfde5"
+    },
+    {
+      "avg_border_slope_deg": 2.79,
+      "from_county": "jz-adm-18e38ef11e204514d138",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 80.97,
+      "to_county": "jz-adm-a1f24aebb347690b59d1"
+    },
+    {
+      "avg_border_slope_deg": 1.75,
+      "from_county": "jz-adm-191c614fb9e94585ff48",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 162.52,
+      "to_county": "jz-adm-80cb1932dcb0c13ba87e"
+    },
+    {
+      "avg_border_slope_deg": 0.93,
+      "from_county": "jz-adm-191c614fb9e94585ff48",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.73,
+      "to_county": "jz-adm-85a0e2416acc98b9ec2c"
+    },
+    {
+      "avg_border_slope_deg": 0.53,
+      "from_county": "jz-adm-191c614fb9e94585ff48",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 64.95,
+      "to_county": "jz-adm-be581c1852cc6ce020c1"
+    },
+    {
+      "avg_border_slope_deg": 1.61,
+      "from_county": "jz-adm-191c614fb9e94585ff48",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 146.21,
+      "to_county": "jz-adm-f23d4aa6abe8c92607c9"
+    },
+    {
+      "avg_border_slope_deg": 0.73,
+      "from_county": "jz-adm-1eefd233adf611d0ca8e",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 357.65,
+      "to_county": "jz-adm-2fc8f405a8f59563e306"
+    },
+    {
+      "avg_border_slope_deg": 1.31,
+      "from_county": "jz-adm-1eefd233adf611d0ca8e",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 358.02,
+      "to_county": "jz-adm-c8556703afb50b4efd9f"
+    },
+    {
+      "avg_border_slope_deg": 0.56,
+      "from_county": "jz-adm-244535caed3a112a90bb",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 48.83,
+      "to_county": "jz-adm-3db87c3e5e9419f7f2fc"
+    },
+    {
+      "avg_border_slope_deg": 3.89,
+      "from_county": "jz-adm-244535caed3a112a90bb",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.85,
+      "to_county": "jz-adm-569a1964883d2734e6ba"
+    },
+    {
+      "avg_border_slope_deg": 1.07,
+      "from_county": "jz-adm-244535caed3a112a90bb",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.72,
+      "to_county": "jz-adm-5b71fbdf93c9c868071c"
+    },
+    {
+      "avg_border_slope_deg": 1.17,
+      "from_county": "jz-adm-244535caed3a112a90bb",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.66,
+      "to_county": "jz-adm-8300cf5eec8b07a18963"
+    },
+    {
+      "avg_border_slope_deg": 0.16,
+      "from_county": "jz-adm-244535caed3a112a90bb",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.41,
+      "to_county": "jz-adm-be9edaf8ee715aa514fa"
+    },
+    {
+      "avg_border_slope_deg": 2.17,
+      "from_county": "jz-adm-26a379d0a0f049059ea0",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.59,
+      "to_county": "jz-adm-2e13f84cfce2bf47f2a3"
+    },
+    {
+      "avg_border_slope_deg": 1.47,
+      "from_county": "jz-adm-26a379d0a0f049059ea0",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.87,
+      "to_county": "jz-adm-569a1964883d2734e6ba"
+    },
+    {
+      "avg_border_slope_deg": 1.94,
+      "from_county": "jz-adm-26a379d0a0f049059ea0",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.45,
+      "to_county": "jz-adm-5b71fbdf93c9c868071c"
+    },
+    {
+      "avg_border_slope_deg": 0.53,
+      "from_county": "jz-adm-26a379d0a0f049059ea0",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.77,
+      "to_county": "jz-adm-915f99726c5a77526b24"
+    },
+    {
+      "avg_border_slope_deg": 0.85,
+      "from_county": "jz-adm-26a379d0a0f049059ea0",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 65.17,
+      "to_county": "jz-adm-e64416cacfbef2e644f2"
+    },
+    {
+      "avg_border_slope_deg": 0.57,
+      "from_county": "jz-adm-28262204763e97a640d5",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 162.0,
+      "to_county": "jz-adm-9429de32eadc2db1e12a"
+    },
+    {
+      "avg_border_slope_deg": 0.51,
+      "from_county": "jz-adm-28262204763e97a640d5",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 129.71,
+      "to_county": "jz-adm-9afdd8a9b40a57423bd8"
+    },
+    {
+      "avg_border_slope_deg": 0.39,
+      "from_county": "jz-adm-28262204763e97a640d5",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.39,
+      "to_county": "jz-adm-ba0f39caf83887a27784"
+    },
+    {
+      "avg_border_slope_deg": 0.28,
+      "from_county": "jz-adm-28262204763e97a640d5",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 64.83,
+      "to_county": "jz-adm-be581c1852cc6ce020c1"
+    },
+    {
+      "avg_border_slope_deg": 0.95,
+      "from_county": "jz-adm-28262204763e97a640d5",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 64.84,
+      "to_county": "jz-adm-f2b89cda43a87b24ab39"
+    },
+    {
+      "avg_border_slope_deg": 0.15,
+      "from_county": "jz-adm-289922721c7a4f769798",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 113.37,
+      "to_county": "jz-adm-2cc79a4d78e3a08a306c"
+    },
+    {
+      "avg_border_slope_deg": 0.69,
+      "from_county": "jz-adm-289922721c7a4f769798",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.24,
+      "to_county": "jz-adm-2edde66df679829ad862"
+    },
+    {
+      "avg_border_slope_deg": 0.16,
+      "from_county": "jz-adm-289922721c7a4f769798",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 210.86,
+      "to_county": "jz-adm-495c10f4c703a4945bfb"
+    },
+    {
+      "avg_border_slope_deg": 0.32,
+      "from_county": "jz-adm-289922721c7a4f769798",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.26,
+      "to_county": "jz-adm-a1f24aebb347690b59d1"
+    },
+    {
+      "avg_border_slope_deg": 0.52,
+      "from_county": "jz-adm-289922721c7a4f769798",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.37,
+      "to_county": "jz-adm-adff5b39588f1120a917"
+    },
+    {
+      "avg_border_slope_deg": 4.37,
+      "from_county": "jz-adm-297e6e1235316aed4a13",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 144.16,
+      "to_county": "jz-adm-65b8913ab18bcf19a1d3"
+    },
+    {
+      "avg_border_slope_deg": 2.64,
+      "from_county": "jz-adm-297e6e1235316aed4a13",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 112.14,
+      "to_county": "jz-adm-6a9ecaa84a874e5dac04"
+    },
+    {
+      "avg_border_slope_deg": 2.56,
+      "from_county": "jz-adm-297e6e1235316aed4a13",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 96.25,
+      "to_county": "jz-adm-72691877be1e5a9fa389"
+    },
+    {
+      "avg_border_slope_deg": 3.25,
+      "from_county": "jz-adm-297e6e1235316aed4a13",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 95.96,
+      "to_county": "jz-adm-c2d9ae8659759f703cb1"
+    },
+    {
+      "avg_border_slope_deg": 0.73,
+      "from_county": "jz-adm-2cb4b6d5ddfcd945ab3e",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 81.17,
+      "to_county": "jz-adm-4eb280ca3d743e428940"
+    },
+    {
+      "avg_border_slope_deg": 3.31,
+      "from_county": "jz-adm-2cb4b6d5ddfcd945ab3e",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 194.99,
+      "to_county": "jz-adm-85a0e2416acc98b9ec2c"
+    },
+    {
+      "avg_border_slope_deg": 0.55,
+      "from_county": "jz-adm-2cc79a4d78e3a08a306c",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.39,
+      "to_county": "jz-adm-a1f24aebb347690b59d1"
+    },
+    {
+      "avg_border_slope_deg": 1.18,
+      "from_county": "jz-adm-2e13f84cfce2bf47f2a3",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.16,
+      "to_county": "jz-adm-5b71fbdf93c9c868071c"
+    },
+    {
+      "avg_border_slope_deg": 0.03,
+      "from_county": "jz-adm-2e13f84cfce2bf47f2a3",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.88,
+      "to_county": "jz-adm-7f116a91685fba053aff"
+    },
+    {
+      "avg_border_slope_deg": 0.17,
+      "from_county": "jz-adm-2e13f84cfce2bf47f2a3",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 146.65,
+      "to_county": "jz-adm-915f99726c5a77526b24"
+    },
+    {
+      "avg_border_slope_deg": 0.17,
+      "from_county": "jz-adm-2e13f84cfce2bf47f2a3",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.75,
+      "to_county": "jz-adm-be9edaf8ee715aa514fa"
+    },
+    {
+      "avg_border_slope_deg": 4.03,
+      "from_county": "jz-adm-2edde66df679829ad862",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 64.99,
+      "to_county": "jz-adm-38a92209c9166c215c5c"
+    },
+    {
+      "avg_border_slope_deg": 0.86,
+      "from_county": "jz-adm-2edde66df679829ad862",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 146.2,
+      "to_county": "jz-adm-495c10f4c703a4945bfb"
+    },
+    {
+      "avg_border_slope_deg": 0.9,
+      "from_county": "jz-adm-2edde66df679829ad862",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.26,
+      "to_county": "jz-adm-993dac4ac68e6f77e5a5"
+    },
+    {
+      "avg_border_slope_deg": 4.2,
+      "from_county": "jz-adm-2edde66df679829ad862",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.76,
+      "to_county": "jz-adm-a0a296ab4c4501d83628"
+    },
+    {
+      "avg_border_slope_deg": 1.98,
+      "from_county": "jz-adm-2edde66df679829ad862",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.45,
+      "to_county": "jz-adm-adff5b39588f1120a917"
+    },
+    {
+      "avg_border_slope_deg": 1.76,
+      "from_county": "jz-adm-2edde66df679829ad862",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 113.82,
+      "to_county": "jz-adm-e1d56a91de0e7a4dc57b"
+    },
+    {
+      "avg_border_slope_deg": 2.96,
+      "from_county": "jz-adm-2edde66df679829ad862",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.03,
+      "to_county": "xi"
+    },
+    {
+      "avg_border_slope_deg": 1.1,
+      "from_county": "jz-adm-2f5a323e446d36b1a454",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 195.58,
+      "to_county": "jz-adm-8796b5afa64c3d23e0b8"
+    },
+    {
+      "avg_border_slope_deg": 0.99,
+      "from_county": "jz-adm-2f5a323e446d36b1a454",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 114.07,
+      "to_county": "jz-adm-972349356881390ad1a3"
+    },
+    {
+      "avg_border_slope_deg": 0.73,
+      "from_county": "jz-adm-2f5a323e446d36b1a454",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.19,
+      "to_county": "jz-adm-996a367d8a82d59e291b"
+    },
+    {
+      "avg_border_slope_deg": 0.9,
+      "from_county": "jz-adm-2f5a323e446d36b1a454",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 81.46,
+      "to_county": "jz-adm-a88312744614fb2ac93b"
+    },
+    {
+      "avg_border_slope_deg": 0.22,
+      "from_county": "jz-adm-2f5a323e446d36b1a454",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 162.92,
+      "to_county": "jz-adm-c1cd1d45e66a05cd5804"
+    },
+    {
+      "avg_border_slope_deg": 1.37,
+      "from_county": "jz-adm-2f5a323e446d36b1a454",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.19,
+      "to_county": "jz-adm-daa8197a4fbfc82a360e"
+    },
+    {
+      "avg_border_slope_deg": 1.17,
+      "from_county": "jz-adm-2fc8f405a8f59563e306",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 292.41,
+      "to_county": "jz-adm-78521a589af034a1edcf"
+    },
+    {
+      "avg_border_slope_deg": 1.96,
+      "from_county": "jz-adm-313aa52d03b4b28fd482",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 130.35,
+      "to_county": "jz-adm-47128783398b15cdf18a"
+    },
+    {
+      "avg_border_slope_deg": 2.35,
+      "from_county": "jz-adm-313aa52d03b4b28fd482",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 162.99,
+      "to_county": "jz-adm-5bf63f992c6b5b41d773"
+    },
+    {
+      "avg_border_slope_deg": 4.33,
+      "from_county": "jz-adm-313aa52d03b4b28fd482",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.57,
+      "to_county": "jz-adm-69050da77e65e8aad5ad"
+    },
+    {
+      "avg_border_slope_deg": 3.9,
+      "from_county": "jz-adm-313aa52d03b4b28fd482",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.44,
+      "to_county": "jz-adm-69a0b79f5d80debbfbd9"
+    },
+    {
+      "avg_border_slope_deg": 2.88,
+      "from_county": "jz-adm-313aa52d03b4b28fd482",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.19,
+      "to_county": "jz-adm-76794e439f0db738d85d"
+    },
+    {
+      "avg_border_slope_deg": 1.6,
+      "from_county": "jz-adm-313aa52d03b4b28fd482",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.3,
+      "to_county": "jz-adm-915f99726c5a77526b24"
+    },
+    {
+      "avg_border_slope_deg": 1.3,
+      "from_county": "jz-adm-313aa52d03b4b28fd482",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 162.98,
+      "to_county": "jz-adm-a6036177554500f5a95d"
+    },
+    {
+      "avg_border_slope_deg": 1.42,
+      "from_county": "jz-adm-313aa52d03b4b28fd482",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 244.43,
+      "to_county": "jz-adm-ecafbdd8789838d9f55f"
+    },
+    {
+      "avg_border_slope_deg": 2.5,
+      "from_county": "jz-adm-33c498bee61ebd1ff504",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.58,
+      "to_county": "jz-adm-45325ae957b9a1ba4b69"
+    },
+    {
+      "avg_border_slope_deg": 2.34,
+      "from_county": "jz-adm-33c498bee61ebd1ff504",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 48.87,
+      "to_county": "jz-adm-5a5cd6740f889b9a0e8a"
+    },
+    {
+      "avg_border_slope_deg": 0.88,
+      "from_county": "jz-adm-33c498bee61ebd1ff504",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 32.58,
+      "to_county": "jz-adm-b9ceda0909fd81e24fae"
+    },
+    {
+      "avg_border_slope_deg": 1.35,
+      "from_county": "jz-adm-359ceacf6e0692ffdb98",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 210.62,
+      "to_county": "jz-adm-3addbe3850944247932b"
+    },
+    {
+      "avg_border_slope_deg": 0.03,
+      "from_county": "jz-adm-359ceacf6e0692ffdb98",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.27,
+      "to_county": "jz-adm-495c10f4c703a4945bfb"
+    },
+    {
+      "avg_border_slope_deg": 0.14,
+      "from_county": "jz-adm-359ceacf6e0692ffdb98",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 146.03,
+      "to_county": "jz-adm-993dac4ac68e6f77e5a5"
+    },
+    {
+      "avg_border_slope_deg": 1.99,
+      "from_county": "jz-adm-36947951823f5fce3307",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 357.3,
+      "to_county": "jz-adm-54f45fb04497261b28cf"
+    },
+    {
+      "avg_border_slope_deg": 0.01,
+      "from_county": "jz-adm-36947951823f5fce3307",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 65.08,
+      "to_county": "jz-adm-96954417c6609baca84e"
+    },
+    {
+      "avg_border_slope_deg": 1.03,
+      "from_county": "jz-adm-36947951823f5fce3307",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.57,
+      "to_county": "jz-adm-996a367d8a82d59e291b"
+    },
+    {
+      "avg_border_slope_deg": 0.38,
+      "from_county": "jz-adm-36947951823f5fce3307",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 113.97,
+      "to_county": "jz-adm-c7745c579a8e2cf8019c"
+    },
+    {
+      "avg_border_slope_deg": 2.19,
+      "from_county": "jz-adm-36947951823f5fce3307",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 308.73,
+      "to_county": "jz-adm-ecad6f5d77c69e67de85"
+    },
+    {
+      "avg_border_slope_deg": 0.53,
+      "from_county": "jz-adm-385e76e1a66fd9b3e7a0",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.13,
+      "to_county": "jz-adm-4eb280ca3d743e428940"
+    },
+    {
+      "avg_border_slope_deg": 0.52,
+      "from_county": "jz-adm-385e76e1a66fd9b3e7a0",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.32,
+      "to_county": "jz-adm-9afdd8a9b40a57423bd8"
+    },
+    {
+      "avg_border_slope_deg": 0.33,
+      "from_county": "jz-adm-385e76e1a66fd9b3e7a0",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.22,
+      "to_county": "jz-adm-be581c1852cc6ce020c1"
+    },
+    {
+      "avg_border_slope_deg": 0.37,
+      "from_county": "jz-adm-385e76e1a66fd9b3e7a0",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.22,
+      "to_county": "jz-adm-f2b89cda43a87b24ab39"
+    },
+    {
+      "avg_border_slope_deg": 4.14,
+      "from_county": "jz-adm-38a92209c9166c215c5c",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 162.35,
+      "to_county": "jz-adm-a0a296ab4c4501d83628"
+    },
+    {
+      "avg_border_slope_deg": 1.85,
+      "from_county": "jz-adm-38a92209c9166c215c5c",
+      "has_river_corridor": true,
+      "is_contested_edge": false,
+      "shared_border_km": 81.11,
+      "to_county": "jz-adm-a1f24aebb347690b59d1"
+    },
+    {
+      "avg_border_slope_deg": 2.9,
+      "from_county": "jz-adm-38a92209c9166c215c5c",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 113.63,
+      "to_county": "jz-adm-adff5b39588f1120a917"
+    },
+    {
+      "avg_border_slope_deg": 0.51,
+      "from_county": "jz-adm-3915d642b264a85ea8f1",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 195.02,
+      "to_county": "jz-adm-9a110206cea73621eb18"
+    },
+    {
+      "avg_border_slope_deg": 0.01,
+      "from_county": "jz-adm-3915d642b264a85ea8f1",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.8,
+      "to_county": "jz-adm-9c8319a5aa5256f64364"
+    },
+    {
+      "avg_border_slope_deg": 0.1,
+      "from_county": "jz-adm-3915d642b264a85ea8f1",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 81.24,
+      "to_county": "jz-adm-9f4ce60734786273f072"
+    },
+    {
+      "avg_border_slope_deg": 0.01,
+      "from_county": "jz-adm-3915d642b264a85ea8f1",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.04,
+      "to_county": "jz-adm-e4b612a54b0854401b6c"
+    },
+    {
+      "avg_border_slope_deg": 0.17,
+      "from_county": "jz-adm-3915d642b264a85ea8f1",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.47,
+      "to_county": "jz-adm-f1654d4ee585b7eafbf6"
+    },
+    {
+      "avg_border_slope_deg": 3.01,
+      "from_county": "jz-adm-3addbe3850944247932b",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.48,
+      "to_county": "jz-adm-90652de5d5cad22a014a"
+    },
+    {
+      "avg_border_slope_deg": 3.1,
+      "from_county": "jz-adm-3addbe3850944247932b",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 177.94,
+      "to_county": "jz-adm-907f311b708988273ae4"
+    },
+    {
+      "avg_border_slope_deg": 0.52,
+      "from_county": "jz-adm-3addbe3850944247932b",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 64.94,
+      "to_county": "jz-adm-993dac4ac68e6f77e5a5"
+    },
+    {
+      "avg_border_slope_deg": 2.73,
+      "from_county": "jz-adm-3addbe3850944247932b",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 243.24,
+      "to_county": "jz-adm-ad1a79a4001baa1929ee"
+    },
+    {
+      "avg_border_slope_deg": 1.16,
+      "from_county": "jz-adm-3bb1de6273fa5f9aba9a",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 80.21,
+      "to_county": "jz-adm-6a9ecaa84a874e5dac04"
+    },
+    {
+      "avg_border_slope_deg": 3.86,
+      "from_county": "jz-adm-3bb1de6273fa5f9aba9a",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 80.21,
+      "to_county": "jz-adm-6ca751540dd3177382c2"
+    },
+    {
+      "avg_border_slope_deg": 2.73,
+      "from_county": "jz-adm-3bb1de6273fa5f9aba9a",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 112.19,
+      "to_county": "jz-adm-7ea2a891a4440f6fc7ab"
+    },
+    {
+      "avg_border_slope_deg": 2.42,
+      "from_county": "jz-adm-3bb1de6273fa5f9aba9a",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 176.61,
+      "to_county": "jz-adm-d64cb074066465cd2ee5"
+    },
+    {
+      "avg_border_slope_deg": 3.42,
+      "from_county": "jz-adm-3bb1de6273fa5f9aba9a",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 64.1,
+      "to_county": "jz-adm-ed5613cc41c8f66043d2"
+    },
+    {
+      "avg_border_slope_deg": 1.3,
+      "from_county": "jz-adm-3db87c3e5e9419f7f2fc",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.62,
+      "to_county": "jz-adm-8300cf5eec8b07a18963"
+    },
+    {
+      "avg_border_slope_deg": 1.4,
+      "from_county": "jz-adm-3db87c3e5e9419f7f2fc",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 65.02,
+      "to_county": "jz-adm-993dac4ac68e6f77e5a5"
+    },
+    {
+      "avg_border_slope_deg": 0.02,
+      "from_county": "jz-adm-3db87c3e5e9419f7f2fc",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 81.39,
+      "to_county": "jz-adm-b4fb69dcfaa3838166e3"
+    },
+    {
+      "avg_border_slope_deg": 0.04,
+      "from_county": "jz-adm-3db87c3e5e9419f7f2fc",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 81.41,
+      "to_county": "jz-adm-be9edaf8ee715aa514fa"
+    },
+    {
+      "avg_border_slope_deg": 1.09,
+      "from_county": "jz-adm-3ef42e40572246d92df9",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.19,
+      "to_county": "jz-adm-4b64964dae93c4eebacb"
+    },
+    {
+      "avg_border_slope_deg": 1.69,
+      "from_county": "jz-adm-3ef42e40572246d92df9",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.48,
+      "to_county": "jz-adm-9b7a2f3aaa9816f10b61"
+    },
+    {
+      "avg_border_slope_deg": 2.88,
+      "from_county": "jz-adm-3ef42e40572246d92df9",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.49,
+      "to_county": "jz-adm-a90898236ee54948f7e3"
+    },
+    {
+      "avg_border_slope_deg": 0.7,
+      "from_county": "jz-adm-3ef42e40572246d92df9",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 146.64,
+      "to_county": "jz-adm-c8556703afb50b4efd9f"
+    },
+    {
+      "avg_border_slope_deg": 1.27,
+      "from_county": "jz-adm-3ef42e40572246d92df9",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 16.3,
+      "to_county": "jz-adm-e473a1cdb523656f9fd2"
+    },
+    {
+      "avg_border_slope_deg": 1.64,
+      "from_county": "jz-adm-3ef42e40572246d92df9",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 114.09,
+      "to_county": "jz-adm-fab5a46c9053c59d6e09"
+    },
+    {
+      "avg_border_slope_deg": 2.06,
+      "from_county": "jz-adm-3fed12c664be7095d3bb",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 95.99,
+      "to_county": "jz-adm-6ca751540dd3177382c2"
+    },
+    {
+      "avg_border_slope_deg": 2.89,
+      "from_county": "jz-adm-3fed12c664be7095d3bb",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 256.0,
+      "to_county": "jz-adm-befba40f57ca62552f2a"
+    },
+    {
+      "avg_border_slope_deg": 2.74,
+      "from_county": "jz-adm-3fed12c664be7095d3bb",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 95.69,
+      "to_county": "jz-adm-e7b09593332cafdc3799"
+    },
+    {
+      "avg_border_slope_deg": 2.14,
+      "from_county": "jz-adm-3fed12c664be7095d3bb",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 174.93,
+      "to_county": "jz-adm-e8df72b20de573dfdebf"
+    },
+    {
+      "avg_border_slope_deg": 2.7,
+      "from_county": "jz-adm-3fed12c664be7095d3bb",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 95.86,
+      "to_county": "jz-adm-ed5613cc41c8f66043d2"
+    },
+    {
+      "avg_border_slope_deg": 2.49,
+      "from_county": "jz-adm-4062fa3f9a561796384b",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.75,
+      "to_county": "jz-adm-522e75ad74778c4b19c1"
+    },
+    {
+      "avg_border_slope_deg": 2.35,
+      "from_county": "jz-adm-4062fa3f9a561796384b",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.18,
+      "to_county": "jz-adm-5bf63f992c6b5b41d773"
+    },
+    {
+      "avg_border_slope_deg": 3.65,
+      "from_county": "jz-adm-4062fa3f9a561796384b",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.88,
+      "to_county": "jz-adm-6f98605e5e6b0e3c5165"
+    },
+    {
+      "avg_border_slope_deg": 2.37,
+      "from_county": "jz-adm-4062fa3f9a561796384b",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 81.46,
+      "to_county": "jz-adm-937c9885d33758a096ab"
+    },
+    {
+      "avg_border_slope_deg": 0.04,
+      "from_county": "jz-adm-430f6a2ce18d5aaa56b3",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.62,
+      "to_county": "jz-adm-5b1935068615ae5cf934"
+    },
+    {
+      "avg_border_slope_deg": 0.21,
+      "from_county": "jz-adm-430f6a2ce18d5aaa56b3",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 48.8,
+      "to_county": "jz-adm-d0a2df672ca278765d83"
+    },
+    {
+      "avg_border_slope_deg": 0.02,
+      "from_county": "jz-adm-430f6a2ce18d5aaa56b3",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 81.38,
+      "to_county": "jz-adm-e05e3442738ede3d5619"
+    },
+    {
+      "avg_border_slope_deg": 0.13,
+      "from_county": "jz-adm-430f6a2ce18d5aaa56b3",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.63,
+      "to_county": "jz-adm-ea01c8daffc6a24d3caf"
+    },
+    {
+      "avg_border_slope_deg": 3.91,
+      "from_county": "jz-adm-44a1f849fc88250a0ae1",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 210.93,
+      "to_county": "jz-adm-57ae3153ae5295412b7e"
+    },
+    {
+      "avg_border_slope_deg": 3.26,
+      "from_county": "jz-adm-44a1f849fc88250a0ae1",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.62,
+      "to_county": "jz-adm-6df191862390c29e0f8d"
+    },
+    {
+      "avg_border_slope_deg": 1.44,
+      "from_county": "jz-adm-44a1f849fc88250a0ae1",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.43,
+      "to_county": "jz-adm-81e45872074d32a81374"
+    },
+    {
+      "avg_border_slope_deg": 3.15,
+      "from_county": "jz-adm-44a1f849fc88250a0ae1",
+      "has_river_corridor": true,
+      "is_contested_edge": false,
+      "shared_border_km": 129.65,
+      "to_county": "jz-adm-9d985803b181c346b5f1"
+    },
+    {
+      "avg_border_slope_deg": 3.14,
+      "from_county": "jz-adm-44a1f849fc88250a0ae1",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.61,
+      "to_county": "jz-adm-c85b126791c735243e27"
+    },
+    {
+      "avg_border_slope_deg": 2.88,
+      "from_county": "jz-adm-44a1f849fc88250a0ae1",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 210.99,
+      "to_county": "jz-adm-f23d4aa6abe8c92607c9"
+    },
+    {
+      "avg_border_slope_deg": 1.65,
+      "from_county": "jz-adm-44c1e313898871e00185",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.47,
+      "to_county": "jz-adm-68293891534ed50d8001"
+    },
+    {
+      "avg_border_slope_deg": 0.22,
+      "from_county": "jz-adm-44c1e313898871e00185",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.29,
+      "to_county": "jz-adm-6f98605e5e6b0e3c5165"
+    },
+    {
+      "avg_border_slope_deg": 1.31,
+      "from_county": "jz-adm-44c1e313898871e00185",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.88,
+      "to_county": "jz-adm-b9ceda0909fd81e24fae"
+    },
+    {
+      "avg_border_slope_deg": 5.08,
+      "from_county": "jz-adm-45325ae957b9a1ba4b69",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.29,
+      "to_county": "jz-adm-5a5cd6740f889b9a0e8a"
+    },
+    {
+      "avg_border_slope_deg": 0.19,
+      "from_county": "jz-adm-45325ae957b9a1ba4b69",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.29,
+      "to_county": "jz-adm-6f98605e5e6b0e3c5165"
+    },
+    {
+      "avg_border_slope_deg": 4.22,
+      "from_county": "jz-adm-45325ae957b9a1ba4b69",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.58,
+      "to_county": "jz-adm-8948e9d7928c37ec04e9"
+    },
+    {
+      "avg_border_slope_deg": 2.78,
+      "from_county": "jz-adm-45325ae957b9a1ba4b69",
+      "has_river_corridor": true,
+      "is_contested_edge": false,
+      "shared_border_km": 48.88,
+      "to_county": "jz-adm-fce9d1eaa38fbfa1de56"
+    },
+    {
+      "avg_border_slope_deg": 0.04,
+      "from_county": "jz-adm-45b5cdd4ad3f5b2dbe9d",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.01,
+      "to_county": "jz-adm-9f4ce60734786273f072"
+    },
+    {
+      "avg_border_slope_deg": 0.23,
+      "from_county": "jz-adm-45b5cdd4ad3f5b2dbe9d",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 32.51,
+      "to_county": "jz-adm-ce792de06483ea95f465"
+    },
+    {
+      "avg_border_slope_deg": 0.55,
+      "from_county": "jz-adm-45b5cdd4ad3f5b2dbe9d",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.26,
+      "to_county": "jz-adm-d0a2df672ca278765d83"
+    },
+    {
+      "avg_border_slope_deg": 0.16,
+      "from_county": "jz-adm-45b5cdd4ad3f5b2dbe9d",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.77,
+      "to_county": "jz-adm-e4b612a54b0854401b6c"
+    },
+    {
+      "avg_border_slope_deg": 0.57,
+      "from_county": "jz-adm-47128783398b15cdf18a",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 276.96,
+      "to_county": "jz-adm-69a0b79f5d80debbfbd9"
+    },
+    {
+      "avg_border_slope_deg": 0.97,
+      "from_county": "jz-adm-47128783398b15cdf18a",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 195.56,
+      "to_county": "jz-adm-76794e439f0db738d85d"
+    },
+    {
+      "avg_border_slope_deg": 0.02,
+      "from_county": "jz-adm-47128783398b15cdf18a",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 114.07,
+      "to_county": "jz-adm-996a367d8a82d59e291b"
+    },
+    {
+      "avg_border_slope_deg": 0.62,
+      "from_county": "jz-adm-495c10f4c703a4945bfb",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 178.56,
+      "to_county": "jz-adm-993dac4ac68e6f77e5a5"
+    },
+    {
+      "avg_border_slope_deg": 2.33,
+      "from_county": "jz-adm-4b64964dae93c4eebacb",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.29,
+      "to_county": "jz-adm-6d579fd30e7da6dcea56"
+    },
+    {
+      "avg_border_slope_deg": 1.69,
+      "from_county": "jz-adm-4b64964dae93c4eebacb",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 97.78,
+      "to_county": "jz-adm-e473a1cdb523656f9fd2"
+    },
+    {
+      "avg_border_slope_deg": 1.34,
+      "from_county": "jz-adm-4b64964dae93c4eebacb",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 114.08,
+      "to_county": "jz-adm-fab5a46c9053c59d6e09"
+    },
+    {
+      "avg_border_slope_deg": 1.76,
+      "from_county": "jz-adm-4bdfa42c4af2d7a19d85",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.89,
+      "to_county": "jz-adm-68293891534ed50d8001"
+    },
+    {
+      "avg_border_slope_deg": 2.38,
+      "from_county": "jz-adm-4bdfa42c4af2d7a19d85",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 16.3,
+      "to_county": "jz-adm-a90898236ee54948f7e3"
+    },
+    {
+      "avg_border_slope_deg": 1.88,
+      "from_county": "jz-adm-4bdfa42c4af2d7a19d85",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.59,
+      "to_county": "jz-adm-b9ceda0909fd81e24fae"
+    },
+    {
+      "avg_border_slope_deg": 1.65,
+      "from_county": "jz-adm-4bdfa42c4af2d7a19d85",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 81.47,
+      "to_county": "jz-adm-c64068338fc2f9e8f4ea"
+    },
+    {
+      "avg_border_slope_deg": 2.05,
+      "from_county": "jz-adm-4bdfa42c4af2d7a19d85",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 114.05,
+      "to_county": "jz-adm-f0ad833847e51845366f"
+    },
+    {
+      "avg_border_slope_deg": 1.37,
+      "from_county": "jz-adm-4bdfa42c4af2d7a19d85",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.18,
+      "to_county": "jz-adm-f65aab65b2c4f1edaddc"
+    },
+    {
+      "avg_border_slope_deg": 0.89,
+      "from_county": "jz-adm-4eb280ca3d743e428940",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 32.46,
+      "to_county": "jz-adm-be581c1852cc6ce020c1"
+    },
+    {
+      "avg_border_slope_deg": 1.6,
+      "from_county": "jz-adm-5132a395b04079916eaa",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 228.15,
+      "to_county": "jz-adm-daa8197a4fbfc82a360e"
+    },
+    {
+      "avg_border_slope_deg": 2.59,
+      "from_county": "jz-adm-522e75ad74778c4b19c1",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.43,
+      "to_county": "jz-adm-879a37f3e0004fe6a325"
+    },
+    {
+      "avg_border_slope_deg": 2.84,
+      "from_county": "jz-adm-522e75ad74778c4b19c1",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.87,
+      "to_county": "jz-adm-8948e9d7928c37ec04e9"
+    },
+    {
+      "avg_border_slope_deg": 2.86,
+      "from_county": "jz-adm-522e75ad74778c4b19c1",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.15,
+      "to_county": "jz-adm-937c9885d33758a096ab"
+    },
+    {
+      "avg_border_slope_deg": 3.46,
+      "from_county": "jz-adm-522e75ad74778c4b19c1",
+      "has_river_corridor": true,
+      "is_contested_edge": false,
+      "shared_border_km": 32.58,
+      "to_county": "jz-adm-fce9d1eaa38fbfa1de56"
+    },
+    {
+      "avg_border_slope_deg": 4.27,
+      "from_county": "jz-adm-5343827fa48caed7d513",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 146.51,
+      "to_county": "jz-adm-69050da77e65e8aad5ad"
+    },
+    {
+      "avg_border_slope_deg": 3.79,
+      "from_county": "jz-adm-5343827fa48caed7d513",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.63,
+      "to_county": "jz-adm-c7745c579a8e2cf8019c"
+    },
+    {
+      "avg_border_slope_deg": 2.51,
+      "from_county": "jz-adm-5343827fa48caed7d513",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 243.77,
+      "to_county": "jz-adm-ec8c4216037a43e767a3"
+    },
+    {
+      "avg_border_slope_deg": 0.17,
+      "from_county": "jz-adm-54f45fb04497261b28cf",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 292.07,
+      "to_county": "jz-adm-b75f91dd1b54cc422474"
+    },
+    {
+      "avg_border_slope_deg": 2.67,
+      "from_county": "jz-adm-54f45fb04497261b28cf",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.65,
+      "to_county": "jz-adm-ecad6f5d77c69e67de85"
+    },
+    {
+      "avg_border_slope_deg": 1.91,
+      "from_county": "jz-adm-559c606eaf003d1ac487",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 114.07,
+      "to_county": "jz-adm-8800cfa9dfb4f3adad84"
+    },
+    {
+      "avg_border_slope_deg": 1.1,
+      "from_county": "jz-adm-559c606eaf003d1ac487",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.3,
+      "to_county": "jz-adm-9b7a2f3aaa9816f10b61"
+    },
+    {
+      "avg_border_slope_deg": 1.98,
+      "from_county": "jz-adm-559c606eaf003d1ac487",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 114.07,
+      "to_county": "jz-adm-ce024ef644bb9ce7b13c"
+    },
+    {
+      "avg_border_slope_deg": 1.65,
+      "from_county": "jz-adm-569a1964883d2734e6ba",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.86,
+      "to_county": "jz-adm-5b71fbdf93c9c868071c"
+    },
+    {
+      "avg_border_slope_deg": 4.59,
+      "from_county": "jz-adm-569a1964883d2734e6ba",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.85,
+      "to_county": "jz-adm-879a37f3e0004fe6a325"
+    },
+    {
+      "avg_border_slope_deg": 2.38,
+      "from_county": "jz-adm-569a1964883d2734e6ba",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.74,
+      "to_county": "jz-adm-937c9885d33758a096ab"
+    },
+    {
+      "avg_border_slope_deg": 4.71,
+      "from_county": "jz-adm-569a1964883d2734e6ba",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.56,
+      "to_county": "jz-adm-e1d56a91de0e7a4dc57b"
+    },
+    {
+      "avg_border_slope_deg": 1.03,
+      "from_county": "jz-adm-569a1964883d2734e6ba",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 65.17,
+      "to_county": "jz-adm-e64416cacfbef2e644f2"
+    },
+    {
+      "avg_border_slope_deg": 3.62,
+      "from_county": "jz-adm-57ae3153ae5295412b7e",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.62,
+      "to_county": "jz-adm-6df191862390c29e0f8d"
+    },
+    {
+      "avg_border_slope_deg": 5.33,
+      "from_county": "jz-adm-57ae3153ae5295412b7e",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 210.96,
+      "to_county": "jz-adm-d16cda0de6b083a91c9e"
+    },
+    {
+      "avg_border_slope_deg": 5.64,
+      "from_county": "jz-adm-57ae3153ae5295412b7e",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.49,
+      "to_county": "jz-adm-f23d4aa6abe8c92607c9"
+    },
+    {
+      "avg_border_slope_deg": 6.37,
+      "from_county": "jz-adm-57ae3153ae5295412b7e",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 113.75,
+      "to_county": "xicheng"
+    },
+    {
+      "avg_border_slope_deg": 3.17,
+      "from_county": "jz-adm-5947b1c657c82c048b71",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.16,
+      "to_county": "jz-adm-9f009a88d81208527f62"
+    },
+    {
+      "avg_border_slope_deg": 2.94,
+      "from_county": "jz-adm-5947b1c657c82c048b71",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 130.26,
+      "to_county": "jz-adm-d7be5d4c7a9877ca7e3d"
+    },
+    {
+      "avg_border_slope_deg": 4.11,
+      "from_county": "jz-adm-5947b1c657c82c048b71",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 81.39,
+      "to_county": "mianyang"
+    },
+    {
+      "avg_border_slope_deg": 3.52,
+      "from_county": "jz-adm-5a5cd6740f889b9a0e8a",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.43,
+      "to_county": "jz-adm-63e881788a8ba64e51b6"
+    },
+    {
+      "avg_border_slope_deg": 3.89,
+      "from_county": "jz-adm-5a5cd6740f889b9a0e8a",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 130.28,
+      "to_county": "jz-adm-8948e9d7928c37ec04e9"
+    },
+    {
+      "avg_border_slope_deg": 1.46,
+      "from_county": "jz-adm-5a5cd6740f889b9a0e8a",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 16.29,
+      "to_county": "jz-adm-d5a221f861642dbd9a44"
+    },
+    {
+      "avg_border_slope_deg": 4.08,
+      "from_county": "jz-adm-5a5cd6740f889b9a0e8a",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 32.56,
+      "to_county": "xicheng"
+    },
+    {
+      "avg_border_slope_deg": 0.02,
+      "from_county": "jz-adm-5b1935068615ae5cf934",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.27,
+      "to_county": "jz-adm-9c8319a5aa5256f64364"
+    },
+    {
+      "avg_border_slope_deg": 0.22,
+      "from_county": "jz-adm-5b1935068615ae5cf934",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 48.79,
+      "to_county": "jz-adm-d0a2df672ca278765d83"
+    },
+    {
+      "avg_border_slope_deg": 0.01,
+      "from_county": "jz-adm-5b1935068615ae5cf934",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.28,
+      "to_county": "jz-adm-e05e3442738ede3d5619"
+    },
+    {
+      "avg_border_slope_deg": 0.05,
+      "from_county": "jz-adm-5b1935068615ae5cf934",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 113.86,
+      "to_county": "jz-adm-e4b612a54b0854401b6c"
+    },
+    {
+      "avg_border_slope_deg": 0.34,
+      "from_county": "jz-adm-5b71fbdf93c9c868071c",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.15,
+      "to_county": "jz-adm-be9edaf8ee715aa514fa"
+    },
+    {
+      "avg_border_slope_deg": 0.87,
+      "from_county": "jz-adm-5bf63f992c6b5b41d773",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.29,
+      "to_county": "jz-adm-6f98605e5e6b0e3c5165"
+    },
+    {
+      "avg_border_slope_deg": 1.84,
+      "from_county": "jz-adm-5bf63f992c6b5b41d773",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.9,
+      "to_county": "jz-adm-915f99726c5a77526b24"
+    },
+    {
+      "avg_border_slope_deg": 3.19,
+      "from_county": "jz-adm-5bf63f992c6b5b41d773",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 114.07,
+      "to_county": "jz-adm-937c9885d33758a096ab"
+    },
+    {
+      "avg_border_slope_deg": 2.24,
+      "from_county": "jz-adm-5bf63f992c6b5b41d773",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.6,
+      "to_county": "jz-adm-e64416cacfbef2e644f2"
+    },
+    {
+      "avg_border_slope_deg": 1.73,
+      "from_county": "jz-adm-5bf63f992c6b5b41d773",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 244.46,
+      "to_county": "jz-adm-ecafbdd8789838d9f55f"
+    },
+    {
+      "avg_border_slope_deg": 4.73,
+      "from_county": "jz-adm-63e881788a8ba64e51b6",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.84,
+      "to_county": "jz-adm-c64068338fc2f9e8f4ea"
+    },
+    {
+      "avg_border_slope_deg": 4.61,
+      "from_county": "jz-adm-63e881788a8ba64e51b6",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.71,
+      "to_county": "jz-adm-d5a221f861642dbd9a44"
+    },
+    {
+      "avg_border_slope_deg": 4.04,
+      "from_county": "jz-adm-63e881788a8ba64e51b6",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.12,
+      "to_county": "xicheng"
+    },
+    {
+      "avg_border_slope_deg": 3.79,
+      "from_county": "jz-adm-65b8913ab18bcf19a1d3",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 144.51,
+      "to_county": "jz-adm-72691877be1e5a9fa389"
+    },
+    {
+      "avg_border_slope_deg": 2.55,
+      "from_county": "jz-adm-65b8913ab18bcf19a1d3",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 208.9,
+      "to_county": "jz-adm-7e36d74e09435dee676e"
+    },
+    {
+      "avg_border_slope_deg": 3.02,
+      "from_county": "jz-adm-65b8913ab18bcf19a1d3",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 464.13,
+      "to_county": "jz-adm-9934996eba36c95d5317"
+    },
+    {
+      "avg_border_slope_deg": 3.11,
+      "from_county": "jz-adm-65b8913ab18bcf19a1d3",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 143.76,
+      "to_county": "jz-adm-c2d9ae8659759f703cb1"
+    },
+    {
+      "avg_border_slope_deg": 0.47,
+      "from_county": "jz-adm-6657ba27df1b2779dc25",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 110.45,
+      "to_county": "jz-adm-e04f9ea3d13c577d608e"
+    },
+    {
+      "avg_border_slope_deg": 7.39,
+      "from_county": "jz-adm-668501e7a845ccd64eb0",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.36,
+      "to_county": "jz-adm-80cb1932dcb0c13ba87e"
+    },
+    {
+      "avg_border_slope_deg": 2.88,
+      "from_county": "jz-adm-668501e7a845ccd64eb0",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 48.86,
+      "to_county": "jz-adm-9eb2227d6f763e1fee91"
+    },
+    {
+      "avg_border_slope_deg": 4.14,
+      "from_county": "jz-adm-668501e7a845ccd64eb0",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.67,
+      "to_county": "jz-adm-d7be5d4c7a9877ca7e3d"
+    },
+    {
+      "avg_border_slope_deg": 2.33,
+      "from_county": "jz-adm-668501e7a845ccd64eb0",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 32.57,
+      "to_county": "jz-adm-fb1202df709b6d29f5e2"
+    },
+    {
+      "avg_border_slope_deg": 0.99,
+      "from_county": "jz-adm-68293891534ed50d8001",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 65.18,
+      "to_county": "jz-adm-6f98605e5e6b0e3c5165"
+    },
+    {
+      "avg_border_slope_deg": 1.76,
+      "from_county": "jz-adm-68293891534ed50d8001",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.3,
+      "to_county": "jz-adm-b9ceda0909fd81e24fae"
+    },
+    {
+      "avg_border_slope_deg": 1.11,
+      "from_county": "jz-adm-68293891534ed50d8001",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 277.06,
+      "to_county": "jz-adm-ecafbdd8789838d9f55f"
+    },
+    {
+      "avg_border_slope_deg": 0.77,
+      "from_county": "jz-adm-69050da77e65e8aad5ad",
+      "has_river_corridor": true,
+      "is_contested_edge": false,
+      "shared_border_km": 325.77,
+      "to_county": "jz-adm-69a0b79f5d80debbfbd9"
+    },
+    {
+      "avg_border_slope_deg": 0.02,
+      "from_county": "jz-adm-69050da77e65e8aad5ad",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.45,
+      "to_county": "jz-adm-996a367d8a82d59e291b"
+    },
+    {
+      "avg_border_slope_deg": 0.65,
+      "from_county": "jz-adm-69050da77e65e8aad5ad",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 293.09,
+      "to_county": "jz-adm-c7745c579a8e2cf8019c"
+    },
+    {
+      "avg_border_slope_deg": 0.02,
+      "from_county": "jz-adm-69a0b79f5d80debbfbd9",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.76,
+      "to_county": "jz-adm-996a367d8a82d59e291b"
+    },
+    {
+      "avg_border_slope_deg": 2.84,
+      "from_county": "jz-adm-6a9ecaa84a874e5dac04",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 80.24,
+      "to_county": "jz-adm-72691877be1e5a9fa389"
+    },
+    {
+      "avg_border_slope_deg": 3.05,
+      "from_county": "jz-adm-6a9ecaa84a874e5dac04",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 128.11,
+      "to_county": "jz-adm-7ea2a891a4440f6fc7ab"
+    },
+    {
+      "avg_border_slope_deg": 3.49,
+      "from_county": "jz-adm-6a9ecaa84a874e5dac04",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 47.98,
+      "to_county": "jz-adm-c2d9ae8659759f703cb1"
+    },
+    {
+      "avg_border_slope_deg": 2.51,
+      "from_county": "jz-adm-6ca751540dd3177382c2",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.33,
+      "to_county": "jz-adm-73b631a0bdfccddff4a6"
+    },
+    {
+      "avg_border_slope_deg": 1.22,
+      "from_county": "jz-adm-6ca751540dd3177382c2",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 112.77,
+      "to_county": "jz-adm-907f311b708988273ae4"
+    },
+    {
+      "avg_border_slope_deg": 1.95,
+      "from_county": "jz-adm-6ca751540dd3177382c2",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 240.82,
+      "to_county": "jz-adm-befba40f57ca62552f2a"
+    },
+    {
+      "avg_border_slope_deg": 4.91,
+      "from_county": "jz-adm-6ca751540dd3177382c2",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 80.32,
+      "to_county": "jz-adm-d64cb074066465cd2ee5"
+    },
+    {
+      "avg_border_slope_deg": 2.48,
+      "from_county": "jz-adm-6ca751540dd3177382c2",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 128.1,
+      "to_county": "jz-adm-ed5613cc41c8f66043d2"
+    },
+    {
+      "avg_border_slope_deg": 1.85,
+      "from_county": "jz-adm-6d579fd30e7da6dcea56",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.87,
+      "to_county": "jz-adm-9eb2227d6f763e1fee91"
+    },
+    {
+      "avg_border_slope_deg": 2.53,
+      "from_county": "jz-adm-6d579fd30e7da6dcea56",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 48.88,
+      "to_county": "jz-adm-9f009a88d81208527f62"
+    },
+    {
+      "avg_border_slope_deg": 2.46,
+      "from_county": "jz-adm-6d579fd30e7da6dcea56",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 65.17,
+      "to_county": "jz-adm-d46e8f1e8a7c2bddbb00"
+    },
+    {
+      "avg_border_slope_deg": 2.2,
+      "from_county": "jz-adm-6d579fd30e7da6dcea56",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.29,
+      "to_county": "jz-adm-e473a1cdb523656f9fd2"
+    },
+    {
+      "avg_border_slope_deg": 1.88,
+      "from_county": "jz-adm-6df191862390c29e0f8d",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 225.68,
+      "to_county": "jz-adm-7e36d74e09435dee676e"
+    },
+    {
+      "avg_border_slope_deg": 3.31,
+      "from_county": "jz-adm-6df191862390c29e0f8d",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 355.46,
+      "to_county": "jz-adm-c85b126791c735243e27"
+    },
+    {
+      "avg_border_slope_deg": 1.18,
+      "from_county": "jz-adm-6f98605e5e6b0e3c5165",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.78,
+      "to_county": "jz-adm-ecafbdd8789838d9f55f"
+    },
+    {
+      "avg_border_slope_deg": 1.34,
+      "from_county": "jz-adm-6f98605e5e6b0e3c5165",
+      "has_river_corridor": true,
+      "is_contested_edge": false,
+      "shared_border_km": 65.17,
+      "to_county": "jz-adm-fce9d1eaa38fbfa1de56"
+    },
+    {
+      "avg_border_slope_deg": 0.01,
+      "from_county": "jz-adm-71097f2228ddff97e7c9",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.73,
+      "to_county": "jz-adm-7f116a91685fba053aff"
+    },
+    {
+      "avg_border_slope_deg": 0.01,
+      "from_county": "jz-adm-71097f2228ddff97e7c9",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 146.48,
+      "to_county": "jz-adm-90652de5d5cad22a014a"
+    },
+    {
+      "avg_border_slope_deg": 0.02,
+      "from_county": "jz-adm-71097f2228ddff97e7c9",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 113.99,
+      "to_county": "jz-adm-972349356881390ad1a3"
+    },
+    {
+      "avg_border_slope_deg": 0.01,
+      "from_county": "jz-adm-71097f2228ddff97e7c9",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.67,
+      "to_county": "jz-adm-b4fb69dcfaa3838166e3"
+    },
+    {
+      "avg_border_slope_deg": 2.62,
+      "from_county": "jz-adm-72691877be1e5a9fa389",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.12,
+      "to_county": "jz-adm-73b631a0bdfccddff4a6"
+    },
+    {
+      "avg_border_slope_deg": 2.56,
+      "from_county": "jz-adm-72691877be1e5a9fa389",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 225.41,
+      "to_county": "jz-adm-7e36d74e09435dee676e"
+    },
+    {
+      "avg_border_slope_deg": 1.54,
+      "from_county": "jz-adm-72691877be1e5a9fa389",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 80.34,
+      "to_county": "jz-adm-d64cb074066465cd2ee5"
+    },
+    {
+      "avg_border_slope_deg": 0.98,
+      "from_county": "jz-adm-7390b4a4a1c354de08a5",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 276.17,
+      "to_county": "jz-adm-78521a589af034a1edcf"
+    },
+    {
+      "avg_border_slope_deg": 1.62,
+      "from_county": "jz-adm-73b631a0bdfccddff4a6",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 112.95,
+      "to_county": "jz-adm-907f311b708988273ae4"
+    },
+    {
+      "avg_border_slope_deg": 2.08,
+      "from_county": "jz-adm-75379ea2701bcd3427ad",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 237.35,
+      "to_county": "jz-adm-e04f9ea3d13c577d608e"
+    },
+    {
+      "avg_border_slope_deg": 2.0,
+      "from_county": "jz-adm-756db3593b76598ee0ac",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.19,
+      "to_county": "jz-adm-8800cfa9dfb4f3adad84"
+    },
+    {
+      "avg_border_slope_deg": 3.0,
+      "from_county": "jz-adm-756db3593b76598ee0ac",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 130.39,
+      "to_county": "jz-adm-b3c5cc5f78b5f9e25237"
+    },
+    {
+      "avg_border_slope_deg": 0.02,
+      "from_county": "jz-adm-76794e439f0db738d85d",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 130.39,
+      "to_county": "jz-adm-996a367d8a82d59e291b"
+    },
+    {
+      "avg_border_slope_deg": 1.72,
+      "from_county": "jz-adm-76794e439f0db738d85d",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 195.58,
+      "to_county": "jz-adm-a6036177554500f5a95d"
+    },
+    {
+      "avg_border_slope_deg": 0.02,
+      "from_county": "jz-adm-76794e439f0db738d85d",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.79,
+      "to_county": "jz-adm-e5157dd73d4e828d01e4"
+    },
+    {
+      "avg_border_slope_deg": 2.32,
+      "from_county": "jz-adm-7e36d74e09435dee676e",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 161.43,
+      "to_county": "jz-adm-98f96e5e475ae2ddfde5"
+    },
+    {
+      "avg_border_slope_deg": 2.25,
+      "from_county": "jz-adm-7e36d74e09435dee676e",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 64.36,
+      "to_county": "jz-adm-c85b126791c735243e27"
+    },
+    {
+      "avg_border_slope_deg": 3.94,
+      "from_county": "jz-adm-7ea2a891a4440f6fc7ab",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 79.9,
+      "to_county": "jz-adm-c2d9ae8659759f703cb1"
+    },
+    {
+      "avg_border_slope_deg": 3.44,
+      "from_county": "jz-adm-7ea2a891a4440f6fc7ab",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 47.93,
+      "to_county": "jz-adm-e7b09593332cafdc3799"
+    },
+    {
+      "avg_border_slope_deg": 3.99,
+      "from_county": "jz-adm-7ea2a891a4440f6fc7ab",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 144.01,
+      "to_county": "jz-adm-ed5613cc41c8f66043d2"
+    },
+    {
+      "avg_border_slope_deg": 0.02,
+      "from_county": "jz-adm-7f116a91685fba053aff",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 114.04,
+      "to_county": "jz-adm-972349356881390ad1a3"
+    },
+    {
+      "avg_border_slope_deg": 0.02,
+      "from_county": "jz-adm-7f116a91685fba053aff",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.87,
+      "to_county": "jz-adm-be9edaf8ee715aa514fa"
+    },
+    {
+      "avg_border_slope_deg": 0.03,
+      "from_county": "jz-adm-7f116a91685fba053aff",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 211.84,
+      "to_county": "jz-adm-e5157dd73d4e828d01e4"
+    },
+    {
+      "avg_border_slope_deg": 4.57,
+      "from_county": "jz-adm-80cb1932dcb0c13ba87e",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 178.85,
+      "to_county": "jz-adm-85a0e2416acc98b9ec2c"
+    },
+    {
+      "avg_border_slope_deg": 5.4,
+      "from_county": "jz-adm-80cb1932dcb0c13ba87e",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.09,
+      "to_county": "jz-adm-d7be5d4c7a9877ca7e3d"
+    },
+    {
+      "avg_border_slope_deg": 3.86,
+      "from_county": "jz-adm-80cb1932dcb0c13ba87e",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.03,
+      "to_county": "jz-adm-f23d4aa6abe8c92607c9"
+    },
+    {
+      "avg_border_slope_deg": 4.58,
+      "from_county": "jz-adm-80cb1932dcb0c13ba87e",
+      "has_river_corridor": true,
+      "is_contested_edge": false,
+      "shared_border_km": 146.41,
+      "to_county": "mianyang"
+    },
+    {
+      "avg_border_slope_deg": 4.46,
+      "from_county": "jz-adm-80cb1932dcb0c13ba87e",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 48.79,
+      "to_county": "nanzheng"
+    },
+    {
+      "avg_border_slope_deg": 3.43,
+      "from_county": "jz-adm-81e45872074d32a81374",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 275.09,
+      "to_county": "jz-adm-9a0bc3bb74e2099eca5e"
+    },
+    {
+      "avg_border_slope_deg": 3.32,
+      "from_county": "jz-adm-81e45872074d32a81374",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.2,
+      "to_county": "jz-adm-9d985803b181c346b5f1"
+    },
+    {
+      "avg_border_slope_deg": 4.49,
+      "from_county": "jz-adm-81e45872074d32a81374",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 194.01,
+      "to_county": "jz-adm-c85b126791c735243e27"
+    },
+    {
+      "avg_border_slope_deg": 3.18,
+      "from_county": "jz-adm-81e45872074d32a81374",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 48.65,
+      "to_county": "jz-adm-f23d4aa6abe8c92607c9"
+    },
+    {
+      "avg_border_slope_deg": 0.28,
+      "from_county": "jz-adm-8406c71270a7e321a8cd",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 113.74,
+      "to_county": "jz-adm-859da19a831a420f82a0"
+    },
+    {
+      "avg_border_slope_deg": 0.24,
+      "from_county": "jz-adm-8406c71270a7e321a8cd",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.53,
+      "to_county": "jz-adm-90652de5d5cad22a014a"
+    },
+    {
+      "avg_border_slope_deg": 0.45,
+      "from_county": "jz-adm-8406c71270a7e321a8cd",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 146.26,
+      "to_county": "jz-adm-a379d60f4d3f116d8074"
+    },
+    {
+      "avg_border_slope_deg": 0.13,
+      "from_county": "jz-adm-8406c71270a7e321a8cd",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 32.48,
+      "to_county": "jz-adm-ba4ecdefbb5f0be216dc"
+    },
+    {
+      "avg_border_slope_deg": 0.38,
+      "from_county": "jz-adm-8406c71270a7e321a8cd",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 81.3,
+      "to_county": "jz-adm-d0a2df672ca278765d83"
+    },
+    {
+      "avg_border_slope_deg": 0.41,
+      "from_county": "jz-adm-8406c71270a7e321a8cd",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.33,
+      "to_county": "jz-adm-ea01c8daffc6a24d3caf"
+    },
+    {
+      "avg_border_slope_deg": 0.44,
+      "from_county": "jz-adm-859da19a831a420f82a0",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.0,
+      "to_county": "jz-adm-864e921a85cb9c92677e"
+    },
+    {
+      "avg_border_slope_deg": 0.11,
+      "from_county": "jz-adm-859da19a831a420f82a0",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.2,
+      "to_county": "jz-adm-ba4ecdefbb5f0be216dc"
+    },
+    {
+      "avg_border_slope_deg": 0.39,
+      "from_county": "jz-adm-85a0e2416acc98b9ec2c",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.42,
+      "to_county": "jz-adm-be581c1852cc6ce020c1"
+    },
+    {
+      "avg_border_slope_deg": 0.28,
+      "from_county": "jz-adm-864e921a85cb9c92677e",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.24,
+      "to_county": "jz-adm-ba4ecdefbb5f0be216dc"
+    },
+    {
+      "avg_border_slope_deg": 0.32,
+      "from_county": "jz-adm-864e921a85cb9c92677e",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.74,
+      "to_county": "jz-adm-ce792de06483ea95f465"
+    },
+    {
+      "avg_border_slope_deg": 0.35,
+      "from_county": "jz-adm-864e921a85cb9c92677e",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.51,
+      "to_county": "jz-adm-d0a2df672ca278765d83"
+    },
+    {
+      "avg_border_slope_deg": 0.75,
+      "from_county": "jz-adm-8796b5afa64c3d23e0b8",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 260.74,
+      "to_county": "jz-adm-996a367d8a82d59e291b"
+    },
+    {
+      "avg_border_slope_deg": 0.6,
+      "from_county": "jz-adm-8796b5afa64c3d23e0b8",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 179.28,
+      "to_county": "jz-adm-daa8197a4fbfc82a360e"
+    },
+    {
+      "avg_border_slope_deg": 2.54,
+      "from_county": "jz-adm-879a37f3e0004fe6a325",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 130.27,
+      "to_county": "jz-adm-8948e9d7928c37ec04e9"
+    },
+    {
+      "avg_border_slope_deg": 3.23,
+      "from_county": "jz-adm-879a37f3e0004fe6a325",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.29,
+      "to_county": "jz-adm-937c9885d33758a096ab"
+    },
+    {
+      "avg_border_slope_deg": 3.43,
+      "from_county": "jz-adm-879a37f3e0004fe6a325",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.68,
+      "to_county": "jz-adm-e1d56a91de0e7a4dc57b"
+    },
+    {
+      "avg_border_slope_deg": 2.79,
+      "from_county": "jz-adm-879a37f3e0004fe6a325",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 113.94,
+      "to_county": "xi"
+    },
+    {
+      "avg_border_slope_deg": 3.09,
+      "from_county": "jz-adm-8800cfa9dfb4f3adad84",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.6,
+      "to_county": "jz-adm-9b7a2f3aaa9816f10b61"
+    },
+    {
+      "avg_border_slope_deg": 3.17,
+      "from_county": "jz-adm-8800cfa9dfb4f3adad84",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.6,
+      "to_county": "jz-adm-b3c5cc5f78b5f9e25237"
+    },
+    {
+      "avg_border_slope_deg": 4.0,
+      "from_county": "jz-adm-8948e9d7928c37ec04e9",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.87,
+      "to_county": "jz-adm-fce9d1eaa38fbfa1de56"
+    },
+    {
+      "avg_border_slope_deg": 4.69,
+      "from_county": "jz-adm-8948e9d7928c37ec04e9",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.11,
+      "to_county": "xi"
+    },
+    {
+      "avg_border_slope_deg": 3.3,
+      "from_county": "jz-adm-8948e9d7928c37ec04e9",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.55,
+      "to_county": "xicheng"
+    },
+    {
+      "avg_border_slope_deg": 0.01,
+      "from_county": "jz-adm-90652de5d5cad22a014a",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 65.11,
+      "to_county": "jz-adm-972349356881390ad1a3"
+    },
+    {
+      "avg_border_slope_deg": 0.25,
+      "from_county": "jz-adm-90652de5d5cad22a014a",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 211.31,
+      "to_county": "jz-adm-a379d60f4d3f116d8074"
+    },
+    {
+      "avg_border_slope_deg": 2.68,
+      "from_county": "jz-adm-90652de5d5cad22a014a",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.2,
+      "to_county": "jz-adm-ad1a79a4001baa1929ee"
+    },
+    {
+      "avg_border_slope_deg": 0.15,
+      "from_county": "jz-adm-90652de5d5cad22a014a",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 113.91,
+      "to_county": "jz-adm-ea01c8daffc6a24d3caf"
+    },
+    {
+      "avg_border_slope_deg": 0.95,
+      "from_county": "jz-adm-907f311b708988273ae4",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 161.84,
+      "to_county": "jz-adm-ad1a79a4001baa1929ee"
+    },
+    {
+      "avg_border_slope_deg": 2.38,
+      "from_county": "jz-adm-907f311b708988273ae4",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 321.65,
+      "to_county": "jz-adm-befba40f57ca62552f2a"
+    },
+    {
+      "avg_border_slope_deg": 4.74,
+      "from_county": "jz-adm-907f311b708988273ae4",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.39,
+      "to_county": "jz-adm-bf344682f20755d03758"
+    },
+    {
+      "avg_border_slope_deg": 2.03,
+      "from_county": "jz-adm-915f99726c5a77526b24",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 146.69,
+      "to_county": "jz-adm-a6036177554500f5a95d"
+    },
+    {
+      "avg_border_slope_deg": 0.72,
+      "from_county": "jz-adm-915f99726c5a77526b24",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 179.26,
+      "to_county": "jz-adm-e5157dd73d4e828d01e4"
+    },
+    {
+      "avg_border_slope_deg": 2.43,
+      "from_county": "jz-adm-915f99726c5a77526b24",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.48,
+      "to_county": "jz-adm-e64416cacfbef2e644f2"
+    },
+    {
+      "avg_border_slope_deg": 3.13,
+      "from_county": "jz-adm-937c9885d33758a096ab",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 114.07,
+      "to_county": "jz-adm-e64416cacfbef2e644f2"
+    },
+    {
+      "avg_border_slope_deg": 0.72,
+      "from_county": "jz-adm-9429de32eadc2db1e12a",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.19,
+      "to_county": "jz-adm-ba0f39caf83887a27784"
+    },
+    {
+      "avg_border_slope_deg": 3.93,
+      "from_county": "jz-adm-9429de32eadc2db1e12a",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.22,
+      "to_county": "jz-adm-f2b89cda43a87b24ab39"
+    },
+    {
+      "avg_border_slope_deg": 0.79,
+      "from_county": "jz-adm-96954417c6609baca84e",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 178.99,
+      "to_county": "jz-adm-c7745c579a8e2cf8019c"
+    },
+    {
+      "avg_border_slope_deg": 3.54,
+      "from_county": "jz-adm-96954417c6609baca84e",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.58,
+      "to_county": "jz-adm-ec8c4216037a43e767a3"
+    },
+    {
+      "avg_border_slope_deg": 0.18,
+      "from_county": "jz-adm-96954417c6609baca84e",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 113.85,
+      "to_county": "jz-adm-ecad6f5d77c69e67de85"
+    },
+    {
+      "avg_border_slope_deg": 0.66,
+      "from_county": "jz-adm-972349356881390ad1a3",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.6,
+      "to_county": "jz-adm-996a367d8a82d59e291b"
+    },
+    {
+      "avg_border_slope_deg": 0.23,
+      "from_county": "jz-adm-972349356881390ad1a3",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 162.88,
+      "to_county": "jz-adm-c1cd1d45e66a05cd5804"
+    },
+    {
+      "avg_border_slope_deg": 0.06,
+      "from_county": "jz-adm-972349356881390ad1a3",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.78,
+      "to_county": "jz-adm-e5157dd73d4e828d01e4"
+    },
+    {
+      "avg_border_slope_deg": 0.02,
+      "from_county": "jz-adm-972349356881390ad1a3",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 16.28,
+      "to_county": "jz-adm-ea01c8daffc6a24d3caf"
+    },
+    {
+      "avg_border_slope_deg": 1.37,
+      "from_county": "jz-adm-9934996eba36c95d5317",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 143.25,
+      "to_county": "jz-adm-c2d9ae8659759f703cb1"
+    },
+    {
+      "avg_border_slope_deg": 1.31,
+      "from_county": "jz-adm-9934996eba36c95d5317",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 349.64,
+      "to_county": "jz-adm-e04f9ea3d13c577d608e"
+    },
+    {
+      "avg_border_slope_deg": 0.38,
+      "from_county": "jz-adm-996a367d8a82d59e291b",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 146.69,
+      "to_county": "jz-adm-e5157dd73d4e828d01e4"
+    },
+    {
+      "avg_border_slope_deg": 2.28,
+      "from_county": "jz-adm-9a0bc3bb74e2099eca5e",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 420.05,
+      "to_county": "jz-adm-ba0f39caf83887a27784"
+    },
+    {
+      "avg_border_slope_deg": 2.02,
+      "from_county": "jz-adm-9a0bc3bb74e2099eca5e",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 96.76,
+      "to_county": "jz-adm-c85b126791c735243e27"
+    },
+    {
+      "avg_border_slope_deg": 2.73,
+      "from_county": "jz-adm-9a0bc3bb74e2099eca5e",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.22,
+      "to_county": "jz-adm-f23d4aa6abe8c92607c9"
+    },
+    {
+      "avg_border_slope_deg": 3.12,
+      "from_county": "jz-adm-9a110206cea73621eb18",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.27,
+      "to_county": "jz-adm-9c8319a5aa5256f64364"
+    },
+    {
+      "avg_border_slope_deg": 0.56,
+      "from_county": "jz-adm-9a110206cea73621eb18",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 129.82,
+      "to_county": "jz-adm-f1654d4ee585b7eafbf6"
+    },
+    {
+      "avg_border_slope_deg": 0.31,
+      "from_county": "jz-adm-9afdd8a9b40a57423bd8",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.65,
+      "to_county": "jz-adm-be581c1852cc6ce020c1"
+    },
+    {
+      "avg_border_slope_deg": 0.17,
+      "from_county": "jz-adm-9afdd8a9b40a57423bd8",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.22,
+      "to_county": "jz-adm-f2b89cda43a87b24ab39"
+    },
+    {
+      "avg_border_slope_deg": 2.03,
+      "from_county": "jz-adm-9b7a2f3aaa9816f10b61",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 179.28,
+      "to_county": "jz-adm-b3c5cc5f78b5f9e25237"
+    },
+    {
+      "avg_border_slope_deg": 1.58,
+      "from_county": "jz-adm-9b7a2f3aaa9816f10b61",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 162.95,
+      "to_county": "jz-adm-c8556703afb50b4efd9f"
+    },
+    {
+      "avg_border_slope_deg": 1.53,
+      "from_county": "jz-adm-9b7a2f3aaa9816f10b61",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.9,
+      "to_county": "jz-adm-ce024ef644bb9ce7b13c"
+    },
+    {
+      "avg_border_slope_deg": 1.97,
+      "from_county": "jz-adm-9b7a2f3aaa9816f10b61",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 130.39,
+      "to_county": "jz-adm-fab5a46c9053c59d6e09"
+    },
+    {
+      "avg_border_slope_deg": 0.28,
+      "from_county": "jz-adm-9c8319a5aa5256f64364",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 130.28,
+      "to_county": "jz-adm-a88312744614fb2ac93b"
+    },
+    {
+      "avg_border_slope_deg": 0.01,
+      "from_county": "jz-adm-9c8319a5aa5256f64364",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 48.83,
+      "to_county": "jz-adm-e05e3442738ede3d5619"
+    },
+    {
+      "avg_border_slope_deg": 0.01,
+      "from_county": "jz-adm-9c8319a5aa5256f64364",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 113.88,
+      "to_county": "jz-adm-e4b612a54b0854401b6c"
+    },
+    {
+      "avg_border_slope_deg": 4.6,
+      "from_county": "jz-adm-9d985803b181c346b5f1",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 129.56,
+      "to_county": "jz-adm-c85b126791c735243e27"
+    },
+    {
+      "avg_border_slope_deg": 1.68,
+      "from_county": "jz-adm-9eb2227d6f763e1fee91",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.58,
+      "to_county": "jz-adm-9f009a88d81208527f62"
+    },
+    {
+      "avg_border_slope_deg": 3.19,
+      "from_county": "jz-adm-9eb2227d6f763e1fee91",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.87,
+      "to_county": "jz-adm-d46e8f1e8a7c2bddbb00"
+    },
+    {
+      "avg_border_slope_deg": 2.56,
+      "from_county": "jz-adm-9eb2227d6f763e1fee91",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.29,
+      "to_county": "jz-adm-d7be5d4c7a9877ca7e3d"
+    },
+    {
+      "avg_border_slope_deg": 2.0,
+      "from_county": "jz-adm-9eb2227d6f763e1fee91",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.29,
+      "to_county": "jz-adm-fb1202df709b6d29f5e2"
+    },
+    {
+      "avg_border_slope_deg": 2.98,
+      "from_county": "jz-adm-9f009a88d81208527f62",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.17,
+      "to_county": "jz-adm-a90898236ee54948f7e3"
+    },
+    {
+      "avg_border_slope_deg": 2.67,
+      "from_county": "jz-adm-9f009a88d81208527f62",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.29,
+      "to_county": "jz-adm-d7be5d4c7a9877ca7e3d"
+    },
+    {
+      "avg_border_slope_deg": 2.02,
+      "from_county": "jz-adm-9f009a88d81208527f62",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.59,
+      "to_county": "jz-adm-e473a1cdb523656f9fd2"
+    },
+    {
+      "avg_border_slope_deg": 4.28,
+      "from_county": "jz-adm-9f009a88d81208527f62",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 48.87,
+      "to_county": "jz-adm-f65aab65b2c4f1edaddc"
+    },
+    {
+      "avg_border_slope_deg": 0.24,
+      "from_county": "jz-adm-9f4ce60734786273f072",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.25,
+      "to_county": "jz-adm-ce792de06483ea95f465"
+    },
+    {
+      "avg_border_slope_deg": 0.03,
+      "from_county": "jz-adm-9f4ce60734786273f072",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 48.77,
+      "to_county": "jz-adm-e4b612a54b0854401b6c"
+    },
+    {
+      "avg_border_slope_deg": 5.97,
+      "from_county": "jz-adm-a0a296ab4c4501d83628",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 81.06,
+      "to_county": "jz-adm-a1f24aebb347690b59d1"
+    },
+    {
+      "avg_border_slope_deg": 6.05,
+      "from_county": "jz-adm-a0a296ab4c4501d83628",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 227.24,
+      "to_county": "jz-adm-d16cda0de6b083a91c9e"
+    },
+    {
+      "avg_border_slope_deg": 4.63,
+      "from_county": "jz-adm-a0a296ab4c4501d83628",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.75,
+      "to_county": "xi"
+    },
+    {
+      "avg_border_slope_deg": 0.52,
+      "from_county": "jz-adm-a1f24aebb347690b59d1",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.22,
+      "to_county": "jz-adm-adff5b39588f1120a917"
+    },
+    {
+      "avg_border_slope_deg": 1.18,
+      "from_county": "jz-adm-a379d60f4d3f116d8074",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 146.1,
+      "to_county": "jz-adm-ad1a79a4001baa1929ee"
+    },
+    {
+      "avg_border_slope_deg": 0.18,
+      "from_county": "jz-adm-a379d60f4d3f116d8074",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.71,
+      "to_county": "jz-adm-ba4ecdefbb5f0be216dc"
+    },
+    {
+      "avg_border_slope_deg": 1.98,
+      "from_county": "jz-adm-a443740478224cdda269",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 341.34,
+      "to_county": "jz-adm-b75f91dd1b54cc422474"
+    },
+    {
+      "avg_border_slope_deg": 0.41,
+      "from_county": "jz-adm-a6036177554500f5a95d",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 179.28,
+      "to_county": "jz-adm-e5157dd73d4e828d01e4"
+    },
+    {
+      "avg_border_slope_deg": 0.04,
+      "from_county": "jz-adm-a88312744614fb2ac93b",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 114.01,
+      "to_county": "jz-adm-c1cd1d45e66a05cd5804"
+    },
+    {
+      "avg_border_slope_deg": 0.03,
+      "from_county": "jz-adm-a88312744614fb2ac93b",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 130.25,
+      "to_county": "jz-adm-e05e3442738ede3d5619"
+    },
+    {
+      "avg_border_slope_deg": 1.84,
+      "from_county": "jz-adm-a90898236ee54948f7e3",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.78,
+      "to_county": "jz-adm-e473a1cdb523656f9fd2"
+    },
+    {
+      "avg_border_slope_deg": 3.12,
+      "from_county": "jz-adm-a90898236ee54948f7e3",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.88,
+      "to_county": "jz-adm-f65aab65b2c4f1edaddc"
+    },
+    {
+      "avg_border_slope_deg": 1.5,
+      "from_county": "jz-adm-ad1a79a4001baa1929ee",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.35,
+      "to_county": "jz-adm-ba4ecdefbb5f0be216dc"
+    },
+    {
+      "avg_border_slope_deg": 1.85,
+      "from_county": "jz-adm-b9ceda0909fd81e24fae",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 48.88,
+      "to_county": "jz-adm-c64068338fc2f9e8f4ea"
+    },
+    {
+      "avg_border_slope_deg": 0.4,
+      "from_county": "jz-adm-b9ceda0909fd81e24fae",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.16,
+      "to_county": "jz-adm-d5a221f861642dbd9a44"
+    },
+    {
+      "avg_border_slope_deg": 0.4,
+      "from_county": "jz-adm-ba0f39caf83887a27784",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 64.8,
+      "to_county": "jz-adm-be581c1852cc6ce020c1"
+    },
+    {
+      "avg_border_slope_deg": 0.18,
+      "from_county": "jz-adm-ba4ecdefbb5f0be216dc",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.72,
+      "to_county": "jz-adm-ce792de06483ea95f465"
+    },
+    {
+      "avg_border_slope_deg": 2.38,
+      "from_county": "jz-adm-ba4ecdefbb5f0be216dc",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 113.55,
+      "to_county": "jz-adm-f1654d4ee585b7eafbf6"
+    },
+    {
+      "avg_border_slope_deg": 0.04,
+      "from_county": "jz-adm-c1cd1d45e66a05cd5804",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 65.13,
+      "to_county": "jz-adm-e05e3442738ede3d5619"
+    },
+    {
+      "avg_border_slope_deg": 0.03,
+      "from_county": "jz-adm-c1cd1d45e66a05cd5804",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.4,
+      "to_county": "jz-adm-ea01c8daffc6a24d3caf"
+    },
+    {
+      "avg_border_slope_deg": 2.7,
+      "from_county": "jz-adm-c2d9ae8659759f703cb1",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 158.6,
+      "to_county": "jz-adm-e04f9ea3d13c577d608e"
+    },
+    {
+      "avg_border_slope_deg": 3.52,
+      "from_county": "jz-adm-c2d9ae8659759f703cb1",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 111.69,
+      "to_county": "jz-adm-e7b09593332cafdc3799"
+    },
+    {
+      "avg_border_slope_deg": 2.14,
+      "from_county": "jz-adm-c2d9ae8659759f703cb1",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 270.14,
+      "to_county": "jz-adm-e8df72b20de573dfdebf"
+    },
+    {
+      "avg_border_slope_deg": 3.0,
+      "from_county": "jz-adm-c64068338fc2f9e8f4ea",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 81.44,
+      "to_county": "jz-adm-d5a221f861642dbd9a44"
+    },
+    {
+      "avg_border_slope_deg": 2.96,
+      "from_county": "jz-adm-c64068338fc2f9e8f4ea",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 97.73,
+      "to_county": "jz-adm-f0ad833847e51845366f"
+    },
+    {
+      "avg_border_slope_deg": 5.1,
+      "from_county": "jz-adm-c64068338fc2f9e8f4ea",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.28,
+      "to_county": "xicheng"
+    },
+    {
+      "avg_border_slope_deg": 4.78,
+      "from_county": "jz-adm-c7745c579a8e2cf8019c",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.53,
+      "to_county": "jz-adm-ec8c4216037a43e767a3"
+    },
+    {
+      "avg_border_slope_deg": 3.21,
+      "from_county": "jz-adm-ce024ef644bb9ce7b13c",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 65.17,
+      "to_county": "jz-adm-d46e8f1e8a7c2bddbb00"
+    },
+    {
+      "avg_border_slope_deg": 1.35,
+      "from_county": "jz-adm-ce024ef644bb9ce7b13c",
+      "has_river_corridor": false,
+      "is_contested_edge": false,
+      "shared_border_km": 114.08,
+      "to_county": "jz-adm-fab5a46c9053c59d6e09"
+    },
+    {
+      "avg_border_slope_deg": 0.56,
+      "from_county": "jz-adm-ce792de06483ea95f465",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.77,
+      "to_county": "jz-adm-d0a2df672ca278765d83"
+    },
+    {
+      "avg_border_slope_deg": 0.29,
+      "from_county": "jz-adm-d0a2df672ca278765d83",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 32.52,
+      "to_county": "jz-adm-e4b612a54b0854401b6c"
+    },
+    {
+      "avg_border_slope_deg": 0.29,
+      "from_county": "jz-adm-d0a2df672ca278765d83",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.27,
+      "to_county": "jz-adm-ea01c8daffc6a24d3caf"
+    },
+    {
+      "avg_border_slope_deg": 5.74,
+      "from_county": "jz-adm-d16cda0de6b083a91c9e",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.26,
+      "to_county": "xi"
+    },
+    {
+      "avg_border_slope_deg": 5.91,
+      "from_county": "jz-adm-d16cda0de6b083a91c9e",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 32.5,
+      "to_county": "xicheng"
+    },
+    {
+      "avg_border_slope_deg": 2.01,
+      "from_county": "jz-adm-d46e8f1e8a7c2bddbb00",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.88,
+      "to_county": "jz-adm-fab5a46c9053c59d6e09"
+    },
+    {
+      "avg_border_slope_deg": 2.87,
+      "from_county": "jz-adm-d7be5d4c7a9877ca7e3d",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 48.86,
+      "to_county": "jz-adm-fb1202df709b6d29f5e2"
+    },
+    {
+      "avg_border_slope_deg": 4.29,
+      "from_county": "jz-adm-d7be5d4c7a9877ca7e3d",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.27,
+      "to_county": "mianyang"
+    },
+    {
+      "avg_border_slope_deg": 1.99,
+      "from_county": "jz-adm-e04f9ea3d13c577d608e",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 110.75,
+      "to_county": "jz-adm-e8df72b20de573dfdebf"
+    },
+    {
+      "avg_border_slope_deg": 0.05,
+      "from_county": "jz-adm-e05e3442738ede3d5619",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.4,
+      "to_county": "jz-adm-ea01c8daffc6a24d3caf"
+    },
+    {
+      "avg_border_slope_deg": 2.35,
+      "from_county": "jz-adm-e1d56a91de0e7a4dc57b",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 113.88,
+      "to_county": "xi"
+    },
+    {
+      "avg_border_slope_deg": 2.13,
+      "from_county": "jz-adm-e7b09593332cafdc3799",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 175.22,
+      "to_county": "jz-adm-e8df72b20de573dfdebf"
+    },
+    {
+      "avg_border_slope_deg": 3.5,
+      "from_county": "jz-adm-e7b09593332cafdc3799",
+      "has_river_corridor": true,
+      "is_contested_edge": false,
+      "shared_border_km": 143.75,
+      "to_county": "jz-adm-ed5613cc41c8f66043d2"
+    },
+    {
+      "avg_border_slope_deg": 2.29,
+      "from_county": "jz-adm-ec8c4216037a43e767a3",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 275.94,
+      "to_county": "jz-adm-ecad6f5d77c69e67de85"
+    },
+    {
+      "avg_border_slope_deg": 3.21,
+      "from_county": "jz-adm-f0ad833847e51845366f",
+      "has_river_corridor": true,
+      "is_contested_edge": false,
+      "shared_border_km": 97.74,
+      "to_county": "jz-adm-f65aab65b2c4f1edaddc"
+    },
+    {
+      "avg_border_slope_deg": 5.02,
+      "from_county": "jz-adm-f23d4aa6abe8c92607c9",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 16.26,
+      "to_county": "nanzheng"
+    },
+    {
+      "avg_border_slope_deg": 4.58,
+      "from_county": "jz-adm-f23d4aa6abe8c92607c9",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 97.51,
+      "to_county": "xicheng"
+    },
+    {
+      "avg_border_slope_deg": 3.97,
+      "from_county": "mianyang",
+      "has_river_corridor": false,
+      "is_contested_edge": true,
+      "shared_border_km": 81.35,
+      "to_county": "nanzheng"
+    },
+    {
+      "avg_border_slope_deg": 3.92,
+      "from_county": "xi",
+      "has_river_corridor": true,
+      "is_contested_edge": true,
+      "shared_border_km": 162.66,
+      "to_county": "xicheng"
+    }
+  ],
+  "seeds_nodes": [
+    {
+      "entity_id": "baozhong",
+      "is_inside_window": true,
+      "lat": 33.15,
+      "lon": 106.98,
+      "modern_place": "褒城—褒谷口研究片区",
+      "name": "褒中",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "chenggu",
+      "is_inside_window": true,
+      "lat": 33.16,
+      "lon": 107.37,
+      "modern_place": "今城固县旧城以东论证范围",
+      "name": "成固",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-0152eaadde26ac7b2631",
+      "is_inside_window": true,
+      "lat": 30.81,
+      "lon": 103.89,
+      "modern_place": "郫筒与郫都秦汉活动片区",
+      "name": "郫",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-0344145d007c9b4b230a",
+      "is_inside_window": true,
+      "lat": 31.36,
+      "lon": 119.81,
+      "modern_place": "宜兴旧城区域参照",
+      "name": "阳羡",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-0463423fa09cc298a971",
+      "is_inside_window": true,
+      "lat": 29.87,
+      "lon": 118.44,
+      "modern_place": "徽城地望，208新都年内置郡，9月先后待核",
+      "name": "歙",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-04b416461b7afbeb9dc8",
+      "is_inside_window": true,
+      "lat": 30.0,
+      "lon": 120.58,
+      "modern_place": "绍兴古城",
+      "name": "山阴",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-050c819a0b16075b007f",
+      "is_inside_window": true,
+      "lat": 30.81,
+      "lon": 106.11,
+      "modern_place": "南充顺庆清泉坝—五里店片区",
+      "name": "安汉",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-0864cbf8cfe4b58348af",
+      "is_inside_window": true,
+      "lat": 32.52,
+      "lon": 112.36,
+      "modern_place": "今新野县城区。本纪传统九月事件单记",
+      "name": "新野",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-0911d8484ce70bf410e2",
+      "is_inside_window": true,
+      "lat": 28.76,
+      "lon": 104.63,
+      "modern_place": "宜宾翠屏旧城、两江会口",
+      "name": "僰道",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-094384f861a708ba1b9f",
+      "is_inside_window": true,
+      "lat": 28.8,
+      "lon": 112.88,
+      "modern_place": "汨罗河市古罗城片区",
+      "name": "罗",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-09e098afd3743e80d253",
+      "is_inside_window": true,
+      "lat": 32.75,
+      "lon": 114.98,
+      "modern_place": "新蔡",
+      "name": "新蔡",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-0c5f7f6207583d20869b",
+      "is_inside_window": true,
+      "lat": 33.73,
+      "lon": 114.88,
+      "modern_place": "陈",
+      "name": "陈",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-0f3ff8022431e6ae08f2",
+      "is_inside_window": true,
+      "lat": 34.64,
+      "lon": 109.31,
+      "modern_place": "阎良武屯秦汉栎阳城片区",
+      "name": "万年",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-12eb35039f643c91a976",
+      "is_inside_window": true,
+      "lat": 35.68,
+      "lon": 107.19,
+      "modern_place": "镇原城区周围",
+      "name": "临泾",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-136fb53b38436b4e269b",
+      "is_inside_window": true,
+      "lat": 33.91,
+      "lon": 106.31,
+      "modern_place": "两当至凤县通道",
+      "name": "故道",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-13cc96c81b20a0eda865",
+      "is_inside_window": true,
+      "lat": 33.01,
+      "lon": 112.54,
+      "modern_place": "南阳旧城片区",
+      "name": "宛",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-1795d9312bf603eaa733",
+      "is_inside_window": true,
+      "lat": 40.08,
+      "lon": 113.29,
+      "modern_place": "大同旧城片区，末季迁移和魏初复置待核",
+      "name": "平城",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-183afa4a60eeefc5e9ea",
+      "is_inside_window": true,
+      "lat": 28.74,
+      "lon": 109.95,
+      "modern_place": "永顺芙蓉镇片区，秦汉定位延续待核，邻接益州保护窗",
+      "name": "酉阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-1867e615dfd4bab6c2c0",
+      "is_inside_window": true,
+      "lat": 26.88,
+      "lon": 112.68,
+      "modern_place": "衡阳珠晖酃县故城片区，后世炎陵同名另案",
+      "name": "酃",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-187e47e4590d835049d6",
+      "is_inside_window": true,
+      "lat": 28.59,
+      "lon": 112.35,
+      "modern_place": "赫山兔子山益阳故城官署片区",
+      "name": "益阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-18e38ef11e204514d138",
+      "is_inside_window": true,
+      "lat": 29.03,
+      "lon": 111.69,
+      "modern_place": "常德旧城及南坪地区",
+      "name": "临沅",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-191c614fb9e94585ff48",
+      "is_inside_window": true,
+      "lat": 31.58,
+      "lon": 105.97,
+      "modern_place": "阆中古城嘉陵江回环区",
+      "name": "阆中",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-1eefd233adf611d0ca8e",
+      "is_inside_window": true,
+      "lat": 39.02,
+      "lon": 100.34,
+      "modern_place": "觻得",
+      "name": "觻得",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-244535caed3a112a90bb",
+      "is_inside_window": true,
+      "lat": 33.5,
+      "lon": 113.3,
+      "modern_place": "叶",
+      "name": "叶",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-26a379d0a0f049059ea0",
+      "is_inside_window": true,
+      "lat": 34.83,
+      "lon": 113.1,
+      "modern_place": "汜水镇及虎牢沿线",
+      "name": "成睾",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-28262204763e97a640d5",
+      "is_inside_window": true,
+      "lat": 30.27,
+      "lon": 103.92,
+      "modern_place": "眉山彭山江口段",
+      "name": "武阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-289922721c7a4f769798",
+      "is_inside_window": true,
+      "lat": 30.36,
+      "lon": 112.2,
+      "modern_place": "荆州旧城与纪南南部的定位参考",
+      "name": "江陵",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-297e6e1235316aed4a13",
+      "is_inside_window": true,
+      "lat": 25.53,
+      "lon": 111.6,
+      "modern_place": "今道县旧城流域参照",
+      "name": "营浦",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-2cb4b6d5ddfcd945ab3e",
+      "is_inside_window": true,
+      "lat": 31.24,
+      "lon": 104.48,
+      "modern_place": "德阳黄许绵竹故城片区",
+      "name": "绵竹",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-2cc79a4d78e3a08a306c",
+      "is_inside_window": true,
+      "lat": 29.12,
+      "lon": 111.9,
+      "modern_place": "汉寿",
+      "name": "汉寿",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-2e13f84cfce2bf47f2a3",
+      "is_inside_window": true,
+      "lat": 34.72,
+      "lon": 113.46,
+      "modern_place": "荥阳豫龙京襄城古城片区",
+      "name": "京",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-2edde66df679829ad862",
+      "is_inside_window": true,
+      "lat": 32.02,
+      "lon": 112.15,
+      "modern_place": "古城一带。改置襄阳郡月份待核",
+      "name": "襄阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-2f5a323e446d36b1a454",
+      "is_inside_window": true,
+      "lat": 35.08,
+      "lon": 118.34,
+      "modern_place": "开阳",
+      "name": "开阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-2fc8f405a8f59563e306",
+      "is_inside_window": true,
+      "lat": 39.74,
+      "lon": 98.51,
+      "modern_place": "酒泉肃州旧城参照，禄福称谓和河西雍州分别记录",
+      "name": "福禄",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-313aa52d03b4b28fd482",
+      "is_inside_window": true,
+      "lat": 37.72,
+      "lon": 112.45,
+      "modern_place": "晋源晋阳古城跨期遗址",
+      "name": "晋阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-33c498bee61ebd1ff504",
+      "is_inside_window": true,
+      "lat": 34.41,
+      "lon": 109.28,
+      "modern_place": "临潼东新丰、汉故城片区",
+      "name": "新丰",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-359ceacf6e0692ffdb98",
+      "is_inside_window": true,
+      "lat": 30.35,
+      "lon": 114.13,
+      "modern_place": "江夏金口片区。夏口事件不用于确定治所",
+      "name": "沙羡",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-36947951823f5fce3307",
+      "is_inside_window": true,
+      "lat": 39.83,
+      "lon": 118.21,
+      "modern_place": "唐山丰润银城铺地区",
+      "name": "土垠",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-385e76e1a66fd9b3e7a0",
+      "is_inside_window": true,
+      "lat": 30.66,
+      "lon": 104.06,
+      "modern_place": "成都少城及秦汉成都城片区",
+      "name": "成都",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-38a92209c9166c215c5c",
+      "is_inside_window": true,
+      "lat": 30.7,
+      "lon": 111.29,
+      "modern_place": "宜昌旧城区与西陵片区",
+      "name": "夷陵",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-3915d642b264a85ea8f1",
+      "is_inside_window": true,
+      "lat": 31.57,
+      "lon": 120.3,
+      "modern_place": "无锡旧城区地望",
+      "name": "无锡",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-3addbe3850944247932b",
+      "is_inside_window": true,
+      "lat": 30.39,
+      "lon": 114.87,
+      "modern_place": "鄂城与樊山东麓片区",
+      "name": "鄂",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-3bb1de6273fa5f9aba9a",
+      "is_inside_window": true,
+      "lat": 25.8,
+      "lon": 113.03,
+      "modern_place": "郴州旧城区及桂阳郡治线索",
+      "name": "郴",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-3db87c3e5e9419f7f2fc",
+      "is_inside_window": true,
+      "lat": 33.26,
+      "lon": 114.26,
+      "modern_place": "上蔡",
+      "name": "上蔡",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-3ef42e40572246d92df9",
+      "is_inside_window": true,
+      "lat": 36.01,
+      "lon": 106.27,
+      "modern_place": "固原原州汉墓及旧城地望",
+      "name": "高平",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-3fed12c664be7095d3bb",
+      "is_inside_window": true,
+      "lat": 24.2,
+      "lon": 115.18,
+      "modern_place": "今佗城古镇近汉文物地望，区别现代老隆县城。",
+      "name": "龙川",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-4062fa3f9a561796384b",
+      "is_inside_window": true,
+      "lat": 34.8,
+      "lon": 111.16,
+      "modern_place": "三门峡水库迁建前陕州老城",
+      "name": "陕",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-430f6a2ce18d5aaa56b3",
+      "is_inside_window": true,
+      "lat": 32.97,
+      "lon": 118.84,
+      "modern_place": "东阳",
+      "name": "东阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-44a1f849fc88250a0ae1",
+      "is_inside_window": true,
+      "lat": 30.3,
+      "lon": 108.04,
+      "modern_place": "重庆忠县旧城区域",
+      "name": "临江",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-44c1e313898871e00185",
+      "is_inside_window": true,
+      "lat": 34.87,
+      "lon": 109.31,
+      "modern_place": "富平美原镇片区",
+      "name": "频阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-45325ae957b9a1ba4b69",
+      "is_inside_window": true,
+      "lat": 34.53,
+      "lon": 109.77,
+      "modern_place": "华州北古郑片区",
+      "name": "郑",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-45b5cdd4ad3f5b2dbe9d",
+      "is_inside_window": true,
+      "lat": 32.0,
+      "lon": 119.58,
+      "modern_place": "曲阿",
+      "name": "曲阿",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-47128783398b15cdf18a",
+      "is_inside_window": true,
+      "lat": 37.81,
+      "lon": 114.44,
+      "modern_place": "殷村故城村常山郡故城，两汉治所类型待核",
+      "name": "元氏",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-495c10f4c703a4945bfb",
+      "is_inside_window": true,
+      "lat": 30.78,
+      "lon": 113.08,
+      "modern_place": "竟陵",
+      "name": "竟陵",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-4b64964dae93c4eebacb",
+      "is_inside_window": true,
+      "lat": 35.24,
+      "lon": 105.68,
+      "modern_place": "静宁治平刘河至李店一带",
+      "name": "成纪",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-4bdfa42c4af2d7a19d85",
+      "is_inside_window": true,
+      "lat": 35.0,
+      "lon": 107.83,
+      "modern_place": "灵台邵寨片区",
+      "name": "鹑觚",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-4eb280ca3d743e428940",
+      "is_inside_window": true,
+      "lat": 30.98,
+      "lon": 104.28,
+      "modern_place": "广汉雒城遗址所在片区",
+      "name": "雒",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-5132a395b04079916eaa",
+      "is_inside_window": true,
+      "lat": 37.62,
+      "lon": 120.63,
+      "modern_place": "龙口石良镇黄城集，后代郡治变化待核",
+      "name": "黄",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-522e75ad74778c4b19c1",
+      "is_inside_window": true,
+      "lat": 34.65,
+      "lon": 110.92,
+      "modern_place": "灵宝王垛古函谷关一带",
+      "name": "弘农",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-5343827fa48caed7d513",
+      "is_inside_window": true,
+      "lat": 39.85,
+      "lon": 114.71,
+      "modern_place": "蔚县代王城遗址附近，郡治迁移分期",
+      "name": "代",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-54f45fb04497261b28cf",
+      "is_inside_window": true,
+      "lat": 41.53,
+      "lon": 121.24,
+      "modern_place": "义县城区区域地望，具体治所仍需核",
+      "name": "阳乐",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-559c606eaf003d1ac487",
+      "is_inside_window": true,
+      "lat": 35.08,
+      "lon": 104.41,
+      "modern_place": "陇西首阳镇至渭源北争议区",
+      "name": "首阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-569a1964883d2734e6ba",
+      "is_inside_window": true,
+      "lat": 34.48,
+      "lon": 111.85,
+      "modern_place": "宜阳韩城镇古韩都城片区",
+      "name": "宜阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-57ae3153ae5295412b7e",
+      "is_inside_window": true,
+      "lat": 31.04,
+      "lon": 109.56,
+      "modern_place": "奉节鱼复浦—白帝城走廊",
+      "name": "鱼复",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-5947b1c657c82c048b71",
+      "is_inside_window": true,
+      "lat": 33.81,
+      "lon": 106.1,
+      "modern_place": "徽县银杏树附近",
+      "name": "河池",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-5a5cd6740f889b9a0e8a",
+      "is_inside_window": true,
+      "lat": 34.16,
+      "lon": 109.32,
+      "modern_place": "蓝关及蓝田地域",
+      "name": "蓝田",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-5b1935068615ae5cf934",
+      "is_inside_window": true,
+      "lat": 32.42,
+      "lon": 119.42,
+      "modern_place": "扬州蜀冈及旧城区",
+      "name": "广陵",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-5b71fbdf93c9c868071c",
+      "is_inside_window": true,
+      "lat": 34.14,
+      "lon": 113.48,
+      "modern_place": "阳翟",
+      "name": "阳翟",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-5bf63f992c6b5b41d773",
+      "is_inside_window": true,
+      "lat": 35.17,
+      "lon": 111.21,
+      "modern_place": "夏县禹王城一带秦汉遗址",
+      "name": "安邑",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-63e881788a8ba64e51b6",
+      "is_inside_window": true,
+      "lat": 34.16,
+      "lon": 109.02,
+      "modern_place": "三兆以南陵邑参考",
+      "name": "杜陵",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-65b8913ab18bcf19a1d3",
+      "is_inside_window": true,
+      "lat": 25.28,
+      "lon": 110.29,
+      "modern_place": "始安",
+      "name": "始安",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-6657ba27df1b2779dc25",
+      "is_inside_window": true,
+      "lat": 20.27,
+      "lon": 110.12,
+      "modern_place": "南山镇华丰岭二桥汉港，郡治说单列",
+      "name": "徐闻",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-668501e7a845ccd64eb0",
+      "is_inside_window": true,
+      "lat": 33.84,
+      "lon": 105.23,
+      "modern_place": "西和洛峪地望",
+      "name": "武都道",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-68293891534ed50d8001",
+      "is_inside_window": true,
+      "lat": 34.9,
+      "lon": 109.59,
+      "modern_place": "今蒲城铃铛乡一带重泉故址",
+      "name": "重泉",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-69050da77e65e8aad5ad",
+      "is_inside_window": true,
+      "lat": 38.52,
+      "lon": 114.99,
+      "modern_place": "今定州旧城，西汉都城与东汉名录证据分别记",
+      "name": "卢奴",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-69a0b79f5d80debbfbd9",
+      "is_inside_window": true,
+      "lat": 38.16,
+      "lon": 114.79,
+      "modern_place": "藁城九门故城附近",
+      "name": "九门",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-6a9ecaa84a874e5dac04",
+      "is_inside_window": true,
+      "lat": 25.5,
+      "lon": 111.97,
+      "modern_place": "宁远冷水镇片区，字形与沿革待核",
+      "name": "泠道",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-6ca751540dd3177382c2",
+      "is_inside_window": true,
+      "lat": 25.83,
+      "lon": 114.87,
+      "modern_place": "赣",
+      "name": "赣",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-6d579fd30e7da6dcea56",
+      "is_inside_window": true,
+      "lat": 34.63,
+      "lon": 105.69,
+      "modern_place": "中梁镇及三阳川南的望垣地望候选",
+      "name": "望恒",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-6df191862390c29e0f8d",
+      "is_inside_window": true,
+      "lat": 28.79,
+      "lon": 109.3,
+      "modern_place": "迁陵",
+      "name": "迁陵",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-6f98605e5e6b0e3c5165",
+      "is_inside_window": true,
+      "lat": 34.75,
+      "lon": 110.14,
+      "modern_place": "大荔朝邑王城片区",
+      "name": "临晋",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-71097f2228ddff97e7c9",
+      "is_inside_window": true,
+      "lat": 33.88,
+      "lon": 115.77,
+      "modern_place": "谯",
+      "name": "谯",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-72691877be1e5a9fa389",
+      "is_inside_window": true,
+      "lat": 26.22,
+      "lon": 111.62,
+      "modern_place": "永州零陵区旧城。东汉零陵县为另一实体",
+      "name": "泉陵",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-7390b4a4a1c354de08a5",
+      "is_inside_window": true,
+      "lat": 40.14,
+      "lon": 94.62,
+      "modern_place": "汉代沙州故城一带，旧凉州与河西雍州异期分别记录",
+      "name": "敦煌",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-73b631a0bdfccddff4a6",
+      "is_inside_window": true,
+      "lat": 28.2,
+      "lon": 112.98,
+      "modern_place": "长沙五一广场汉代活动片区",
+      "name": "临湘",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-75379ea2701bcd3427ad",
+      "is_inside_window": true,
+      "lat": 21.03944,
+      "lon": 106.03889,
+      "modern_place": "越南北宁顺成清姜 Luy Lâu 实掘地望；郡治在羸𨻻或龙编待核",
+      "name": "羸𨻻",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-756db3593b76598ee0ac",
+      "is_inside_window": true,
+      "lat": 35.57,
+      "lon": 103.12,
+      "modern_place": "临夏枹罕镇一带",
+      "name": "枹罕",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-76794e439f0db738d85d",
+      "is_inside_window": true,
+      "lat": 36.59,
+      "lon": 114.46,
+      "modern_place": "邯郸赵王城范围。212改隶有据，候选按旧赵国",
+      "name": "邯郸",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-78521a589af034a1edcf",
+      "is_inside_window": true,
+      "lat": 40.01,
+      "lon": 97.42,
+      "modern_place": "玉门",
+      "name": "玉门",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-7e36d74e09435dee676e",
+      "is_inside_window": true,
+      "lat": 28.01,
+      "lon": 110.18,
+      "modern_place": "辰溪旧城及辰水汇入沅江片区",
+      "name": "辰阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-7ea2a891a4440f6fc7ab",
+      "is_inside_window": true,
+      "lat": 25.29,
+      "lon": 112.68,
+      "modern_place": "汾市渡头城址片区，特定月份的县治待核",
+      "name": "临武",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-7f116a91685fba053aff",
+      "is_inside_window": true,
+      "lat": 34.39,
+      "lon": 115.64,
+      "modern_place": "睢阳",
+      "name": "睢阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-80cb1932dcb0c13ba87e",
+      "is_inside_window": true,
+      "lat": 32.32,
+      "lon": 105.71,
+      "modern_place": "广元昭化古城区域",
+      "name": "葭萌",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-81e45872074d32a81374",
+      "is_inside_window": true,
+      "lat": 29.69,
+      "lon": 107.3,
+      "modern_place": "涪陵西向长江走廊",
+      "name": "枳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-8300cf5eec8b07a18963",
+      "is_inside_window": true,
+      "lat": 33.02,
+      "lon": 112.86,
+      "modern_place": "今博望镇片区参照",
+      "name": "博望",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-8406c71270a7e321a8cd",
+      "is_inside_window": true,
+      "lat": 32.08,
+      "lon": 118.27,
+      "modern_place": "全椒",
+      "name": "全椒",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-859da19a831a420f82a0",
+      "is_inside_window": true,
+      "lat": 31.71,
+      "lon": 118.72,
+      "modern_place": "江宁小丹阳片区，与今镇江丹阳市区分",
+      "name": "丹阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-85a0e2416acc98b9ec2c",
+      "is_inside_window": true,
+      "lat": 31.47,
+      "lon": 104.74,
+      "modern_place": "今绵阳老城—涪江片区",
+      "name": "涪",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-864e921a85cb9c92677e",
+      "is_inside_window": true,
+      "lat": 31.86,
+      "lon": 118.84,
+      "modern_place": "江宁秣陵街道，211以后政治中心及212改建业另记",
+      "name": "秣陵",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-8796b5afa64c3d23e0b8",
+      "is_inside_window": true,
+      "lat": 36.85,
+      "lon": 118.32,
+      "modern_place": "齐都镇齐故城。旧录作菑，临菑名录身份单列",
+      "name": "临菑",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-879a37f3e0004fe6a325",
+      "is_inside_window": true,
+      "lat": 33.69,
+      "lon": 110.3,
+      "modern_place": "商",
+      "name": "商",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-8800cfa9dfb4f3adad84",
+      "is_inside_window": true,
+      "lat": 35.38,
+      "lon": 103.86,
+      "modern_place": "今临洮县城狄道片区",
+      "name": "狄道",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-8948e9d7928c37ec04e9",
+      "is_inside_window": true,
+      "lat": 33.87,
+      "lon": 109.94,
+      "modern_place": "上雒",
+      "name": "上雒",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-90652de5d5cad22a014a",
+      "is_inside_window": true,
+      "lat": 32.58,
+      "lon": 116.79,
+      "modern_place": "寿县寿春遗址，治所跨期证据",
+      "name": "寿春",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-907f311b708988273ae4",
+      "is_inside_window": true,
+      "lat": 28.0,
+      "lon": 116.32,
+      "modern_place": "临汝",
+      "name": "临汝",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-915f99726c5a77526b24",
+      "is_inside_window": true,
+      "lat": 35.09,
+      "lon": 113.33,
+      "modern_place": "今武陟西土城一带",
+      "name": "怀",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-937c9885d33758a096ab",
+      "is_inside_window": true,
+      "lat": 34.77,
+      "lon": 111.75,
+      "modern_place": "今渑池县城西秦赵会盟台一带",
+      "name": "黾池",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-9429de32eadc2db1e12a",
+      "is_inside_window": true,
+      "lat": 29.55,
+      "lon": 103.77,
+      "modern_place": "乐山岷江与大渡河会口—老城区域",
+      "name": "南安",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-96954417c6609baca84e",
+      "is_inside_window": true,
+      "lat": 39.88,
+      "lon": 116.35,
+      "modern_place": "北京旧城西南片区，区别今天津蓟州",
+      "name": "蓟",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-972349356881390ad1a3",
+      "is_inside_window": true,
+      "lat": 34.27,
+      "lon": 117.18,
+      "modern_place": "徐州彭城广场城下城",
+      "name": "彭城",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-98f96e5e475ae2ddfde5",
+      "is_inside_window": true,
+      "lat": 28.46,
+      "lon": 110.33,
+      "modern_place": "现代沅陵流域参照，窑头或蓝溪口说待核",
+      "name": "沅陵",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-9934996eba36c95d5317",
+      "is_inside_window": true,
+      "lat": 24.31,
+      "lon": 109.43,
+      "modern_place": "柳江东南岸驾鹤山片区",
+      "name": "潭中",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-993dac4ac68e6f77e5a5",
+      "is_inside_window": true,
+      "lat": 31.02,
+      "lon": 113.75,
+      "modern_place": "今云梦楚王城秦汉城址片区",
+      "name": "安陆",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-996a367d8a82d59e291b",
+      "is_inside_window": true,
+      "lat": 36.72,
+      "lon": 117.38,
+      "modern_place": "章丘龙山东北东平陵城一带",
+      "name": "东平陵",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-9a0bc3bb74e2099eca5e",
+      "is_inside_window": true,
+      "lat": 29.57,
+      "lon": 106.59,
+      "modern_place": "重庆长江、嘉陵江汇合区",
+      "name": "江州",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-9a110206cea73621eb18",
+      "is_inside_window": true,
+      "lat": 31.31,
+      "lon": 120.62,
+      "modern_place": "苏州古城，地方志载东汉置吴郡及治所",
+      "name": "呉",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-9afdd8a9b40a57423bd8",
+      "is_inside_window": true,
+      "lat": 30.51,
+      "lon": 104.07,
+      "modern_place": "广都",
+      "name": "广都",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-9b7a2f3aaa9816f10b61",
+      "is_inside_window": true,
+      "lat": 36.04,
+      "lon": 103.92,
+      "modern_place": "兰州东岗山谷一带",
+      "name": "榆中",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-9c8319a5aa5256f64364",
+      "is_inside_window": true,
+      "lat": 33.4,
+      "lon": 120.15,
+      "modern_place": "盐渎",
+      "name": "盐渎",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-9d985803b181c346b5f1",
+      "is_inside_window": true,
+      "lat": 29.89,
+      "lon": 107.74,
+      "modern_place": "平都",
+      "name": "平都",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-9eb2227d6f763e1fee91",
+      "is_inside_window": true,
+      "lat": 34.3,
+      "lon": 105.24,
+      "modern_place": "杨家寺东南至礼县红河镇地带",
+      "name": "西",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-9f009a88d81208527f62",
+      "is_inside_window": true,
+      "lat": 34.58,
+      "lon": 105.72,
+      "modern_place": "今秦州城区片区",
+      "name": "上邽",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-9f4ce60734786273f072",
+      "is_inside_window": true,
+      "lat": 31.78,
+      "lon": 119.96,
+      "modern_place": "常州老城，毘陵郡置时另核",
+      "name": "毘陵",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-a0a296ab4c4501d83628",
+      "is_inside_window": true,
+      "lat": 30.97,
+      "lon": 110.76,
+      "modern_place": "归州至香溪口一带，改置临江的时间待核",
+      "name": "秭归",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-a1f24aebb347690b59d1",
+      "is_inside_window": true,
+      "lat": 30.39,
+      "lon": 111.45,
+      "modern_place": "清江口与宜都陆城片区",
+      "name": "夷道",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-a379d60f4d3f116d8074",
+      "is_inside_window": true,
+      "lat": 31.87,
+      "lon": 117.28,
+      "modern_place": "合肥旧城区，区别233三国新城。刘馥任事支持建安年段",
+      "name": "合肥",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-a443740478224cdda269",
+      "is_inside_window": true,
+      "lat": 38.98,
+      "lon": 125.75,
+      "modern_place": "平壤南岸乐浪土城片区，跨现代国界保留",
+      "name": "朝鲜",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-a6036177554500f5a95d",
+      "is_inside_window": true,
+      "lat": 36.33,
+      "lon": 114.42,
+      "modern_place": "临漳邺城遗址片区。204控制事件与212扩郡分录",
+      "name": "邺",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-a88312744614fb2ac93b",
+      "is_inside_window": true,
+      "lat": 33.78,
+      "lon": 119.22,
+      "modern_place": "淮浦",
+      "name": "淮浦",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-a90898236ee54948f7e3",
+      "is_inside_window": true,
+      "lat": 34.99,
+      "lon": 106.21,
+      "modern_place": "张家川县城研究片区",
+      "name": "陇",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-ad1a79a4001baa1929ee",
+      "is_inside_window": true,
+      "lat": 30.63,
+      "lon": 116.57,
+      "modern_place": "今潜山古皖城附近",
+      "name": "皖",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-adff5b39588f1120a917",
+      "is_inside_window": true,
+      "lat": 30.82,
+      "lon": 111.78,
+      "modern_place": "玉阳与长坂坡片区。事件和领属分别登记",
+      "name": "当阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-b3c5cc5f78b5f9e25237",
+      "is_inside_window": true,
+      "lat": 36.09,
+      "lon": 103.62,
+      "modern_place": "兰州西固片区",
+      "name": "金城",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-b4fb69dcfaa3838166e3",
+      "is_inside_window": true,
+      "lat": 33.4,
+      "lon": 115.06,
+      "modern_place": "项",
+      "name": "项",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-b75f91dd1b54cc422474",
+      "is_inside_window": true,
+      "lat": 41.27,
+      "lon": 123.18,
+      "modern_place": "辽阳旧城一带。公孙氏事实控制和郡县旧录分开",
+      "name": "襄平",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-b9ceda0909fd81e24fae",
+      "is_inside_window": true,
+      "lat": 34.53,
+      "lon": 109.08,
+      "modern_place": "奉正塬与今高陵一带",
+      "name": "高陵",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-ba0f39caf83887a27784",
+      "is_inside_window": true,
+      "lat": 28.88,
+      "lon": 105.44,
+      "modern_place": "江阳",
+      "name": "江阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-ba4ecdefbb5f0be216dc",
+      "is_inside_window": true,
+      "lat": 30.95,
+      "lon": 118.76,
+      "modern_place": "宣城市区地理参照",
+      "name": "宛陵",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-be581c1852cc6ce020c1",
+      "is_inside_window": true,
+      "lat": 30.94,
+      "lon": 105.06,
+      "modern_place": "三台郪江镇汉墓及古郪聚落片区",
+      "name": "郪",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-be9edaf8ee715aa514fa",
+      "is_inside_window": true,
+      "lat": 34.0,
+      "lon": 114.0,
+      "modern_place": "许",
+      "name": "许",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-befba40f57ca62552f2a",
+      "is_inside_window": true,
+      "lat": 25.97,
+      "lon": 115.43,
+      "modern_place": "雩都",
+      "name": "雩都",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-bf344682f20755d03758",
+      "is_inside_window": true,
+      "lat": 28.72,
+      "lon": 121.41,
+      "modern_place": "椒江北岸章安街道，方志载会稽阶段与257临海阶段",
+      "name": "章安",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-c1cd1d45e66a05cd5804",
+      "is_inside_window": true,
+      "lat": 34.15,
+      "lon": 117.82,
+      "modern_place": "睢宁古邳镇与东北遗址，区别现代邳州",
+      "name": "下邳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-c2d9ae8659759f703cb1",
+      "is_inside_window": true,
+      "lat": 24.33,
+      "lon": 111.66,
+      "modern_place": "贺街镇河西东汉子城片区",
+      "name": "临贺",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-c64068338fc2f9e8f4ea",
+      "is_inside_window": true,
+      "lat": 34.25,
+      "lon": 108.52,
+      "modern_place": "兴平东南阜寨南佐村片区",
+      "name": "槐里",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-c7745c579a8e2cf8019c",
+      "is_inside_window": true,
+      "lat": 39.48,
+      "lon": 115.97,
+      "modern_place": "涿州城关区域",
+      "name": "涿",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-c8556703afb50b4efd9f",
+      "is_inside_window": true,
+      "lat": 37.93,
+      "lon": 102.63,
+      "modern_place": "姑臧",
+      "name": "姑臧",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-c85b126791c735243e27",
+      "is_inside_window": true,
+      "lat": 29.29,
+      "lon": 108.17,
+      "modern_place": "涪陵",
+      "name": "涪陵",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-ce024ef644bb9ce7b13c",
+      "is_inside_window": true,
+      "lat": 35.0,
+      "lon": 104.64,
+      "modern_place": "陇西巩昌周边",
+      "name": "襄武",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-ce792de06483ea95f465",
+      "is_inside_window": true,
+      "lat": 31.88,
+      "lon": 119.0,
+      "modern_place": "江宁湖熟镇片区",
+      "name": "湖熟",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-d0a2df672ca278765d83",
+      "is_inside_window": true,
+      "lat": 32.15,
+      "lon": 118.96,
+      "modern_place": "南京栖霞山片区",
+      "name": "江乘",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-d16cda0de6b083a91c9e",
+      "is_inside_window": true,
+      "lat": 31.08,
+      "lon": 109.89,
+      "modern_place": "巫峡西口片区，在既有益州研究保护窗",
+      "name": "巫",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-d46e8f1e8a7c2bddbb00",
+      "is_inside_window": true,
+      "lat": 34.74,
+      "lon": 105.32,
+      "modern_place": "甘谷渭河谷与冀县沿革",
+      "name": "冀",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-d5a221f861642dbd9a44",
+      "is_inside_window": true,
+      "lat": 34.3,
+      "lon": 108.86,
+      "modern_place": "汉长安城未央宫遗址走廊",
+      "name": "长安",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-d64cb074066465cd2ee5",
+      "is_inside_window": true,
+      "lat": 26.42,
+      "lon": 112.86,
+      "modern_place": "今耒阳耒水片区",
+      "name": "耒阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-d7be5d4c7a9877ca7e3d",
+      "is_inside_window": true,
+      "lat": 33.75,
+      "lon": 105.68,
+      "modern_place": "今成县西侧片区",
+      "name": "下辨",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-daa8197a4fbfc82a360e",
+      "is_inside_window": true,
+      "lat": 37.18,
+      "lon": 119.94,
+      "modern_place": "今莱州旧城，公孙氏越海活动范围待核",
+      "name": "掖",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-e04f9ea3d13c577d608e",
+      "is_inside_window": true,
+      "lat": 21.66,
+      "lon": 109.19,
+      "modern_place": "今廉州汉墓和汉城地区，草鞋村及大浪的时期证据分列",
+      "name": "合浦",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-e05e3442738ede3d5619",
+      "is_inside_window": true,
+      "lat": 33.53,
+      "lon": 118.93,
+      "modern_place": "淮阴",
+      "name": "淮阴",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-e1d56a91de0e7a4dc57b",
+      "is_inside_window": true,
+      "lat": 32.64,
+      "lon": 112.1,
+      "modern_place": "邓州东南片区参照",
+      "name": "穰",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-e473a1cdb523656f9fd2",
+      "is_inside_window": true,
+      "lat": 35.01,
+      "lon": 105.91,
+      "modern_place": "秦安五营古略阳通道",
+      "name": "略阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-e4b612a54b0854401b6c",
+      "is_inside_window": true,
+      "lat": 32.19,
+      "lon": 119.55,
+      "modern_place": "今镇江市东南丹徒镇片区，区别京口旧城",
+      "name": "丹徒",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-e5157dd73d4e828d01e4",
+      "is_inside_window": true,
+      "lat": 35.66,
+      "lon": 115.03,
+      "modern_place": "濮阳东南古城地望",
+      "name": "濮阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-e64416cacfbef2e644f2",
+      "is_inside_window": true,
+      "lat": 34.74,
+      "lon": 111.84,
+      "modern_place": "义马石河新安故城片区",
+      "name": "新安",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-e7b09593332cafdc3799",
+      "is_inside_window": true,
+      "lat": 24.18,
+      "lon": 113.4,
+      "modern_place": "浈阳",
+      "name": "浈阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-e8df72b20de573dfdebf",
+      "is_inside_window": true,
+      "lat": 23.13,
+      "lon": 113.27,
+      "modern_place": "粤秀中山路东汉城角台，区别今番禺区",
+      "name": "番禺",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-ea01c8daffc6a24d3caf",
+      "is_inside_window": true,
+      "lat": 33.04,
+      "lon": 118.52,
+      "modern_place": "盱台",
+      "name": "盱台",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-ec5aba93da4b636c8441",
+      "is_inside_window": true,
+      "lat": 34.44,
+      "lon": 104.03,
+      "modern_place": "今岷县县城片区",
+      "name": "临洮",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-ec8c4216037a43e767a3",
+      "is_inside_window": true,
+      "lat": 40.32,
+      "lon": 115.74,
+      "modern_place": "怀来官厅南大古城附近，现代库岸另分",
+      "name": "沮阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-ecad6f5d77c69e67de85",
+      "is_inside_window": true,
+      "lat": 40.33,
+      "lon": 116.77,
+      "modern_place": "密云统军庄及南城子一带",
+      "name": "渔阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-ecafbdd8789838d9f55f",
+      "is_inside_window": true,
+      "lat": 35.48,
+      "lon": 110.44,
+      "modern_place": "夏阳",
+      "name": "夏阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-ed5613cc41c8f66043d2",
+      "is_inside_window": true,
+      "lat": 24.8,
+      "lon": 113.59,
+      "modern_place": "曲江",
+      "name": "曲江",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-f0ad833847e51845366f",
+      "is_inside_window": true,
+      "lat": 34.5,
+      "lon": 107.4,
+      "modern_place": "今凤翔东南秦雍城及周边",
+      "name": "雍",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-f1654d4ee585b7eafbf6",
+      "is_inside_window": true,
+      "lat": 30.78,
+      "lon": 120.1,
+      "modern_place": "乌程",
+      "name": "乌程",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-f23d4aa6abe8c92607c9",
+      "is_inside_window": true,
+      "lat": 31.01,
+      "lon": 107.04,
+      "modern_place": "渠县土溪城坝调查片区",
+      "name": "宕渠",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-f2b89cda43a87b24ab39",
+      "is_inside_window": true,
+      "lat": 30.42,
+      "lon": 103.46,
+      "modern_place": "今邛崃临邛片区",
+      "name": "临邛",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-f65aab65b2c4f1edaddc",
+      "is_inside_window": true,
+      "lat": 34.37,
+      "lon": 107.19,
+      "modern_place": "宝鸡戴家湾与斗鸡台一带汉陈仓上城",
+      "name": "陈仓",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-fab5a46c9053c59d6e09",
+      "is_inside_window": true,
+      "lat": 35.21,
+      "lon": 105.24,
+      "modern_place": "通渭城区片区",
+      "name": "平襄",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-fb1202df709b6d29f5e2",
+      "is_inside_window": true,
+      "lat": 33.8,
+      "lon": 105.45,
+      "modern_place": "西和六巷地望",
+      "name": "上禄",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "jz-adm-fce9d1eaa38fbfa1de56",
+      "is_inside_window": true,
+      "lat": 34.57,
+      "lon": 110.08,
+      "modern_place": "华山北麓阴晋古城地望",
+      "name": "华阴",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "mianyang",
+      "is_inside_window": true,
+      "lat": 33.14,
+      "lon": 106.64,
+      "modern_place": "勉县武侯镇沔城一带",
+      "name": "沔阳",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "nanzheng",
+      "is_inside_window": true,
+      "lat": 33.07,
+      "lon": 107.03,
+      "modern_place": "汉台老城一带",
+      "name": "南郑",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "xi",
+      "is_inside_window": true,
+      "lat": 32.82,
+      "lon": 110.12,
+      "modern_place": "白河城关／白石河口参照",
+      "name": "锡",
+      "window_id": "china_core"
+    },
+    {
+      "entity_id": "xicheng",
+      "is_inside_window": true,
+      "lat": 32.69,
+      "lon": 109.03,
+      "modern_place": "今安康汉滨一带",
+      "name": "西城",
+      "window_id": "china_core"
+    }
+  ]
+}

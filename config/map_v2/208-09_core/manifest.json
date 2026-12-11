@@ -1,0 +1,39 @@
+{
+  "built_at_utc": "2026-12-11T19:10:34Z",
+  "contract_version": "map_v2_contract/1.0",
+  "deterministic_bundle_digest": "41947d2617b3a5ce142d5bea896c0ba04af22b43f41a4ad7268f76786369512e",
+  "gates_passed": true,
+  "gates_total_errors": 0,
+  "layer0_sha256": "c1193754d55d895496f2491a49e955f94de5e594ed4867e551b7148ef0f3aff4",
+  "layer1_sha256": "ae1dd66c787c7f167b21df2237991cc658bc3a795d6a78c936f79ece51283af3",
+  "licenses": [
+    {
+      "attribution": "Copernicus DEM GLO-30 (ESA / Copernicus Programme, EGM2008), modified for national terrain relief, macro barrier zoning, and self-extracted D8 stream network",
+      "license_class": "Copernicus_Open",
+      "name": "Copernicus DEM GLO-30 (773 native COG tiles, ov8)"
+    },
+    {
+      "attribution": "ESA WorldCover 10m 2021 v200 (Zanaga et al., 2022, CC BY 4.0), modified for ocean/inland water mask and 2m hydrological stream burning",
+      "license_class": "CC_BY_4_0",
+      "name": "ESA WorldCover 2021 v200 (128 native COG tiles, ov32)"
+    },
+    {
+      "attribution": "Project Jiuzhou original deterministic pipeline",
+      "license_class": "Original",
+      "name": "Jiuzhou M0.5-C2 National Core Commercial Basemap & Atom Grid"
+    },
+    {
+      "license_class": "Public_Domain",
+      "name": "Layer 1 Clean-Room Historical Gazetteer (Public Domain primary texts & facts)"
+    },
+    {
+      "license_class": "Original",
+      "name": "Jiuzhou M0.5-C Deterministic Layer 2 Runtime Bundle"
+    }
+  ],
+  "overrides_sha256": "28412d3f7f0187246f3aab2694c9642589031f1686bb2a43ac834889fa04fcaa",
+  "scenario_date": "208-09",
+  "scenario_id": "208-09_core",
+  "schema_version": "layer2_runtime_bundle/1.0",
+  "solver_version": "m05c_deterministic_dijkstra/1.0"
+}

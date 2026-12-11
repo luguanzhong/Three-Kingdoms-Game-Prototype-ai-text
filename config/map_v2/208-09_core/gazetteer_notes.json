@@ -1,0 +1,4380 @@
+{
+  "baozhong": {
+    "atom_count": 7,
+    "claims": [
+      {
+        "grade": "needs_date_check",
+        "summary": "以史志名录列入本轮研究，公元208年9月的管辖须独立复核。",
+        "topic": "admin"
+      }
+    ],
+    "commandery_name": "汉中郡",
+    "evidence_grade": "B",
+    "name": "褒中",
+    "province_name": "益州",
+    "traditional_name": "襃中"
+  },
+  "chenggu": {
+    "atom_count": 60,
+    "claims": [
+      {
+        "grade": "needs_date_check",
+        "summary": "以史志名录列入本轮研究，公元208年9月的管辖须独立复核。",
+        "topic": "admin"
+      }
+    ],
+    "commandery_name": "汉中郡",
+    "evidence_grade": "B",
+    "name": "成固",
+    "province_name": "益州",
+    "traditional_name": "成固"
+  },
+  "jz-adm-0152eaadde26ac7b2631": {
+    "atom_count": 11,
+    "claims": [],
+    "commandery_name": "蜀郡",
+    "evidence_grade": "B",
+    "name": "郫",
+    "province_name": "益州",
+    "traditional_name": "郫"
+  },
+  "jz-adm-0344145d007c9b4b230a": {
+    "atom_count": 17,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "宜兴旧城区域参照",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "吴郡",
+    "evidence_grade": "B",
+    "name": "阳羡",
+    "province_name": "扬州",
+    "traditional_name": "陽羨"
+  },
+  "jz-adm-0463423fa09cc298a971": {
+    "atom_count": 176,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "徽城地望，208新都年内置郡，9月先后待核",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "丹阳郡",
+    "evidence_grade": "B",
+    "name": "歙",
+    "province_name": "扬州",
+    "traditional_name": "歙"
+  },
+  "jz-adm-04b416461b7afbeb9dc8": {
+    "atom_count": 124,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "绍兴古城",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "会稽郡",
+    "evidence_grade": "B",
+    "name": "山阴",
+    "province_name": "扬州",
+    "traditional_name": "山陰"
+  },
+  "jz-adm-050c819a0b16075b007f": {
+    "atom_count": 46,
+    "claims": [],
+    "commandery_name": "巴西郡",
+    "evidence_grade": "B",
+    "name": "安汉",
+    "province_name": "益州",
+    "traditional_name": "安漢"
+  },
+  "jz-adm-0864cbf8cfe4b58348af": {
+    "atom_count": 28,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "南阳郡",
+    "evidence_grade": "B",
+    "name": "新野",
+    "province_name": "荆州",
+    "traditional_name": "新野"
+  },
+  "jz-adm-0911d8484ce70bf410e2": {
+    "atom_count": 182,
+    "claims": [],
+    "commandery_name": "犍为郡",
+    "evidence_grade": "B",
+    "name": "僰道",
+    "province_name": "益州",
+    "traditional_name": "僰道"
+  },
+  "jz-adm-094384f861a708ba1b9f": {
+    "atom_count": 85,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "长沙郡",
+    "evidence_grade": "B",
+    "name": "罗",
+    "province_name": "荆州",
+    "traditional_name": "羅"
+  },
+  "jz-adm-09e098afd3743e80d253": {
+    "atom_count": 86,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "今新蔡旧城区西北片区.旧蔡国各迁处与汝南县各时期分别登记。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "今新蔡旧城区西北片区.旧蔡国各迁处与汝南县各时期分别登记。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "今新蔡旧城区西北片区.旧蔡国各迁处与汝南县各时期分别登记。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "汝南郡",
+    "evidence_grade": "B",
+    "name": "新蔡",
+    "province_name": "豫州",
+    "traditional_name": "新蔡"
+  },
+  "jz-adm-0c5f7f6207583d20869b": {
+    "atom_count": 24,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "淮阳陈楚故城片区.197年陈王死与213年仍列陈国存在解释冲突，暂缓候选。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "淮阳陈楚故城片区.197年陈王死与213年仍列陈国存在解释冲突，暂缓候选。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "淮阳陈楚故城片区.197年陈王死与213年仍列陈国存在解释冲突，暂缓候选。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "陈国",
+    "evidence_grade": "B",
+    "name": "陈",
+    "province_name": "豫州",
+    "traditional_name": "陳"
+  },
+  "jz-adm-0f3ff8022431e6ae08f2": {
+    "atom_count": 4,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 左冯翊，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "左冯翊",
+    "evidence_grade": "B",
+    "name": "万年",
+    "province_name": "司隶",
+    "traditional_name": "万年"
+  },
+  "jz-adm-12eb35039f643c91a976": {
+    "atom_count": 164,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 安定郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "安定郡",
+    "evidence_grade": "B",
+    "name": "临泾",
+    "province_name": "凉州",
+    "traditional_name": "臨涇"
+  },
+  "jz-adm-136fb53b38436b4e269b": {
+    "atom_count": 23,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 武都郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "武都郡",
+    "evidence_grade": "B",
+    "name": "故道",
+    "province_name": "凉州",
+    "traditional_name": "故道"
+  },
+  "jz-adm-13cc96c81b20a0eda865": {
+    "atom_count": 24,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "南阳郡",
+    "evidence_grade": "B",
+    "name": "宛",
+    "province_name": "荆州",
+    "traditional_name": "宛"
+  },
+  "jz-adm-1795d9312bf603eaa733": {
+    "atom_count": 388,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "大同旧城片区，末季迁移和魏初复置待核",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "雁门郡",
+    "evidence_grade": "B",
+    "name": "平城",
+    "province_name": "并州",
+    "traditional_name": "平城"
+  },
+  "jz-adm-183afa4a60eeefc5e9ea": {
+    "atom_count": 57,
+    "claims": [
+      {
+        "grade": "存在争议",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "武陵郡",
+    "evidence_grade": "B",
+    "name": "酉阳",
+    "province_name": "荆州",
+    "traditional_name": "酉陽"
+  },
+  "jz-adm-1867e615dfd4bab6c2c0": {
+    "atom_count": 80,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "长沙郡",
+    "evidence_grade": "B",
+    "name": "酃",
+    "province_name": "荆州",
+    "traditional_name": "酃"
+  },
+  "jz-adm-187e47e4590d835049d6": {
+    "atom_count": 31,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "长沙郡",
+    "evidence_grade": "B",
+    "name": "益阳",
+    "province_name": "荆州",
+    "traditional_name": "益陽"
+  },
+  "jz-adm-18e38ef11e204514d138": {
+    "atom_count": 58,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "武陵郡",
+    "evidence_grade": "B",
+    "name": "临沅",
+    "province_name": "荆州",
+    "traditional_name": "臨沅"
+  },
+  "jz-adm-191c614fb9e94585ff48": {
+    "atom_count": 43,
+    "claims": [],
+    "commandery_name": "巴西郡",
+    "evidence_grade": "B",
+    "name": "阆中",
+    "province_name": "益州",
+    "traditional_name": "閬中"
+  },
+  "jz-adm-1eefd233adf611d0ca8e": {
+    "atom_count": 233,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "黑水国北城片区.区分张掖郡觻得与武威张掖县，河西州层沿革留作异期事项。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "黑水国北城片区.区分张掖郡觻得与武威张掖县，河西州层沿革留作异期事项。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "黑水国北城片区.区分张掖郡觻得与武威张掖县，河西州层沿革留作异期事项。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "张掖郡",
+    "evidence_grade": "B",
+    "name": "觻得",
+    "province_name": "凉州",
+    "traditional_name": "觻得"
+  },
+  "jz-adm-244535caed3a112a90bb": {
+    "atom_count": 27,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "叶邑镇旧县村片区，与今叶县驻地昆阳及父级颍川相区别.迁治年月待核。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "叶邑镇旧县村片区，与今叶县驻地昆阳及父级颍川相区别.迁治年月待核。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "叶邑镇旧县村片区，与今叶县驻地昆阳及父级颍川相区别.迁治年月待核。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "南阳郡",
+    "evidence_grade": "B",
+    "name": "叶",
+    "province_name": "荆州",
+    "traditional_name": "叶"
+  },
+  "jz-adm-26a379d0a0f049059ea0": {
+    "atom_count": 18,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 河南尹，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "河南尹",
+    "evidence_grade": "B",
+    "name": "成睾",
+    "province_name": "司隶",
+    "traditional_name": "成睾"
+  },
+  "jz-adm-28262204763e97a640d5": {
+    "atom_count": 27,
+    "claims": [],
+    "commandery_name": "犍为郡",
+    "evidence_grade": "B",
+    "name": "武阳",
+    "province_name": "益州",
+    "traditional_name": "武陽"
+  },
+  "jz-adm-289922721c7a4f769798": {
+    "atom_count": 49,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "南郡",
+    "evidence_grade": "B",
+    "name": "江陵",
+    "province_name": "荆州",
+    "traditional_name": "江陵"
+  },
+  "jz-adm-297e6e1235316aed4a13": {
+    "atom_count": 32,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "零陵郡",
+    "evidence_grade": "B",
+    "name": "营浦",
+    "province_name": "荆州",
+    "traditional_name": "營浦"
+  },
+  "jz-adm-2cb4b6d5ddfcd945ab3e": {
+    "atom_count": 25,
+    "claims": [],
+    "commandery_name": "广汉郡",
+    "evidence_grade": "B",
+    "name": "绵竹",
+    "province_name": "益州",
+    "traditional_name": "綿竹"
+  },
+  "jz-adm-2cc79a4d78e3a08a306c": {
+    "atom_count": 38,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "134年索县改名，地点取地方沿革片区.与旧临沅算法面冲突，待核后再赋。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "134年索县改名，地点取地方沿革片区.与旧临沅算法面冲突，待核后再赋。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "134年索县改名，地点取地方沿革片区.与旧临沅算法面冲突，待核后再赋。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "武陵郡",
+    "evidence_grade": "B",
+    "name": "汉寿",
+    "province_name": "荆州",
+    "traditional_name": "漢壽"
+  },
+  "jz-adm-2e13f84cfce2bf47f2a3": {
+    "atom_count": 20,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 河南尹，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "河南尹",
+    "evidence_grade": "B",
+    "name": "京",
+    "province_name": "司隶",
+    "traditional_name": "京"
+  },
+  "jz-adm-2edde66df679829ad862": {
+    "atom_count": 69,
+    "claims": [
+      {
+        "grade": "存在争议",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "南郡",
+    "evidence_grade": "B",
+    "name": "襄阳",
+    "province_name": "荆州",
+    "traditional_name": "襄陽"
+  },
+  "jz-adm-2f5a323e446d36b1a454": {
+    "atom_count": 104,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "临沂老城片区.东海划琅邪与198臧霸屯开阳分别记，198析置其他郡后县归属仍为推断。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "临沂老城片区.东海划琅邪与198臧霸屯开阳分别记，198析置其他郡后县归属仍为推断。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "临沂老城片区.东海划琅邪与198臧霸屯开阳分别记，198析置其他郡后县归属仍为推断。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "琅邪国",
+    "evidence_grade": "B",
+    "name": "开阳",
+    "province_name": "徐州",
+    "traditional_name": "開陽"
+  },
+  "jz-adm-2fc8f405a8f59563e306": {
+    "atom_count": 164,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "酒泉肃州旧城参照，禄福称谓和河西雍州分别记录",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "酒泉郡",
+    "evidence_grade": "B",
+    "name": "福禄",
+    "province_name": "凉州",
+    "traditional_name": "福祿"
+  },
+  "jz-adm-313aa52d03b4b28fd482": {
+    "atom_count": 273,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "晋源晋阳古城跨期遗址",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "太原郡",
+    "evidence_grade": "B",
+    "name": "晋阳",
+    "province_name": "并州",
+    "traditional_name": "晋阳"
+  },
+  "jz-adm-33c498bee61ebd1ff504": {
+    "atom_count": 3,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 京兆尹，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "京兆尹",
+    "evidence_grade": "B",
+    "name": "新丰",
+    "province_name": "司隶",
+    "traditional_name": "新丰"
+  },
+  "jz-adm-359ceacf6e0692ffdb98": {
+    "atom_count": 71,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "江夏郡",
+    "evidence_grade": "B",
+    "name": "沙羡",
+    "province_name": "荆州",
+    "traditional_name": "沙羨"
+  },
+  "jz-adm-36947951823f5fce3307": {
+    "atom_count": 168,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "唐山丰润银城铺地区",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "右北平郡",
+    "evidence_grade": "B",
+    "name": "土垠",
+    "province_name": "幽州",
+    "traditional_name": "土垠"
+  },
+  "jz-adm-385e76e1a66fd9b3e7a0": {
+    "atom_count": 7,
+    "claims": [
+      {
+        "grade": "明确有效年代支持",
+        "summary": "蜀郡成都与南阳同名记录分别建身份，刘璋与214降城事实接蜀郡。",
+        "topic": "历史实体同名"
+      }
+    ],
+    "commandery_name": "蜀郡",
+    "evidence_grade": "B",
+    "name": "成都",
+    "province_name": "益州",
+    "traditional_name": "成都"
+  },
+  "jz-adm-38a92209c9166c215c5c": {
+    "atom_count": 20,
+    "claims": [
+      {
+        "grade": "存在争议",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "南郡",
+    "evidence_grade": "B",
+    "name": "夷陵",
+    "province_name": "荆州",
+    "traditional_name": "夷陵"
+  },
+  "jz-adm-3915d642b264a85ea8f1": {
+    "atom_count": 24,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "无锡旧城区地望",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "吴郡",
+    "evidence_grade": "B",
+    "name": "无锡",
+    "province_name": "扬州",
+    "traditional_name": "無錫"
+  },
+  "jz-adm-3addbe3850944247932b": {
+    "atom_count": 120,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "江夏郡",
+    "evidence_grade": "B",
+    "name": "鄂",
+    "province_name": "荆州",
+    "traditional_name": "鄂"
+  },
+  "jz-adm-3bb1de6273fa5f9aba9a": {
+    "atom_count": 40,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "桂阳郡",
+    "evidence_grade": "B",
+    "name": "郴",
+    "province_name": "荆州",
+    "traditional_name": "郴"
+  },
+  "jz-adm-3db87c3e5e9419f7f2fc": {
+    "atom_count": 42,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "今上蔡旧址概略.与新蔡、下蔡和豫章上蔡不同。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "今上蔡旧址概略.与新蔡、下蔡和豫章上蔡不同。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "今上蔡旧址概略.与新蔡、下蔡和豫章上蔡不同。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "汝南郡",
+    "evidence_grade": "B",
+    "name": "上蔡",
+    "province_name": "豫州",
+    "traditional_name": "上蔡"
+  },
+  "jz-adm-3ef42e40572246d92df9": {
+    "atom_count": 161,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 安定郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "安定郡",
+    "evidence_grade": "B",
+    "name": "高平",
+    "province_name": "凉州",
+    "traditional_name": "高平"
+  },
+  "jz-adm-3fed12c664be7095d3bb": {
+    "atom_count": 265,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "今佗城古镇近汉文物地望，区别现代老隆县城。",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "南海郡",
+    "evidence_grade": "B",
+    "name": "龙川",
+    "province_name": "交州",
+    "traditional_name": "龙川"
+  },
+  "jz-adm-4062fa3f9a561796384b": {
+    "atom_count": 11,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 弘农郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "弘农郡",
+    "evidence_grade": "B",
+    "name": "陕",
+    "province_name": "司隶",
+    "traditional_name": "陕"
+  },
+  "jz-adm-430f6a2ce18d5aaa56b3": {
+    "atom_count": 16,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "盱眙马坝大云山南东阳城片区.广陵郡条与河北同名分离。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "盱眙马坝大云山南东阳城片区.广陵郡条与河北同名分离。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "盱眙马坝大云山南东阳城片区.广陵郡条与河北同名分离。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "广陵郡",
+    "evidence_grade": "B",
+    "name": "东阳",
+    "province_name": "徐州",
+    "traditional_name": "東陽"
+  },
+  "jz-adm-44a1f849fc88250a0ae1": {
+    "atom_count": 58,
+    "claims": [],
+    "commandery_name": "巴郡（建安）",
+    "evidence_grade": "B",
+    "name": "临江",
+    "province_name": "益州",
+    "traditional_name": "臨江"
+  },
+  "jz-adm-44c1e313898871e00185": {
+    "atom_count": 5,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 左冯翊，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "左冯翊",
+    "evidence_grade": "B",
+    "name": "频阳",
+    "province_name": "司隶",
+    "traditional_name": "频阳"
+  },
+  "jz-adm-45325ae957b9a1ba4b69": {
+    "atom_count": 6,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "明确有效年代支持",
+        "summary": "名录旧属 京兆尹，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "京兆尹",
+    "evidence_grade": "B",
+    "name": "郑",
+    "province_name": "司隶",
+    "traditional_name": "郑"
+  },
+  "jz-adm-45b5cdd4ad3f5b2dbe9d": {
+    "atom_count": 5,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "丹阳旧城片区.孙策到曲阿及吴郡旧属作为连续性线索，234云阳和281毗陵另记。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "丹阳旧城片区.孙策到曲阿及吴郡旧属作为连续性线索，234云阳和281毗陵另记。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "丹阳旧城片区.孙策到曲阿及吴郡旧属作为连续性线索，234云阳和281毗陵另记。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "吴郡",
+    "evidence_grade": "B",
+    "name": "曲阿",
+    "province_name": "扬州",
+    "traditional_name": "曲阿"
+  },
+  "jz-adm-47128783398b15cdf18a": {
+    "atom_count": 71,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "殷村故城村常山郡故城，两汉治所类型待核",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "常山国",
+    "evidence_grade": "B",
+    "name": "元氏",
+    "province_name": "冀州",
+    "traditional_name": "元氏"
+  },
+  "jz-adm-495c10f4c703a4945bfb": {
+    "atom_count": 52,
+    "claims": [
+      {
+        "grade": "存在争议",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "江夏郡",
+    "evidence_grade": "B",
+    "name": "竟陵",
+    "province_name": "荆州",
+    "traditional_name": "竟陵"
+  },
+  "jz-adm-4b64964dae93c4eebacb": {
+    "atom_count": 12,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "存在争议",
+        "summary": "名录旧属 汉阳郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "汉阳郡",
+    "evidence_grade": "B",
+    "name": "成纪",
+    "province_name": "凉州",
+    "traditional_name": "成紀"
+  },
+  "jz-adm-4bdfa42c4af2d7a19d85": {
+    "atom_count": 43,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "存在争议",
+        "summary": "名录旧属 安定郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "安定郡",
+    "evidence_grade": "B",
+    "name": "鹑觚",
+    "province_name": "凉州",
+    "traditional_name": "鶉觚"
+  },
+  "jz-adm-4eb280ca3d743e428940": {
+    "atom_count": 9,
+    "claims": [],
+    "commandery_name": "广汉郡",
+    "evidence_grade": "B",
+    "name": "雒",
+    "province_name": "益州",
+    "traditional_name": "雒"
+  },
+  "jz-adm-5132a395b04079916eaa": {
+    "atom_count": 44,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "龙口石良镇黄城集，后代郡治变化待核",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "东莱郡",
+    "evidence_grade": "B",
+    "name": "黄",
+    "province_name": "靑州",
+    "traditional_name": "黃"
+  },
+  "jz-adm-522e75ad74778c4b19c1": {
+    "atom_count": 18,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 弘农郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "弘农郡",
+    "evidence_grade": "B",
+    "name": "弘农",
+    "province_name": "司隶",
+    "traditional_name": "弘农"
+  },
+  "jz-adm-5343827fa48caed7d513": {
+    "atom_count": 71,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "蔚县代王城遗址附近，郡治迁移分期",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "代郡",
+    "evidence_grade": "B",
+    "name": "代",
+    "province_name": "幽州",
+    "traditional_name": "代"
+  },
+  "jz-adm-54f45fb04497261b28cf": {
+    "atom_count": 288,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "义县城区区域地望，具体治所仍需核",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "辽西郡",
+    "evidence_grade": "B",
+    "name": "阳乐",
+    "province_name": "幽州",
+    "traditional_name": "阳乐"
+  },
+  "jz-adm-559c606eaf003d1ac487": {
+    "atom_count": 10,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "存在争议",
+        "summary": "名录旧属 陇西郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "陇西郡",
+    "evidence_grade": "B",
+    "name": "首阳",
+    "province_name": "凉州",
+    "traditional_name": "首陽"
+  },
+  "jz-adm-569a1964883d2734e6ba": {
+    "atom_count": 32,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 弘农郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "弘农郡",
+    "evidence_grade": "B",
+    "name": "宜阳",
+    "province_name": "司隶",
+    "traditional_name": "宜阳"
+  },
+  "jz-adm-57ae3153ae5295412b7e": {
+    "atom_count": 61,
+    "claims": [],
+    "commandery_name": "巴东郡",
+    "evidence_grade": "B",
+    "name": "鱼复",
+    "province_name": "益州",
+    "traditional_name": "魚復"
+  },
+  "jz-adm-5947b1c657c82c048b71": {
+    "atom_count": 17,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 武都郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "武都郡",
+    "evidence_grade": "B",
+    "name": "河池",
+    "province_name": "凉州",
+    "traditional_name": "河池"
+  },
+  "jz-adm-5a5cd6740f889b9a0e8a": {
+    "atom_count": 10,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 京兆尹，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "京兆尹",
+    "evidence_grade": "B",
+    "name": "蓝田",
+    "province_name": "司隶",
+    "traditional_name": "蓝田"
+  },
+  "jz-adm-5b1935068615ae5cf934": {
+    "atom_count": 12,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "扬州蜀冈及旧城区",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "广陵郡",
+    "evidence_grade": "B",
+    "name": "广陵",
+    "province_name": "徐州",
+    "traditional_name": "廣陵"
+  },
+  "jz-adm-5b71fbdf93c9c868071c": {
+    "atom_count": 20,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "禹州旧城。位于旧研究范围时保留待核",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "颍川郡",
+    "evidence_grade": "B",
+    "name": "阳翟",
+    "province_name": "豫州",
+    "traditional_name": "陽翟"
+  },
+  "jz-adm-5bf63f992c6b5b41d773": {
+    "atom_count": 56,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 河东郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "河东郡",
+    "evidence_grade": "B",
+    "name": "安邑",
+    "province_name": "司隶",
+    "traditional_name": "安邑"
+  },
+  "jz-adm-63e881788a8ba64e51b6": {
+    "atom_count": 13,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 京兆尹，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "京兆尹",
+    "evidence_grade": "B",
+    "name": "杜陵",
+    "province_name": "司隶",
+    "traditional_name": "杜陵"
+  },
+  "jz-adm-65b8913ab18bcf19a1d3": {
+    "atom_count": 164,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "桂林旧城参考.零陵郡旧属，东汉侯国性质及265年始安郡分开。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "桂林旧城参考.零陵郡旧属，东汉侯国性质及265年始安郡分开。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "桂林旧城参考.零陵郡旧属，东汉侯国性质及265年始安郡分开。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "零陵郡",
+    "evidence_grade": "B",
+    "name": "始安",
+    "province_name": "荆州",
+    "traditional_name": "始安"
+  },
+  "jz-adm-6657ba27df1b2779dc25": {
+    "atom_count": 99,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "南山镇华丰岭二桥汉港，郡治说单列",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "合浦郡",
+    "evidence_grade": "B",
+    "name": "徐闻",
+    "province_name": "交州",
+    "traditional_name": "徐闻"
+  },
+  "jz-adm-668501e7a845ccd64eb0": {
+    "atom_count": 34,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 武都郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "武都郡",
+    "evidence_grade": "B",
+    "name": "武都道",
+    "province_name": "凉州",
+    "traditional_name": "武都道"
+  },
+  "jz-adm-68293891534ed50d8001": {
+    "atom_count": 92,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 左冯翊，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "左冯翊",
+    "evidence_grade": "B",
+    "name": "重泉",
+    "province_name": "司隶",
+    "traditional_name": "重泉"
+  },
+  "jz-adm-69050da77e65e8aad5ad": {
+    "atom_count": 81,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "今定州旧城，西汉都城与东汉名录证据分别记",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "中山国",
+    "evidence_grade": "B",
+    "name": "卢奴",
+    "province_name": "冀州",
+    "traditional_name": "盧奴"
+  },
+  "jz-adm-69a0b79f5d80debbfbd9": {
+    "atom_count": 50,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "藁城九门故城附近",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "常山国",
+    "evidence_grade": "B",
+    "name": "九门",
+    "province_name": "冀州",
+    "traditional_name": "九門"
+  },
+  "jz-adm-6a9ecaa84a874e5dac04": {
+    "atom_count": 25,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "零陵郡",
+    "evidence_grade": "B",
+    "name": "泠道",
+    "province_name": "荆州",
+    "traditional_name": "泠道"
+  },
+  "jz-adm-6ca751540dd3177382c2": {
+    "atom_count": 107,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "蟠龙镇片区。旧豫章名录与兴平前后庐陵分置待核",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "豫章郡",
+    "evidence_grade": "B",
+    "name": "赣",
+    "province_name": "扬州",
+    "traditional_name": "贛"
+  },
+  "jz-adm-6d579fd30e7da6dcea56": {
+    "atom_count": 5,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "存在争议",
+        "summary": "名录旧属 汉阳郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "汉阳郡",
+    "evidence_grade": "B",
+    "name": "望恒",
+    "province_name": "凉州",
+    "traditional_name": "望恆"
+  },
+  "jz-adm-6df191862390c29e0f8d": {
+    "atom_count": 93,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "里耶酉水片区，秦简定位和汉代遗迹与东汉武陵名录分期.区别今迁陵镇。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "里耶酉水片区，秦简定位和汉代遗迹与东汉武陵名录分期.区别今迁陵镇。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "里耶酉水片区，秦简定位和汉代遗迹与东汉武陵名录分期.区别今迁陵镇。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "武陵郡",
+    "evidence_grade": "B",
+    "name": "迁陵",
+    "province_name": "荆州",
+    "traditional_name": "遷陵"
+  },
+  "jz-adm-6f98605e5e6b0e3c5165": {
+    "atom_count": 15,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 左冯翊，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "左冯翊",
+    "evidence_grade": "B",
+    "name": "临晋",
+    "province_name": "司隶",
+    "traditional_name": "临晋"
+  },
+  "jz-adm-71097f2228ddff97e7c9": {
+    "atom_count": 45,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "亳州旧城片区.沛国旧属，谯郡后续设置年代异说单列。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "亳州旧城片区.沛国旧属，谯郡后续设置年代异说单列。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "亳州旧城片区.沛国旧属，谯郡后续设置年代异说单列。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "沛国",
+    "evidence_grade": "B",
+    "name": "谯",
+    "province_name": "豫州",
+    "traditional_name": "譙"
+  },
+  "jz-adm-72691877be1e5a9fa389": {
+    "atom_count": 99,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "零陵郡",
+    "evidence_grade": "B",
+    "name": "泉陵",
+    "province_name": "荆州",
+    "traditional_name": "泉陵"
+  },
+  "jz-adm-7390b4a4a1c354de08a5": {
+    "atom_count": 415,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "汉代沙州故城一带，旧凉州与河西雍州异期分别记录",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "敦煌郡",
+    "evidence_grade": "B",
+    "name": "敦煌",
+    "province_name": "凉州",
+    "traditional_name": "敦煌"
+  },
+  "jz-adm-73b631a0bdfccddff4a6": {
+    "atom_count": 99,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "长沙郡",
+    "evidence_grade": "B",
+    "name": "临湘",
+    "province_name": "荆州",
+    "traditional_name": "臨湘"
+  },
+  "jz-adm-75379ea2701bcd3427ad": {
+    "atom_count": 502,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "越南北宁顺成清姜 Luy Lâu 实掘地望；郡治在羸𨻻或龙编待核",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "交趾郡",
+    "evidence_grade": "B",
+    "name": "羸𨻻",
+    "province_name": "交州",
+    "traditional_name": "羸𨻻"
+  },
+  "jz-adm-756db3593b76598ee0ac": {
+    "atom_count": 26,
+    "claims": [
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "夏侯渊传叙宋建在枹罕据守多年，214年被击破。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "陇西郡",
+    "evidence_grade": "B",
+    "name": "枹罕",
+    "province_name": "凉州",
+    "traditional_name": "枹罕"
+  },
+  "jz-adm-76794e439f0db738d85d": {
+    "atom_count": 64,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "邯郸赵王城范围。212改隶有据，候选按旧赵国",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "赵国",
+    "evidence_grade": "B",
+    "name": "邯郸",
+    "province_name": "冀州",
+    "traditional_name": "邯鄲"
+  },
+  "jz-adm-78521a589af034a1edcf": {
+    "atom_count": 145,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "赤金绿洲古城片区.酒泉玉门县与敦煌龙勒下玉门关是不同实体。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "赤金绿洲古城片区.酒泉玉门县与敦煌龙勒下玉门关是不同实体。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "赤金绿洲古城片区.酒泉玉门县与敦煌龙勒下玉门关是不同实体。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "酒泉郡",
+    "evidence_grade": "B",
+    "name": "玉门",
+    "province_name": "凉州",
+    "traditional_name": "玉門"
+  },
+  "jz-adm-7e36d74e09435dee676e": {
+    "atom_count": 155,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "武陵郡",
+    "evidence_grade": "B",
+    "name": "辰阳",
+    "province_name": "荆州",
+    "traditional_name": "辰陽"
+  },
+  "jz-adm-7ea2a891a4440f6fc7ab": {
+    "atom_count": 42,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "桂阳郡",
+    "evidence_grade": "B",
+    "name": "临武",
+    "province_name": "荆州",
+    "traditional_name": "臨武"
+  },
+  "jz-adm-7f116a91685fba053aff": {
+    "atom_count": 61,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "商丘古城及下叠汉睢阳片区.梁国旧属可持续参考，后世城墙范围不充作汉界。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "商丘古城及下叠汉睢阳片区.梁国旧属可持续参考，后世城墙范围不充作汉界。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "商丘古城及下叠汉睢阳片区.梁国旧属可持续参考，后世城墙范围不充作汉界。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "梁国",
+    "evidence_grade": "B",
+    "name": "睢阳",
+    "province_name": "豫州",
+    "traditional_name": "睢陽"
+  },
+  "jz-adm-80cb1932dcb0c13ba87e": {
+    "atom_count": 73,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "刘备由涪往葭萌并后回军，绵竹、雒、成都可查相关战事。",
+        "topic": "地望与交通旁证"
+      }
+    ],
+    "commandery_name": "广汉郡",
+    "evidence_grade": "B",
+    "name": "葭萌",
+    "province_name": "益州",
+    "traditional_name": "葭萌"
+  },
+  "jz-adm-81e45872074d32a81374": {
+    "atom_count": 41,
+    "claims": [],
+    "commandery_name": "巴郡（建安）",
+    "evidence_grade": "B",
+    "name": "枳",
+    "province_name": "益州",
+    "traditional_name": "枳"
+  },
+  "jz-adm-8300cf5eec8b07a18963": {
+    "atom_count": 29,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "南阳郡",
+    "evidence_grade": "B",
+    "name": "博望",
+    "province_name": "荆州",
+    "traditional_name": "博望"
+  },
+  "jz-adm-8406c71270a7e321a8cd": {
+    "atom_count": 33,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "全椒旧城区域.早期置县异说及后期省复不用于目标月断定。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "全椒旧城区域.早期置县异说及后期省复不用于目标月断定。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "全椒旧城区域.早期置县异说及后期省复不用于目标月断定。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "九江郡",
+    "evidence_grade": "B",
+    "name": "全椒",
+    "province_name": "扬州",
+    "traditional_name": "全椒"
+  },
+  "jz-adm-859da19a831a420f82a0": {
+    "atom_count": 11,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "江宁小丹阳片区，与今镇江丹阳市区分",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "丹阳郡",
+    "evidence_grade": "B",
+    "name": "丹阳",
+    "province_name": "扬州",
+    "traditional_name": "丹陽"
+  },
+  "jz-adm-85a0e2416acc98b9ec2c": {
+    "atom_count": 38,
+    "claims": [],
+    "commandery_name": "广汉郡",
+    "evidence_grade": "B",
+    "name": "涪",
+    "province_name": "益州",
+    "traditional_name": "涪"
+  },
+  "jz-adm-864e921a85cb9c92677e": {
+    "atom_count": 4,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "江宁秣陵街道，211以后政治中心及212改建业另记",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "丹阳郡",
+    "evidence_grade": "B",
+    "name": "秣陵",
+    "province_name": "扬州",
+    "traditional_name": "秣陵"
+  },
+  "jz-adm-8796b5afa64c3d23e0b8": {
+    "atom_count": 109,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "齐都镇齐故城。旧录作菑，临菑名录身份单列",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "齐国",
+    "evidence_grade": "B",
+    "name": "临菑",
+    "province_name": "靑州",
+    "traditional_name": "臨菑"
+  },
+  "jz-adm-879a37f3e0004fe6a325": {
+    "atom_count": 39,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "丹凤古城村片区.保留西汉弘农和东汉京兆差别，目标月按连续性。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "丹凤古城村片区.保留西汉弘农和东汉京兆差别，目标月按连续性。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "丹凤古城村片区.保留西汉弘农和东汉京兆差别，目标月按连续性。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "京兆尹",
+    "evidence_grade": "B",
+    "name": "商",
+    "province_name": "司隶",
+    "traditional_name": "商"
+  },
+  "jz-adm-8800cfa9dfb4f3adad84": {
+    "atom_count": 20,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 陇西郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "陇西郡",
+    "evidence_grade": "B",
+    "name": "狄道",
+    "province_name": "凉州",
+    "traditional_name": "狄道"
+  },
+  "jz-adm-8948e9d7928c37ec04e9": {
+    "atom_count": 33,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "商州旧城与东侧商县分离，历史治所仍为片区.魏改名等另期。 ",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "商州旧城与东侧商县分离，历史治所仍为片区.魏改名等另期。 ",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "商州旧城与东侧商县分离，历史治所仍为片区.魏改名等另期。 ",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "京兆尹",
+    "evidence_grade": "B",
+    "name": "上雒",
+    "province_name": "司隶",
+    "traditional_name": "上雒"
+  },
+  "jz-adm-90652de5d5cad22a014a": {
+    "atom_count": 108,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "寿县寿春遗址，治所跨期证据",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "九江郡",
+    "evidence_grade": "B",
+    "name": "寿春",
+    "province_name": "扬州",
+    "traditional_name": "壽春"
+  },
+  "jz-adm-907f311b708988273ae4": {
+    "atom_count": 380,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "抚州西侧旧城片区.96年置县，豫章旧属，257年临川改属另记。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "抚州西侧旧城片区.96年置县，豫章旧属，257年临川改属另记。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "抚州西侧旧城片区.96年置县，豫章旧属，257年临川改属另记。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "豫章郡",
+    "evidence_grade": "B",
+    "name": "临汝",
+    "province_name": "扬州",
+    "traditional_name": "臨汝"
+  },
+  "jz-adm-915f99726c5a77526b24": {
+    "atom_count": 72,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 河内郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "河内郡",
+    "evidence_grade": "B",
+    "name": "怀",
+    "province_name": "司隶",
+    "traditional_name": "怀"
+  },
+  "jz-adm-937c9885d33758a096ab": {
+    "atom_count": 18,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 弘农郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "弘农郡",
+    "evidence_grade": "B",
+    "name": "黾池",
+    "province_name": "司隶",
+    "traditional_name": "黾池"
+  },
+  "jz-adm-9429de32eadc2db1e12a": {
+    "atom_count": 84,
+    "claims": [],
+    "commandery_name": "犍为郡",
+    "evidence_grade": "B",
+    "name": "南安",
+    "province_name": "益州",
+    "traditional_name": "南安"
+  },
+  "jz-adm-96954417c6609baca84e": {
+    "atom_count": 27,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "北京旧城西南片区，区别今天津蓟州",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "广阳郡",
+    "evidence_grade": "B",
+    "name": "蓟",
+    "province_name": "幽州",
+    "traditional_name": "蓟"
+  },
+  "jz-adm-972349356881390ad1a3": {
+    "atom_count": 72,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "徐州彭城广场城下城",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "彭城国",
+    "evidence_grade": "B",
+    "name": "彭城",
+    "province_name": "徐州",
+    "traditional_name": "彭城"
+  },
+  "jz-adm-98f96e5e475ae2ddfde5": {
+    "atom_count": 40,
+    "claims": [
+      {
+        "grade": "存在争议",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "武陵郡",
+    "evidence_grade": "B",
+    "name": "沅陵",
+    "province_name": "荆州",
+    "traditional_name": "沅陵"
+  },
+  "jz-adm-9934996eba36c95d5317": {
+    "atom_count": 321,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "柳江东南岸驾鹤山片区",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "郁林郡",
+    "evidence_grade": "B",
+    "name": "潭中",
+    "province_name": "交州",
+    "traditional_name": "潭中"
+  },
+  "jz-adm-993dac4ac68e6f77e5a5": {
+    "atom_count": 65,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "江夏郡",
+    "evidence_grade": "B",
+    "name": "安陆",
+    "province_name": "荆州",
+    "traditional_name": "安陸"
+  },
+  "jz-adm-996a367d8a82d59e291b": {
+    "atom_count": 157,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "章丘龙山东北东平陵城一带",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "济南国",
+    "evidence_grade": "B",
+    "name": "东平陵",
+    "province_name": "靑州",
+    "traditional_name": "東平陵"
+  },
+  "jz-adm-9a0bc3bb74e2099eca5e": {
+    "atom_count": 108,
+    "claims": [],
+    "commandery_name": "巴郡（建安）",
+    "evidence_grade": "B",
+    "name": "江州",
+    "province_name": "益州",
+    "traditional_name": "江州"
+  },
+  "jz-adm-9a110206cea73621eb18": {
+    "atom_count": 84,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "苏州古城，地方志载东汉置吴郡及治所",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "吴郡",
+    "evidence_grade": "B",
+    "name": "呉",
+    "province_name": "扬州",
+    "traditional_name": "呉"
+  },
+  "jz-adm-9afdd8a9b40a57423bd8": {
+    "atom_count": 12,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "华阳旧址片区.地望落入旧成都算法面，保留独立身份和位置冲突。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "华阳旧址片区.地望落入旧成都算法面，保留独立身份和位置冲突。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "华阳旧址片区.地望落入旧成都算法面，保留独立身份和位置冲突。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "蜀郡",
+    "evidence_grade": "B",
+    "name": "广都",
+    "province_name": "益州",
+    "traditional_name": "廣都"
+  },
+  "jz-adm-9b7a2f3aaa9816f10b61": {
+    "atom_count": 77,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "存在争议",
+        "summary": "名录旧属 金城郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "金城郡",
+    "evidence_grade": "B",
+    "name": "榆中",
+    "province_name": "凉州",
+    "traditional_name": "榆中"
+  },
+  "jz-adm-9c8319a5aa5256f64364": {
+    "atom_count": 59,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "盐城亭湖沙井头汉代官署遗址区域.保留广陵旧属和后世省置界限。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "盐城亭湖沙井头汉代官署遗址区域.保留广陵旧属和后世省置界限。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "盐城亭湖沙井头汉代官署遗址区域.保留广陵旧属和后世省置界限。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "广陵郡",
+    "evidence_grade": "B",
+    "name": "盐渎",
+    "province_name": "徐州",
+    "traditional_name": "鹽瀆"
+  },
+  "jz-adm-9d985803b181c346b5f1": {
+    "atom_count": 17,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "丰都名山片区.东汉设与254年裁并分期，208三巴隶属仍需核。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "丰都名山片区.东汉设与254年裁并分期，208三巴隶属仍需核。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "丰都名山片区.东汉设与254年裁并分期，208三巴隶属仍需核。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "巴郡",
+    "evidence_grade": "B",
+    "name": "平都",
+    "province_name": "益州",
+    "traditional_name": "平都"
+  },
+  "jz-adm-9eb2227d6f763e1fee91": {
+    "atom_count": 14,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 汉阳郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "汉阳郡",
+    "evidence_grade": "B",
+    "name": "西",
+    "province_name": "凉州",
+    "traditional_name": "西"
+  },
+  "jz-adm-9f009a88d81208527f62": {
+    "atom_count": 14,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 汉阳郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "汉阳郡",
+    "evidence_grade": "B",
+    "name": "上邽",
+    "province_name": "凉州",
+    "traditional_name": "上邽"
+  },
+  "jz-adm-9f4ce60734786273f072": {
+    "atom_count": 12,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "常州老城，毘陵郡置时另核",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "吴郡",
+    "evidence_grade": "B",
+    "name": "毘陵",
+    "province_name": "扬州",
+    "traditional_name": "毘陵"
+  },
+  "jz-adm-a0a296ab4c4501d83628": {
+    "atom_count": 55,
+    "claims": [
+      {
+        "grade": "存在争议",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "南郡",
+    "evidence_grade": "B",
+    "name": "秭归",
+    "province_name": "荆州",
+    "traditional_name": "秭歸"
+  },
+  "jz-adm-a1f24aebb347690b59d1": {
+    "atom_count": 41,
+    "claims": [
+      {
+        "grade": "存在争议",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "南郡",
+    "evidence_grade": "B",
+    "name": "夷道",
+    "province_name": "荆州",
+    "traditional_name": "夷道"
+  },
+  "jz-adm-a379d60f4d3f116d8074": {
+    "atom_count": 51,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "合肥旧城区，区别233三国新城。刘馥任事支持建安年段",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "九江郡",
+    "evidence_grade": "B",
+    "name": "合肥",
+    "province_name": "扬州",
+    "traditional_name": "合肥"
+  },
+  "jz-adm-a443740478224cdda269": {
+    "atom_count": 387,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "平壤南岸乐浪土城片区，跨现代国界保留",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "乐浪郡",
+    "evidence_grade": "B",
+    "name": "朝鲜",
+    "province_name": "幽州",
+    "traditional_name": "朝鲜"
+  },
+  "jz-adm-a6036177554500f5a95d": {
+    "atom_count": 62,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "临漳邺城遗址片区。204控制事件与212扩郡分录",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "魏郡",
+    "evidence_grade": "B",
+    "name": "邺",
+    "province_name": "冀州",
+    "traditional_name": "鄴"
+  },
+  "jz-adm-a88312744614fb2ac93b": {
+    "atom_count": 47,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "涟水以西沿革片区.206国除后的下邳郡候选与旧国名称分期。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "涟水以西沿革片区.206国除后的下邳郡候选与旧国名称分期。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "涟水以西沿革片区.206国除后的下邳郡候选与旧国名称分期。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "下邳国",
+    "evidence_grade": "B",
+    "name": "淮浦",
+    "province_name": "徐州",
+    "traditional_name": "淮浦"
+  },
+  "jz-adm-a90898236ee54948f7e3": {
+    "atom_count": 20,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 汉阳郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "汉阳郡",
+    "evidence_grade": "B",
+    "name": "陇",
+    "province_name": "凉州",
+    "traditional_name": "隴"
+  },
+  "jz-adm-ad1a79a4001baa1929ee": {
+    "atom_count": 121,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "今潜山古皖城附近",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "庐江郡",
+    "evidence_grade": "B",
+    "name": "皖",
+    "province_name": "扬州",
+    "traditional_name": "皖"
+  },
+  "jz-adm-adff5b39588f1120a917": {
+    "atom_count": 19,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "南郡",
+    "evidence_grade": "B",
+    "name": "当阳",
+    "province_name": "荆州",
+    "traditional_name": "當陽"
+  },
+  "jz-adm-b3c5cc5f78b5f9e25237": {
+    "atom_count": 51,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "存在争议",
+        "summary": "名录旧属 金城郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "金城郡",
+    "evidence_grade": "B",
+    "name": "金城",
+    "province_name": "凉州",
+    "traditional_name": "金城"
+  },
+  "jz-adm-b4fb69dcfaa3838166e3": {
+    "atom_count": 21,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "沈丘槐店赵古台片区.与现代项城位置区分，汝南延续待核。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "沈丘槐店赵古台片区.与现代项城位置区分，汝南延续待核。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "沈丘槐店赵古台片区.与现代项城位置区分，汝南延续待核。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "汝南郡",
+    "evidence_grade": "B",
+    "name": "项",
+    "province_name": "豫州",
+    "traditional_name": "項"
+  },
+  "jz-adm-b75f91dd1b54cc422474": {
+    "atom_count": 363,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "辽阳旧城一带。公孙氏事实控制和郡县旧录分开",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "辽东郡",
+    "evidence_grade": "B",
+    "name": "襄平",
+    "province_name": "幽州",
+    "traditional_name": "襄平"
+  },
+  "jz-adm-b9ceda0909fd81e24fae": {
+    "atom_count": 11,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "存在争议",
+        "summary": "名录旧属 左冯翊，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "左冯翊",
+    "evidence_grade": "B",
+    "name": "高陵",
+    "province_name": "司隶",
+    "traditional_name": "高陵"
+  },
+  "jz-adm-ba0f39caf83887a27784": {
+    "atom_count": 159,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "泸州长江沱江交汇片区.犍为旧属与刘璋另分江阳郡的建安十八年记录分记。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "泸州长江沱江交汇片区.犍为旧属与刘璋另分江阳郡的建安十八年记录分记。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "泸州长江沱江交汇片区.犍为旧属与刘璋另分江阳郡的建安十八年记录分记。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "犍为郡",
+    "evidence_grade": "B",
+    "name": "江阳",
+    "province_name": "益州",
+    "traditional_name": "江陽"
+  },
+  "jz-adm-ba4ecdefbb5f0be216dc": {
+    "atom_count": 65,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "宣城市区地理参照",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "丹阳郡",
+    "evidence_grade": "B",
+    "name": "宛陵",
+    "province_name": "扬州",
+    "traditional_name": "宛陵"
+  },
+  "jz-adm-be581c1852cc6ce020c1": {
+    "atom_count": 41,
+    "claims": [],
+    "commandery_name": "广汉郡",
+    "evidence_grade": "B",
+    "name": "郪",
+    "province_name": "益州",
+    "traditional_name": "郪"
+  },
+  "jz-adm-be9edaf8ee715aa514fa": {
+    "atom_count": 33,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "许昌张潘故城。196迁许系事件，锚点与P4研究框重合时留待合并",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "颍川郡",
+    "evidence_grade": "B",
+    "name": "许",
+    "province_name": "豫州",
+    "traditional_name": "許"
+  },
+  "jz-adm-befba40f57ca62552f2a": {
+    "atom_count": 188,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "于都贡江镇古田及东溪，庐陵划归月份待核",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "豫章郡",
+    "evidence_grade": "B",
+    "name": "雩都",
+    "province_name": "扬州",
+    "traditional_name": "雩都"
+  },
+  "jz-adm-bf344682f20755d03758": {
+    "atom_count": 171,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "椒江北岸章安街道，方志载会稽阶段与257临海阶段",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "会稽郡",
+    "evidence_grade": "B",
+    "name": "章安",
+    "province_name": "扬州",
+    "traditional_name": "章安"
+  },
+  "jz-adm-c1cd1d45e66a05cd5804": {
+    "atom_count": 53,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "睢宁古邳镇与东北遗址，区别现代邳州",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "下邳国",
+    "evidence_grade": "B",
+    "name": "下邳",
+    "province_name": "徐州",
+    "traditional_name": "下邳"
+  },
+  "jz-adm-c2d9ae8659759f703cb1": {
+    "atom_count": 168,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "贺街镇河西东汉子城片区",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "苍梧郡",
+    "evidence_grade": "B",
+    "name": "临贺",
+    "province_name": "交州",
+    "traditional_name": "临贺"
+  },
+  "jz-adm-c64068338fc2f9e8f4ea": {
+    "atom_count": 30,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 右扶风，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "右扶风",
+    "evidence_grade": "B",
+    "name": "槐里",
+    "province_name": "司隶",
+    "traditional_name": "槐里"
+  },
+  "jz-adm-c7745c579a8e2cf8019c": {
+    "atom_count": 77,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "涿州城关区域",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "涿郡",
+    "evidence_grade": "B",
+    "name": "涿",
+    "province_name": "幽州",
+    "traditional_name": "涿"
+  },
+  "jz-adm-c8556703afb50b4efd9f": {
+    "atom_count": 309,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "武威市旧城片区，东汉武威郡治.西汉县治地点及220后州治是异期事项，目标月州级控制不定。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "武威市旧城片区，东汉武威郡治.西汉县治地点及220后州治是异期事项，目标月州级控制不定。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "武威市旧城片区，东汉武威郡治.西汉县治地点及220后州治是异期事项，目标月州级控制不定。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "武威郡",
+    "evidence_grade": "B",
+    "name": "姑臧",
+    "province_name": "凉州",
+    "traditional_name": "姑臧"
+  },
+  "jz-adm-c85b126791c735243e27": {
+    "atom_count": 147,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "彭水乌江郁江交汇治所片区，与今涪陵地名分开.201巴东属国时期与郁山旧址分别研究。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "彭水乌江郁江交汇治所片区，与今涪陵地名分开.201巴东属国时期与郁山旧址分别研究。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "彭水乌江郁江交汇治所片区，与今涪陵地名分开.201巴东属国时期与郁山旧址分别研究。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "巴郡",
+    "evidence_grade": "B",
+    "name": "涪陵",
+    "province_name": "益州",
+    "traditional_name": "涪陵"
+  },
+  "jz-adm-ce024ef644bb9ce7b13c": {
+    "atom_count": 20,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 陇西郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "陇西郡",
+    "evidence_grade": "B",
+    "name": "襄武",
+    "province_name": "凉州",
+    "traditional_name": "襄武"
+  },
+  "jz-adm-ce792de06483ea95f465": {
+    "atom_count": 12,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "江宁湖熟镇片区",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "丹阳郡",
+    "evidence_grade": "B",
+    "name": "湖熟",
+    "province_name": "扬州",
+    "traditional_name": "湖熟"
+  },
+  "jz-adm-d0a2df672ca278765d83": {
+    "atom_count": 15,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "南京栖霞山片区",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "丹阳郡",
+    "evidence_grade": "B",
+    "name": "江乘",
+    "province_name": "扬州",
+    "traditional_name": "江乘"
+  },
+  "jz-adm-d16cda0de6b083a91c9e": {
+    "atom_count": 41,
+    "claims": [
+      {
+        "grade": "存在争议",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "南郡",
+    "evidence_grade": "B",
+    "name": "巫",
+    "province_name": "荆州",
+    "traditional_name": "巫"
+  },
+  "jz-adm-d46e8f1e8a7c2bddbb00": {
+    "atom_count": 10,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 汉阳郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "汉阳郡",
+    "evidence_grade": "B",
+    "name": "冀",
+    "province_name": "凉州",
+    "traditional_name": "冀"
+  },
+  "jz-adm-d5a221f861642dbd9a44": {
+    "atom_count": 10,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 京兆尹，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "京兆尹",
+    "evidence_grade": "B",
+    "name": "长安",
+    "province_name": "司隶",
+    "traditional_name": "长安"
+  },
+  "jz-adm-d64cb074066465cd2ee5": {
+    "atom_count": 41,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "桂阳郡",
+    "evidence_grade": "B",
+    "name": "耒阳",
+    "province_name": "荆州",
+    "traditional_name": "耒陽"
+  },
+  "jz-adm-d7be5d4c7a9877ca7e3d": {
+    "atom_count": 20,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 武都郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "武都郡",
+    "evidence_grade": "B",
+    "name": "下辨",
+    "province_name": "凉州",
+    "traditional_name": "下辨"
+  },
+  "jz-adm-daa8197a4fbfc82a360e": {
+    "atom_count": 99,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "今莱州旧城，公孙氏越海活动范围待核",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "东莱郡",
+    "evidence_grade": "B",
+    "name": "掖",
+    "province_name": "靑州",
+    "traditional_name": "掖"
+  },
+  "jz-adm-e04f9ea3d13c577d608e": {
+    "atom_count": 302,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "今廉州汉墓和汉城地区，草鞋村及大浪的时期证据分列",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "合浦郡",
+    "evidence_grade": "B",
+    "name": "合浦",
+    "province_name": "交州",
+    "traditional_name": "合浦"
+  },
+  "jz-adm-e05e3442738ede3d5619": {
+    "atom_count": 21,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "码头镇甘罗城片区.古城多期叠置及位置异说，206国除后的下邳郡延续为推断。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "码头镇甘罗城片区.古城多期叠置及位置异说，206国除后的下邳郡延续为推断。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "码头镇甘罗城片区.古城多期叠置及位置异说，206国除后的下邳郡延续为推断。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "下邳国",
+    "evidence_grade": "B",
+    "name": "淮阴",
+    "province_name": "徐州",
+    "traditional_name": "淮陰"
+  },
+  "jz-adm-e1d56a91de0e7a4dc57b": {
+    "atom_count": 54,
+    "claims": [
+      {
+        "grade": "连续性推断",
+        "summary": "早期名录同名及政区延续支持研究归组",
+        "topic": "隶属"
+      },
+      {
+        "grade": "未知",
+        "summary": "未判定剧本月份县域军政控制",
+        "topic": "实际控制"
+      },
+      {
+        "grade": "其他历史年代记载",
+        "summary": "东汉早期目录中所载郡与县名",
+        "topic": "存在"
+      }
+    ],
+    "commandery_name": "南阳郡",
+    "evidence_grade": "B",
+    "name": "穰",
+    "province_name": "荆州",
+    "traditional_name": "穰"
+  },
+  "jz-adm-e473a1cdb523656f9fd2": {
+    "atom_count": 8,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 汉阳郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "汉阳郡",
+    "evidence_grade": "B",
+    "name": "略阳",
+    "province_name": "凉州",
+    "traditional_name": "略陽"
+  },
+  "jz-adm-e4b612a54b0854401b6c": {
+    "atom_count": 25,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "今镇江市东南丹徒镇片区，区别京口旧城",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "吴郡",
+    "evidence_grade": "B",
+    "name": "丹徒",
+    "province_name": "扬州",
+    "traditional_name": "丹徒"
+  },
+  "jz-adm-e5157dd73d4e828d01e4": {
+    "atom_count": 108,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "濮阳东南古城地望",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "东郡",
+    "evidence_grade": "B",
+    "name": "濮阳",
+    "province_name": "兖州",
+    "traditional_name": "濮陽"
+  },
+  "jz-adm-e64416cacfbef2e644f2": {
+    "atom_count": 18,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 弘农郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "弘农郡",
+    "evidence_grade": "B",
+    "name": "新安",
+    "province_name": "司隶",
+    "traditional_name": "新安"
+  },
+  "jz-adm-e7b09593332cafdc3799": {
+    "atom_count": 60,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "英德英城与北江片区.旧桂阳归属连续性，吴改始兴为另一阶段。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "英德英城与北江片区.旧桂阳归属连续性，吴改始兴为另一阶段。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "英德英城与北江片区.旧桂阳归属连续性，吴改始兴为另一阶段。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "桂阳郡",
+    "evidence_grade": "B",
+    "name": "浈阳",
+    "province_name": "荆州",
+    "traditional_name": "湞陽"
+  },
+  "jz-adm-e8df72b20de573dfdebf": {
+    "atom_count": 216,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "粤秀中山路东汉城角台，区别今番禺区",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "南海郡",
+    "evidence_grade": "B",
+    "name": "番禺",
+    "province_name": "交州",
+    "traditional_name": "番禺"
+  },
+  "jz-adm-ea01c8daffc6a24d3caf": {
+    "atom_count": 43,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "盱眙古城周边.下邳国除后的延续为推断，晋临淮改属不回填。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "盱眙古城周边.下邳国除后的延续为推断，晋临淮改属不回填。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "盱眙古城周边.下邳国除后的延续为推断，晋临淮改属不回填。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "下邳国",
+    "evidence_grade": "B",
+    "name": "盱台",
+    "province_name": "徐州",
+    "traditional_name": "盱臺"
+  },
+  "jz-adm-ec5aba93da4b636c8441": {
+    "atom_count": 1,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 陇西郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "陇西郡",
+    "evidence_grade": "B",
+    "name": "临洮",
+    "province_name": "凉州",
+    "traditional_name": "臨洮"
+  },
+  "jz-adm-ec8c4216037a43e767a3": {
+    "atom_count": 146,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "怀来官厅南大古城附近，现代库岸另分",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "上谷郡",
+    "evidence_grade": "B",
+    "name": "沮阳",
+    "province_name": "幽州",
+    "traditional_name": "沮阳"
+  },
+  "jz-adm-ecad6f5d77c69e67de85": {
+    "atom_count": 139,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "县域级范围缺少确认。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "密云统军庄及南城子一带",
+        "topic": "治所位置"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录见同名实体。",
+        "topic": "行政实体存在"
+      }
+    ],
+    "commandery_name": "渔阳郡",
+    "evidence_grade": "B",
+    "name": "渔阳",
+    "province_name": "幽州",
+    "traditional_name": "渔阳"
+  },
+  "jz-adm-ecafbdd8789838d9f55f": {
+    "atom_count": 121,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "芝川少梁、高门和华池片区.东汉复名并属左冯翊，古城墙年代不能用作208界。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "芝川少梁、高门和华池片区.东汉复名并属左冯翊，古城墙年代不能用作208界。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "芝川少梁、高门和华池片区.东汉复名并属左冯翊，古城墙年代不能用作208界。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "左冯翊",
+    "evidence_grade": "B",
+    "name": "夏阳",
+    "province_name": "司隶",
+    "traditional_name": "夏阳"
+  },
+  "jz-adm-ed5613cc41c8f66043d2": {
+    "atom_count": 56,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "韶关莲花山片区.东汉复桂阳与265始兴分开，后代迁治另核。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "韶关莲花山片区.东汉复桂阳与265始兴分开，后代迁治另核。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "韶关莲花山片区.东汉复桂阳与265始兴分开，后代迁治另核。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "桂阳郡",
+    "evidence_grade": "B",
+    "name": "曲江",
+    "province_name": "荆州",
+    "traditional_name": "曲江"
+  },
+  "jz-adm-f0ad833847e51845366f": {
+    "atom_count": 19,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 右扶风，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "右扶风",
+    "evidence_grade": "B",
+    "name": "雍",
+    "province_name": "司隶",
+    "traditional_name": "雍"
+  },
+  "jz-adm-f1654d4ee585b7eafbf6": {
+    "atom_count": 43,
+    "claims": [
+      {
+        "grade": "其他年代参考",
+        "summary": "湖州下菰城区域线索.确切汉代治址待核，吴兴郡后置另记。",
+        "topic": "存在"
+      },
+      {
+        "grade": "未知",
+        "summary": "湖州下菰城区域线索.确切汉代治址待核，吴兴郡后置另记。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "未知",
+        "summary": "湖州下菰城区域线索.确切汉代治址待核，吴兴郡后置另记。",
+        "topic": "实际空间管辖"
+      }
+    ],
+    "commandery_name": "吴郡",
+    "evidence_grade": "B",
+    "name": "乌程",
+    "province_name": "扬州",
+    "traditional_name": "烏程"
+  },
+  "jz-adm-f23d4aa6abe8c92607c9": {
+    "atom_count": 93,
+    "claims": [],
+    "commandery_name": "巴西郡",
+    "evidence_grade": "B",
+    "name": "宕渠",
+    "province_name": "益州",
+    "traditional_name": "宕渠"
+  },
+  "jz-adm-f2b89cda43a87b24ab39": {
+    "atom_count": 28,
+    "claims": [],
+    "commandery_name": "蜀郡",
+    "evidence_grade": "B",
+    "name": "临邛",
+    "province_name": "益州",
+    "traditional_name": "臨邛"
+  },
+  "jz-adm-f65aab65b2c4f1edaddc": {
+    "atom_count": 23,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 右扶风，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "右扶风",
+    "evidence_grade": "B",
+    "name": "陈仓",
+    "province_name": "司隶",
+    "traditional_name": "陈仓"
+  },
+  "jz-adm-fab5a46c9053c59d6e09": {
+    "atom_count": 35,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 汉阳郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "汉阳郡",
+    "evidence_grade": "B",
+    "name": "平襄",
+    "province_name": "凉州",
+    "traditional_name": "平襄"
+  },
+  "jz-adm-fb1202df709b6d29f5e2": {
+    "atom_count": 2,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "有证据支持的连续性推断",
+        "summary": "名录旧属 武都郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "武都郡",
+    "evidence_grade": "B",
+    "name": "上禄",
+    "province_name": "凉州",
+    "traditional_name": "上祿"
+  },
+  "jz-adm-fce9d1eaa38fbfa1de56": {
+    "atom_count": 7,
+    "claims": [
+      {
+        "grade": "完全未知",
+        "summary": "保留县级控制空缺。",
+        "topic": "实际政治控制"
+      },
+      {
+        "grade": "其他年代参考",
+        "summary": "旧名录收录县级实体。",
+        "topic": "行政实体存在"
+      },
+      {
+        "grade": "明确有效年代支持",
+        "summary": "名录旧属 弘农郡，据此检索延续资料。",
+        "topic": "行政隶属"
+      }
+    ],
+    "commandery_name": "弘农郡",
+    "evidence_grade": "B",
+    "name": "华阴",
+    "province_name": "司隶",
+    "traditional_name": "华阴"
+  },
+  "mianyang": {
+    "atom_count": 26,
+    "claims": [
+      {
+        "grade": "needs_date_check",
+        "summary": "以史志名录列入本轮研究，公元208年9月的管辖须独立复核。",
+        "topic": "admin"
+      }
+    ],
+    "commandery_name": "汉中郡",
+    "evidence_grade": "B",
+    "name": "沔阳",
+    "province_name": "益州",
+    "traditional_name": "沔陽"
+  },
+  "nanzheng": {
+    "atom_count": 14,
+    "claims": [
+      {
+        "grade": "needs_date_check",
+        "summary": "以史志名录列入本轮研究，公元208年9月的管辖须独立复核。",
+        "topic": "admin"
+      }
+    ],
+    "commandery_name": "汉中郡",
+    "evidence_grade": "B",
+    "name": "南郑",
+    "province_name": "益州",
+    "traditional_name": "南鄭"
+  },
+  "placeholder-china_core-comp1": {
+    "atom_count": 8,
+    "claims": [],
+    "commandery_name": "益州待考山区",
+    "evidence_grade": "D",
+    "name": "待考山区走廊#1",
+    "province_name": "益州",
+    "traditional_name": "待考山區走廊#1"
+  },
+  "placeholder-china_core-comp10": {
+    "atom_count": 3,
+    "claims": [],
+    "commandery_name": "扬州待考山区",
+    "evidence_grade": "D",
+    "name": "待考山区走廊#10",
+    "province_name": "扬州",
+    "traditional_name": "待考山區走廊#10"
+  },
+  "placeholder-china_core-comp11": {
+    "atom_count": 1,
+    "claims": [],
+    "commandery_name": "扬州待考山区",
+    "evidence_grade": "D",
+    "name": "待考山区走廊#11",
+    "province_name": "扬州",
+    "traditional_name": "待考山區走廊#11"
+  },
+  "placeholder-china_core-comp12": {
+    "atom_count": 2,
+    "claims": [],
+    "commandery_name": "幽州待考山区",
+    "evidence_grade": "D",
+    "name": "待考山区走廊#12",
+    "province_name": "幽州",
+    "traditional_name": "待考山區走廊#12"
+  },
+  "placeholder-china_core-comp2": {
+    "atom_count": 2,
+    "claims": [],
+    "commandery_name": "益州待考山区",
+    "evidence_grade": "D",
+    "name": "待考山区走廊#2",
+    "province_name": "益州",
+    "traditional_name": "待考山區走廊#2"
+  },
+  "placeholder-china_core-comp3": {
+    "atom_count": 1,
+    "claims": [],
+    "commandery_name": "益州待考山区",
+    "evidence_grade": "D",
+    "name": "待考山区走廊#3",
+    "province_name": "益州",
+    "traditional_name": "待考山區走廊#3"
+  },
+  "placeholder-china_core-comp4": {
+    "atom_count": 1,
+    "claims": [],
+    "commandery_name": "益州待考山区",
+    "evidence_grade": "D",
+    "name": "待考山区走廊#4",
+    "province_name": "益州",
+    "traditional_name": "待考山區走廊#4"
+  },
+  "placeholder-china_core-comp5": {
+    "atom_count": 9,
+    "claims": [],
+    "commandery_name": "益州待考山区",
+    "evidence_grade": "D",
+    "name": "待考山区走廊#5",
+    "province_name": "益州",
+    "traditional_name": "待考山區走廊#5"
+  },
+  "placeholder-china_core-comp6": {
+    "atom_count": 1,
+    "claims": [],
+    "commandery_name": "凉州待考山区",
+    "evidence_grade": "D",
+    "name": "待考山区走廊#6",
+    "province_name": "凉州",
+    "traditional_name": "待考山區走廊#6"
+  },
+  "placeholder-china_core-comp7": {
+    "atom_count": 2,
+    "claims": [],
+    "commandery_name": "凉州待考山区",
+    "evidence_grade": "D",
+    "name": "待考山区走廊#7",
+    "province_name": "凉州",
+    "traditional_name": "待考山區走廊#7"
+  },
+  "placeholder-china_core-comp8": {
+    "atom_count": 1,
+    "claims": [],
+    "commandery_name": "凉州待考山区",
+    "evidence_grade": "D",
+    "name": "待考山区走廊#8",
+    "province_name": "凉州",
+    "traditional_name": "待考山區走廊#8"
+  },
+  "xi": {
+    "atom_count": 74,
+    "claims": [
+      {
+        "grade": "needs_date_check",
+        "summary": "以史志名录列入本轮研究，公元208年9月的管辖须独立复核。",
+        "topic": "admin"
+      },
+      {
+        "grade": "month_unverified",
+        "summary": "以白河城关—白石河入汉江作本机局部代理。锡穴另一说为五峰肖家河，古锡穴、东汉锡县县治和后期郡治是不同问题，截图不标正址。",
+        "topic": "dispute"
+      }
+    ],
+    "commandery_name": "汉中郡",
+    "evidence_grade": "B",
+    "name": "锡",
+    "province_name": "益州",
+    "traditional_name": "錫"
+  },
+  "xicheng": {
+    "atom_count": 93,
+    "claims": [
+      {
+        "grade": "needs_date_check",
+        "summary": "以史志名录列入本轮研究，公元208年9月的管辖须独立复核。",
+        "topic": "admin"
+      },
+      {
+        "grade": "month_unverified",
+        "summary": "秦汉西城与今安康汉江北岸台地有地志对应，所列安康点沿用P1；古城核心、移治年代和208年范围仍待核。215记西城县与安阳另属西城郡，郡与县分别建档。",
+        "topic": "dispute"
+      },
+      {
+        "grade": "明确有效年代支持",
+        "summary": "西城、安阳析设西城郡。",
+        "topic": "行政隶属变更"
+      }
+    ],
+    "commandery_name": "汉中郡",
+    "evidence_grade": "B",
+    "name": "西城",
+    "province_name": "益州",
+    "traditional_name": "西城"
+  }
+}

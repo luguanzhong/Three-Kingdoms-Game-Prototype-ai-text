@@ -68,6 +68,7 @@ def 主函数():
         "--hidden-import", "config_loader",
         "--hidden-import", "save_manager",
         "--hidden-import", "游戏接口",
+        "--hidden-import", "共边地图",
         "--distpath", os.path.join(仓库根目录, "dist"),
         "--workpath", os.path.join(仓库根目录, "build"),
         "--specpath", os.path.join(仓库根目录, "build"),

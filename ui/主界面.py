@@ -152,6 +152,8 @@ class 主窗口(tk.Tk):
         self.推定数据, self.推定问题 = 地图.载入推定边界()
         # 地形推断边界（SRTM/ETOPO1 + HydroRIVERS）—— 与骨架、考证并列的独立层
         self.地形数据, self.地形问题 = 地图.载入地形边界()
+        # M0.5-D 商用安全、严格共边的十三州运行包（默认主疆域）
+        self.共边数据, self.共边问题 = 地图.载入共边地图()
         self.图谱 = None
         self._建样式()
         self._建菜单()
@@ -263,26 +265,48 @@ class 主窗口(tk.Tk):
 
         工具 = ttk.Frame(中)
         工具.grid(row=0, column=0, sticky="ew", pady=(0, 4))
-        ttk.Label(工具, text="战区地图", style="标题.TLabel").pack(side="left")
-        self.地图提示 = ttk.Label(工具, text="", style="次.TLabel")
+
+        主工具 = ttk.Frame(工具)
+        主工具.pack(fill="x")
+        ttk.Label(主工具, text="战区地图", style="标题.TLabel").pack(side="left")
+        self.地图提示 = ttk.Label(主工具, text="", style="次.TLabel")
         self.地图提示.pack(side="left", padx=(10, 0))
 
-        # 右侧控件统一放进一个容器、内部从左到右排。
-        # 原先全部直接 pack(side="right")，Tk 会把后 pack 的放到更左边，
-        # 于是显示顺序与书写顺序完全相反（读作「底图→骨架→居中→适应→缩小→放大」），很别扭。
+        # 主地图开关与视图动作排在第一行右侧；旧参照图层排在下方紧凑一行，避免窄屏拥挤
+        主右 = ttk.Frame(主工具)
+        主右.pack(side="right")
+        self.共边开关 = tk.BooleanVar(value=(self.共边数据 is not None))
+        self.共边考据开关 = tk.BooleanVar(value=False)
+        self.共边控件 = ttk.Checkbutton(主右, text="十三州共边地图", variable=self.共边开关,
+                                      command=self._切换共边)
+        self.共边考据控件 = ttk.Checkbutton(主右, text="考据视图(A/B/C/D)", variable=self.共边考据开关,
+                                        command=self._切换共边)
+        self.共边控件.pack(side="left", padx=(0, 6))
+        self.共边考据控件.pack(side="left", padx=(0, 12))
+        if self.共边数据 is None:
+            self.共边控件.state(["disabled"])
+            self.共边考据控件.state(["disabled"])
+        # 地图动作按「先粗后细、先 − 后 ＋」的自然顺序排列
+        for 文字, 命令 in (("居中战场", lambda: self._地图动作("居中战场")),
+                        ("适应全图", lambda: self._地图动作("适应全图")),
+                        ("缩小 －", lambda: self._地图缩放(1 / 1.3)),
+                        ("放大 ＋", lambda: self._地图缩放(1.3))):
+            ttk.Button(主右, text=文字, width=9, command=命令).pack(side="left", padx=2)
+
         右侧 = ttk.Frame(工具)
-        右侧.pack(side="right")
+        右侧.pack(fill="x", pady=(2, 0))
+        ttk.Label(右侧, text="参照图层：", style="次.TLabel").pack(side="left", padx=(0, 4))
         # 官方底图开关（默认关闭：关闭时缩放与绘制行为与以前完全一致）
         self.底图开关 = tk.BooleanVar(value=False)
         ttk.Checkbutton(右侧, text="官方底图", variable=self.底图开关,
                        command=self._切换底图).pack(side="left", padx=(0, 8))
-        # 郡界骨架开关（骨架是几何推断，必须能一眼关掉、也要能一眼看出它是骨架）
-        self.骨架开关 = tk.BooleanVar(value=True)
+        # 郡界骨架开关（当新版十三州共边地图可用时默认关闭，避免旧泰森虚线叠加干扰）
+        self.骨架开关 = tk.BooleanVar(value=(self.共边数据 is None))
         self.粗骨架开关 = tk.BooleanVar(value=False)
         ttk.Checkbutton(右侧, text="郡界骨架", variable=self.骨架开关,
                        command=self._切换骨架).pack(side="left", padx=(0, 8))
         ttk.Checkbutton(右侧, text="含仅治所（虚线·更不可信）", variable=self.粗骨架开关,
-                       command=self._切换骨架).pack(side="left", padx=(0, 16))
+                       command=self._切换骨架).pack(side="left", padx=(0, 12))
         # 三个独立图层开关（州界 / 郡界 / 推定层）：
         #   · 骨架＝几何推断（各州自色）· 考证＝CHGIS 数字化（统一青灰实线）· 推定＝1820 府界（赭色点划线）
         #   · 州界与郡界是**两个独立图层**：郡界带填充，若把州界画在下面会被整层盖住，
@@ -302,7 +326,7 @@ class 主窗口(tk.Tk):
         for 控件 in (self.考证州控件, self.考证郡控件):
             控件.pack(side="left", padx=(0, 6))
         self.推定控件.pack(side="left", padx=(0, 6))
-        self.地形控件.pack(side="left", padx=(0, 16))
+        self.地形控件.pack(side="left", padx=(0, 6))
         # 参考地图/ 不入库、也不进 exe —— 找不到是正常情况：各自独立置灰，互不影响
         if self.考证数据 is None:
             self.考证州控件.state(["disabled"])
@@ -311,12 +335,6 @@ class 主窗口(tk.Tk):
             self.推定控件.state(["disabled"])
         if self.地形数据 is None:
             self.地形控件.state(["disabled"])
-        # 地图动作按「先粗后细、先 − 后 ＋」的自然顺序排列
-        for 文字, 命令 in (("居中战场", lambda: self._地图动作("居中战场")),
-                        ("适应全图", lambda: self._地图动作("适应全图")),
-                        ("缩小 －", lambda: self._地图缩放(1 / 1.3)),
-                        ("放大 ＋", lambda: self._地图缩放(1.3))):
-            ttk.Button(右侧, text=文字, width=9, command=命令).pack(side="left", padx=2)
 
         if self.地图数据 is None:
             框 = ttk.LabelFrame(中, text=" 战区地图 ", padding=10)
@@ -327,12 +345,18 @@ class 主窗口(tk.Tk):
         else:
             self.图谱 = 地图.地图画布(中, self.地图数据, 城池回调=self.城池被点击,
                                 骨架数据=self.骨架数据, 考证数据=self.考证数据,
-                                推定数据=self.推定数据, 地形数据=self.地形数据)
+                                推定数据=self.推定数据, 地形数据=self.地形数据,
+                                共边数据=self.共边数据)
+            if self.共边数据 is not None:
+                self.图谱.显示骨架 = False
             self.图谱.grid(row=1, column=0, sticky="nsew")
-            有依据 = len(self.图谱.骨架郡们(False)) if self.骨架数据 else 0
-            提示 = f"郡界骨架：{有依据} 郡（有属县依据）· 悬停可看古今对照"
-            if self.骨架数据 is None:
-                提示 = "（郡界骨架未载入；" + (self.骨架错误[0] if self.骨架错误 else "") + "）"
+            if self.共边数据 is not None:
+                提示 = self.图谱.共边状态()
+            else:
+                有依据 = len(self.图谱.骨架郡们(False)) if self.骨架数据 else 0
+                提示 = f"郡界骨架：{有依据} 郡（有属县依据）· 悬停可看古今对照"
+                if self.骨架数据 is None:
+                    提示 = "（郡界骨架未载入；" + (self.骨架错误[0] if self.骨架错误 else "") + "）"
             if self.考证数据 is None:
                 提示 += "　｜　考证边界不可用"
             else:
@@ -657,6 +681,26 @@ class 主窗口(tk.Tk):
         if self.图谱 is None:
             return
         {"适应全图": self.图谱.适应全图, "居中战场": self.图谱.居中战场}[名称]()
+
+    def _切换共边(self):
+        """开关 M0.5-D 十三州共享弧段主疆域与考据视图（A/B/C/D）。"""
+        if self.图谱 is None:
+            return
+        if self.共边数据 is None:
+            self.共边开关.set(False)
+            self.共边考据开关.set(False)
+            self._设状态("十三州共边地图不可用：" + ("；".join(self.共边问题[:1]) or "运行包缺失"))
+            return
+        if self.共边考据开关.get() and not self.共边开关.get():
+            self.共边开关.set(True)
+        self.图谱.显示共边 = self.共边开关.get()
+        self.图谱.共边考据视图 = self.共边考据开关.get()
+        if not self.图谱.显示共边:
+            self.图谱.悬停县 = None
+        self.图谱.重绘()
+        状态 = self.图谱.共边状态()
+        self.地图提示.configure(text=状态)
+        self._设状态(状态)
 
     def _切换骨架(self):
         if self.图谱 is None:
@@ -1090,6 +1134,37 @@ def 自检():
         else:
             结果行.append("      · 地形推断边界数据未随包提供（可选层，不影响其余功能）")
             记("地形推断层缺失时不影响其余功能", True)
+
+        # —— M0.5-D 十三州共享弧段主疆域（config/map_v2/208-09_core/）——
+        if 窗口.图谱 is not None and 窗口.共边数据 is not None:
+            统 = 窗口.共边数据.统计()
+            记(f"十三州共边地图已载入：{统['州数']} 州 / {统['郡数']} 郡 / {统['县数']} 县"
+              f"（{统['切面']} 切面 · 门禁签章 {统['门禁通过']}）",
+              统["州数"] == 13 and 统["郡数"] == 74 and 统["县数"] == 195 and 统["门禁通过"])
+            共边项 = [x for x in 窗口.图谱.find_all() if "共边疆域" in 窗口.图谱.gettags(x)]
+            记(f"默认启动已渲染共边十三州主疆域（{len(共边项)} 个图元）", len(共边项) > 0)
+            窗口.图谱.设共边考据视图(True)
+            窗口.update()
+            县项 = [x for x in 窗口.图谱.find_all() if "共边县" in 窗口.图谱.gettags(x)]
+            记(f"切换考据视图(A/B/C/D)后渲染可见县域 {len(县项)} 个", len(县项) > 0)
+            窗口.图谱.设显示共边(False)
+            窗口.update()
+            记("关闭共边地图后画布不留共边图元",
+              not [x for x in 窗口.图谱.find_all() if "共边疆域" in 窗口.图谱.gettags(x)])
+            窗口.图谱.设共边考据视图(False)
+            窗口.图谱.设显示共边(True)
+            窗口.update()
+            抽检城 = [("成都", "成都"), ("江陵", "江陵")]
+            县命中正常 = True
+            for 城名, 期望县 in 抽检城:
+                pos = 窗口.图谱.城池屏幕位置(城名)
+                命中 = 窗口.图谱.命中县(*pos) if pos else None
+                if not 命中 or 命中["县"] != 期望县:
+                    县命中正常 = False
+                    结果行.append(f"      · {城名} 处共边命中县为 {命中}，应为 {期望县}")
+            记("共边地图县级命中抽检（成都 / 江陵）", 县命中正常)
+        else:
+            记("十三州共边地图运行包未载入：" + "；".join(窗口.共边问题[:1]), False)
 
         # —— 地图：数据 / 渲染 / 命中 ——
         记(f"地图数据已载入：{len(窗口.地图数据['州'])} 州 · "

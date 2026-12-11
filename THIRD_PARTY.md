@@ -47,11 +47,23 @@ OFL 1.1 允许再分发与嵌入，本项目据此随附许可全文并改名，
 > 注：CHGIS 数据包内另附 `原始文档/CHGIS_V5_EULA.pdf`（早期登记制时期的文件）。
 > 数据集在 Dataverse 页面标注为 CC0 1.0，本项目以该声明为准；如需商用建议自行复核该 EULA。
 
+### 3. 商用安全自然地理基座（用于衍生 `config/map_v2/208-09_core/` 运行包）
+
+| 项 | Copernicus DEM GLO-30 | ESA WorldCover 2021 v200 |
+| :--- | :--- | :--- |
+| 来源 | European Space Agency (ESA) / Airbus via Copernicus Data Space (`https://doi.org/10.5270/ESA-c5d3d65`) | European Space Agency (ESA) WorldCover Consortium (`https://esa-worldcover.org/`, Zanaga et al., 2022) |
+| 许可 | **Copernicus Open Licence（商业可用，需署名与改动声明）** | **CC BY 4.0（商业可用，需署名与改动声明）** |
+| **是否入库** | 原始瓦片**不入库**（离线存放在本机 GIS 目录）；仓库仅保留脱敏衍生矢量包 `config/map_v2/208-09_core/` | 原始瓦片**不入库**；仓库仅保留脱敏衍生矢量包 `config/map_v2/208-09_core/` |
+| 改动声明 | 已投影至中国等角圆锥坐标（LCC），降采样提取山体/坡度阻力并用于生成 16km 原子网格与 D8 水系 | 已用于陆海掩膜洪水填充（隔离大陆与海南/台湾岛）及水面烧蚀以辅助提取 208-09 十三州共边多边形 |
+
+> `config/map_v2/208-09_core/` 运行包经过 `G1～G6` 自动化门禁校验：零 CHGIS 非商用数据、零 GSHHG/LGPL 污染、零 HydroSHEDS 非商用数据、零受控官方标准地图几何。
+
 ---
 
 ## 三、其它
 
-- 第 1 方数据：`config/map.json` 的州域边界为**简化示意**，非精确地理数据。
+- 第 1 方数据：`config/map_v2/208-09_core/` 为《九州经略》默认十三州共边地图（208-09 切面），县/郡/州三级严格共享物理弧段，按 A/B/C/D 分级披露考据与推演边界。
+- 第 1 方旧参照数据：`config/map.json` 的州域边界为**简化示意**，非精确地理数据。
 - `config/郡界骨架.json` 是**几何推断**产物（泰厄多边形），非考据边界。
 - 三国郡级边界图层中，CHGIS 数字化多边形为**考证**层；`1820府界_归三国郡` 为**推定**层，
   两者在界面上分别标注，不得混同。

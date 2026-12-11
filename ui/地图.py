@@ -24,6 +24,7 @@ import tkinter as tk
 import 资产  # noqa: E402  （同目录：配色与字体一律经它读取）
 import 底图  # noqa: E402  （同目录：官方底图图层）
 import 考证边界  # noqa: E402  （同目录：CHGIS 考证边界图层）
+import 共边地图  # noqa: E402  （同目录：M0.5-D 十三州共享弧段运行期图层）
 
 
 # ══════════════════════════════════════════════════════════════════
@@ -332,6 +333,14 @@ def 载入推定边界(路径=None):
     return 考证边界.载入推定(路径)
 
 
+def 载入共边地图(目录路径=None):
+    """读取 M0.5-D 商用安全、严格共边的十三州运行包（config/map_v2/208-09_core/）。
+
+    返回 (共边地图图层, 问题列表)。目录缺失或未通过 G1～G6 门禁时优雅降级返回 (None, 说明)。
+    """
+    return 共边地图.载入(目录路径, 投影函数=投影)
+
+
 class 地图画布(tk.Canvas):
     """可缩放 / 可平移 / 城池可点的游戏地图。"""
 
@@ -341,7 +350,7 @@ class 地图画布(tk.Canvas):
     骨架明细门槛 = 2                                            # 点位数 ≥ 此值才算"有属县依据"的郡
 
     def __init__(self, 父窗口, 数据, 城池回调=None, 骨架数据=None, 考证数据=None,
-                 推定数据=None, 地形数据=None, **关键字):
+                 推定数据=None, 地形数据=None, 共边数据=None, **关键字):
         super().__init__(父窗口, background=配色["海"], highlightthickness=0,
                        cursor="fleur", **关键字)
         self.数据 = 数据
@@ -349,6 +358,7 @@ class 地图画布(tk.Canvas):
         self.考证 = 考证数据          # CHGIS 考证边界（州/郡两个子层，各自开关）
         self.推定 = 推定数据          # 推定边界（1820 府界归三国郡）
         self.地形 = 地形数据          # 地形推断边界（SRTM/ETOPO1 + HydroRIVERS）
+        self.共边 = 共边数据          # M0.5-D 十三州共享弧段运行期图层（主疆域）
         self.城池回调 = 城池回调
         self.缩放 = 1.0
         self.偏移x = 0.0
@@ -357,6 +367,9 @@ class 地图画布(tk.Canvas):
         self.选中城池 = None
         self.悬停城池 = None
         self.悬停郡 = None
+        self.悬停县 = None
+        self.显示共边 = 共边数据 is not None
+        self.共边考据视图 = False
         self.显示骨架 = True          # 郡界骨架（有属县依据的 6 郡）
         self.显示粗骨架 = False       # 仅有治所单点的郡（更不可信，默认不显示）
         self.显示考证州 = False       # CHGIS 考证·州界（默认关闭）
@@ -412,6 +425,36 @@ class 地图画布(tk.Canvas):
         """开关地形推断边界层。关掉后画布上不留任何地形推断元素。"""
         self.显示地形 = bool(显示)
         self.重绘()
+
+    def 设显示共边(self, 显示):
+        """开关 M0.5-D 十三州共享弧段主疆域层。"""
+        self.显示共边 = bool(显示) and (self.共边 is not None)
+        if not self.显示共边:
+            self.悬停县 = None
+        self.重绘()
+
+    def 设共边考据视图(self, 显示):
+        """切换十三州共边地图的「考据 / 置信度 A/B/C/D 视图」。"""
+        self.共边考据视图 = bool(显示)
+        self.重绘()
+
+    def 命中县(self, 屏幕x, 屏幕y):
+        """返回屏幕点落在十三州共边地图的哪个县内（未命中或未载入返回 None）。"""
+        if self.共边 is None:
+            return None
+        世界x, 世界y = self.屏幕到世界(屏幕x, 屏幕y)
+        return self.共边.命中县(世界x, 世界y)
+
+    def 共边状态(self):
+        """状态栏与自检用的一句话。"""
+        if self.共边 is None:
+            return "十三州共边地图：不可用（未找到 config/map_v2/208-09_core/）"
+        if not self.显示共边:
+            return "十三州共边地图：关闭（已退回旧示意州界）"
+        统 = self.共边.统计()
+        模式 = "考据视图 A/B/C/D" if self.共边考据视图 else "古典沙盘"
+        return (f"十三州共边地图（{模式}）：{统['州数']} 州 / {统['郡数']} 郡 / {统['县数']} 县"
+                f" · {统['切面']} 切面 · G1~G6 签章")
 
     def 地形状态(self):
         """状态栏用：必须把「推断」性质与数据来源一起说清楚。"""
@@ -473,13 +516,20 @@ class 地图画布(tk.Canvas):
         return 逆投影(*self.屏幕到世界(屏幕x, 屏幕y))
 
     def _鼠标移动(self, 事件):
-        """悬停：城池优先，其次郡界骨架；只重画提示层，避免整图重绘导致卡顿。"""
+        """悬停：城池优先，其次共边县域地名志 / 郡界骨架；只重画提示层，避免整图重绘。"""
         新郡 = None
         if self.骨架 is not None and (self.显示骨架 or self.显示粗骨架):
             新郡 = self.命中郡(事件.x, 事件.y)
         if (新郡 or {}).get("郡") != (self.悬停郡 or {}).get("郡"):
             self.悬停郡 = 新郡
             self._画郡提示()
+
+        新县 = None
+        if self.共边 is not None and self.显示共边:
+            新县 = self.命中县(事件.x, 事件.y)
+        if (新县 or {}).get("entity_id") != (self.悬停县 or {}).get("entity_id"):
+            self.悬停县 = 新县
+            self._画县提示()
 
     # ── 坐标变换 ──
     def 世界到屏幕(self, 世界x, 世界y):
@@ -613,19 +663,29 @@ class 地图画布(tk.Canvas):
                               fill=配色["海"], width=0, tags="背景")
         self._铺底图()          # 官方底图铺在最下层（默认关闭）
         self._画底图()
-        self._画州域()
-        self._画州名()
-        self._画郡界()          # 骨架（几何推断）—— 最下层
-        self._画地形推断()      # 地形推断（中层）
-        self._画推定()          # 推定层（1820 府界）—— 在最下，避免压住有据可查的两层
-        self._画考证郡()        # 考证·郡界（实线＋统一青灰填充）
-        self._画考证州()        # 考证·州界（**画在郡界之上**，否则会被郡界整体盖住）
-        self._画海晕()          # 先压一圈海色，抹平州域填充溢出海面的细条
-        self._画海岸线()        # 真实海岸线描在州域之上（否则州县填充会盖住真实形状）
+        if self.显示共边 and self.共边 is not None:
+            self._画共边地图()  # M0.5-D 严格物理共边十三州主疆域（替代旧手绘州界）
+        else:
+            self._画州域()
+            self._画州名()
+        self._画郡界()          # 骨架（几何推断）—— 可选旧参照层
+        self._画地形推断()      # 地形推断 —— 可选旧参照层
+        self._画推定()          # 推定层（1820 府界）—— 可选旧参照层
+        self._画考证郡()        # 考证·郡界 —— 可选旧参照层
+        self._画考证州()        # 考证·州界（**画在郡界之上**）
+        if not (self.显示共边 and self.共边 is not None):
+            self._画海晕()      # 旧手绘州界有海面溢出，需海晕压边；共边地图已严格贴合海岸线
+        self._画海岸线()        # 真实海岸线描在州域之上
         self._画水系()          # 河流与湖泊：州域填充不透明，必须画在其上才看得见
         self._画城池()
         self._画图例()
         self._画郡提示()
+        self._画县提示()
+
+    def _画共边地图(self):
+        if not self.显示共边 or self.共边 is None:
+            return
+        self.共边.绘制(self, 考据视图=self.共边考据视图)
 
     def _画郡界(self):
         """画郡界骨架：只画"有属县依据"的郡；仅有治所单点的郡默认不画（更不可信）。
@@ -745,6 +805,41 @@ class 地图画布(tk.Canvas):
         self.create_text(x1 + 10, y1 + 8, anchor="nw", justify="left",
                         text="\n".join(行们), fill=配色["标签字"],
                         font=资产.字体("正文", 9), tags="郡提示")
+
+    def _画县提示(self):
+        """鼠标悬停在十三州共边地图任意县域时，在右上角显示该县的地名志与置信度等级。"""
+        self.delete("县提示")
+        if not self.悬停县 or not (self.显示共边 and self.共边 is not None):
+            return
+        条 = self.悬停县
+        等级释义 = {
+            "A": "A（实考核心）",
+            "B": "B（多源推考）",
+            "C": "C（地形推演）",
+            "D": "D（低密度外推）",
+        }
+        等级文 = 等级释义.get(条.get("等级"), str(条.get("等级", "?")))
+        行们 = [
+            f"{条.get('县', '')}（{条.get('郡', '')} · {条.get('州', '')}）",
+            f"置信度：{等级文} · 16km 原子 {条.get('原子数', 0)} 个 · 208-09 切面",
+        ]
+        史料 = 条.get("史料") or []
+        if 史料:
+            首条 = 史料[0]
+            来源 = 首条.get("source_title") or 首条.get("source_id") or "史料记录"
+            摘录 = (首条.get("quote") or 首条.get("note") or "").strip()
+            if len(摘录) > 28:
+                摘录 = 摘录[:28] + "…"
+            行们.append(f"依据：{来源}" + (f"（{摘录}）" if 摘录 else ""))
+        宽 = 360
+        高 = 18 * len(行们) + 14
+        画布宽 = max(self.winfo_width(), 宽 + 24)
+        x1, y1 = 画布宽 - 宽 - 12, 12
+        self.create_rectangle(x1, y1, x1 + 宽, y1 + 高, fill=配色["标签底"],
+                             outline=资产.地图颜色("州界描边基色"), width=1.3, tags="县提示")
+        self.create_text(x1 + 10, y1 + 7, anchor="nw", justify="left",
+                        text="\n".join(行们), fill=配色["标签字"],
+                        font=资产.字体("正文", 9), tags="县提示")
 
     def _铺底图(self):
         """把官方标准地图铺在最下层（默认关闭）。
@@ -1122,6 +1217,14 @@ class 地图画布(tk.Canvas):
     def _图例说明行(self):
         """返回 [(说明文字, 颜色)] —— 每个可见图层一行，各自写明性质与覆盖范围。"""
         行们 = []
+        if self.共边 and self.显示共边:
+            统 = self.共边.统计()
+            行们.append((f"十三州共边地图（{统['切面']} 切面 · G1~G6 签章）："
+                        f"{统['州数']} 州 / {统['郡数']} 郡 / {统['县数']} 县 · 严格物理共边 · 缩放自动切换州/郡/县",
+                        资产.地图颜色("州界描边基色")))
+            if self.共边考据视图:
+                行们.append(("考据视图：A(实考核心) / B(多源推考) / C(地形推演) / D(低密度外推)"
+                            "　—— 悬停任意县查看地名志", 资产.地图颜色("考证边")))
         if self.骨架 and (self.显示骨架 or self.显示粗骨架):
             有依据 = len(self.骨架郡们(False))
             粗 = len(self.骨架郡们(True)) - 有依据
@@ -1144,8 +1247,12 @@ class 地图画布(tk.Canvas):
             湖泊 = len([t for t in self.数据["水系"] if t.get("类型") == "湖泊"])
             行们.append((f"河流 {河流} 段 · 湖泊 {湖泊} 个（Natural Earth 公有领域）"
                         f"　—— 现代地理参照，非三国时期水系", 资产.地图颜色("水系主")))
-        行们.append((f"浅灰底色＝尚无考据数据的区域（当前只有荆楚—汉中—中原一带有数据）"
-                    f"；沿海已按真实海岸线压边", 资产.地图颜色("无数据底")))
+        if self.共边 and self.显示共边:
+            行们.append(("浅灰底色＝十三州外域（塞外/西域/夷洲等，依三带分区制保留留白）"
+                        "；地理基座：Copernicus DEM + ESA WorldCover", 资产.地图颜色("无数据底")))
+        else:
+            行们.append(("浅灰底色＝尚无考据数据的区域（当前只有荆楚—汉中—中原一带有数据）"
+                        "；沿海已按真实海岸线压边", 资产.地图颜色("无数据底")))
         if self.地形 and self.显示地形:
             统 = self.地形.get("统计") or {}
             来源 = self.地形.get("来源") or {}

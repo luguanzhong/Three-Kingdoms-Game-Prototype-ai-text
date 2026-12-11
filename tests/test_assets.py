@@ -19,9 +19,9 @@ sys.path.insert(0, 夹具.源码目录)
 sys.path.insert(0, os.path.join(夹具.仓库根目录, "ui"))
 import 资产  # noqa: E402
 
-# 禁止写死扫描的对象：界面里"使用"资产的两个文件。
+# 禁止写死扫描的对象：界面里"使用"资产的文件。
 # 不含 ui/资产.py —— 它是内置兜底主题的存放处，属于"声明"而非"使用"。
-禁止写死文件 = ("ui/主界面.py", "ui/地图.py")
+禁止写死文件 = ("ui/主界面.py", "ui/地图.py", "ui/共边地图.py")
 禁止出现的字体族 = ("Microsoft YaHei UI", "Consolas", "SimSun", "KaiTi",
             "Cascadia Mono", "Courier New", "宋体", "微软雅黑")
 颜色模式 = re.compile(r"#[0-9a-fA-F]{6}")
