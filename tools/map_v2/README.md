@@ -5,7 +5,7 @@
 >
 > **边界约束**：本目录为离线构建与校验工具，不修改已冻结玩法（v0.3.0）及正式运行期配置；M0.5-A 全部脚本仅使用 Python 标准库、完全确定性、零随机。
 
-## 模块清单（M0.5-A / M0.5-B）
+## 模块清单（M0.5-A / M0.5-B / M0.5-C）
 
 | 文件 | 职责 |
 | :--- | :--- |
@@ -14,14 +14,16 @@
 | `gates.py` | G1～G6 六道强制自动门禁引擎（严格拓扑与嵌套、防越界、单连通、人工覆写保护、确定性与溯源、许可白名单防火墙） |
 | `hydro_extract.py` | M0.5-B 确定性同源水文提取（Priority-Flood + D8 + Strahler 分级，零 HydroSHEDS）与宏观自然阻隔带判定（规范 1-3） |
 | `build_phys_pilot.py` | M0.5-B 汉中 + 荆楚商用自然地理双窗新基座构建器（仅直读 GLO-30 与 WorldCover 2021 合法原件，输出 `catalog.json`/`basemap.gpkg`/`atoms.gpkg`/验收图） |
-| `test_m05a.py` | M0.5-A 自动化单元测试（含 G1～G6 正向放行与反向违规拦截自检） |
-| `test_m05b.py` | M0.5-B 自动化验收测试（水文/阻隔算法、G6 防火墙、缺测 null 铁律、CRS84 几何合法性） |
+| `arc_export.py` | M0.5-C 纯标准库共享弧段拓扑引擎（整数定量化差分弧段 + 简单环剥离防角碰自交 + 县/郡/州严格共边） |
+| `solve_layer2.py` | M0.5-C 纯标准库 Layer 2 确定性三段推演器、208-09 切面零依赖运行包导出器与 G1～G6 双跑校验 |
+| `scenario_overrides/208-09_pilot.json` | 208 年 9 月双窗剧本覆写、审定 `review_needed` 放行与推演器显式参数 |
+| `test_m05a.py` / `test_m05b.py` / `test_m05c.py` | M0.5-A / M0.5-B / M0.5-C 自动化验收测试套件 |
 
 ## 常用命令
 
 ```powershell
-# 运行 M0.5-A 专项测试（纯标准库）
-E:\Python\python.exe -m unittest tools.map_v2.test_m05a -v
+# 运行 M0.5-A 与 M0.5-C 纯标准库专项测试
+E:\Python\python.exe -m unittest tools.map_v2.test_m05a tools.map_v2.test_m05c -v
 
 # 执行 P6-R1 -> Layer 1 净室迁移与合规体检（只读源库，输出到指定目录）
 E:\Python\python.exe tools\map_v2\migrate_p6r1.py --source "<R1_SQLITE>" --out-dir "<OUT_DIR>"
@@ -30,6 +32,9 @@ E:\Python\python.exe tools\map_v2\migrate_p6r1.py --source "<R1_SQLITE>" --out-d
 & "<GIS_PYTHON>" tools\map_v2\build_phys_pilot.py
 & "<GIS_PYTHON>" -m unittest tools.map_v2.test_m05b -v
 
-# 对 Layer 2 运行包执行 G1~G6 门禁校验
-E:\Python\python.exe tools\map_v2\gates.py --bundle-dir "<BUNDLE_DIR>"
+# 运行 M0.5-C Layer 2 推演与导出（纯标准库加 --no-qgis；带 QGIS/PNG 用 GIS Python）
+& "<GIS_PYTHON>" tools\map_v2\solve_layer2.py
+
+# 对 Layer 2 运行包执行独立 CLI G1~G6 门禁校验
+E:\Python\python.exe tools\map_v2\gates.py --bundle-dir "<BUNDLE_DIR>" --layer1-db "<L1_DB>"
 ```

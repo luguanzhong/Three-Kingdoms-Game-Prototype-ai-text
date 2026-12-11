@@ -1,0 +1,28 @@
+{
+  "schema_version": "map_v2_override/1.0",
+  "scenario_id": "208-09_pilot",
+  "scenario_date": "208-09",
+  "description": "《九州经略》M0.5-C 汉中+荆楚双窗 208年9月切面剧本覆写与推演参数（遵循16/17号规范，不透支213/215年后出建置）",
+  "approved_review_locators": {
+    "loc-p6-0005": {
+      "entity_id": "jz-adm-2cc79a4d78e3a08a306c",
+      "grade": "B",
+      "reason": "武陵郡汉寿县在《后汉书·郡国志》及208前后沿革连贯，在208-09双窗试点中作为连续性推定（B级）主方案启用；原争议与异说继续保留在Layer 1母库。"
+    }
+  },
+  "dispute_resolutions": {},
+  "owner_locked_atoms": {},
+  "allowed_multi_part_entities": [],
+  "cross_sea_enabled_rules": [],
+  "edge_boundary_seed_pad_deg": 0.55,
+  "solver_params": {
+    "slope_cap_deg": 32.0,
+    "slope_weight": 0.035,
+    "elev_diff_weight": 0.002,
+    "river_corridor_factor": 0.90,
+    "water_crossing_penalty": 0.45,
+    "same_commandery_factor": 0.94,
+    "cross_commandery_factor": 1.13,
+    "tie_margin_km": 6.5
+  }
+}
