@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""《三国·蜀汉突围》图形界面（tkinter，Python 标准库，零第三方依赖）。
+"""《九州经略》图形界面（tkinter，Python 标准库，零第三方依赖）。
 
 启动：
     python ui/主界面.py            # 直接运行
@@ -37,6 +37,7 @@ for 目录 in (源码目录, 仓库根目录, 自己目录):
     if os.path.isdir(目录) and 目录 not in sys.path:
         sys.path.insert(0, 目录)
 
+from project_info import 自检报告文件名, 项目名称  # noqa: E402
 import 游戏接口  # noqa: E402  （本地模块）
 import 资产  # noqa: E402  （本地模块：配色与字体一律经它读取）
 import 地图  # noqa: E402  （本地模块：游戏内图形地图）
@@ -137,7 +138,7 @@ class 选项对话框(tk.Toplevel):
 class 主窗口(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("三国 · 蜀汉突围")
+        self.title(项目名称)
         self.configure(bg=配色["底"])
         self.geometry("1280x900")
         self.minsize(1080, 740)
@@ -555,7 +556,7 @@ class 主窗口(tk.Tk):
         self.after(60, self._演示一步)      # 让出事件循环，界面保持响应
 
     def 退出(self):
-        if messagebox.askyesno("退出", "确定退出《三国·蜀汉突围》？"):
+        if messagebox.askyesno("退出", f"确定退出《{项目名称}》？"):
             self.destroy()
 
     # ── 与引擎交互 ──
@@ -894,7 +895,7 @@ class 主窗口(tk.Tk):
     def _关于(self):
         messagebox.showinfo(
             "关于",
-            "三国 · 蜀汉突围 —— 图形界面版\n\n"
+            f"{项目名称} —— 图形界面版\n\n"
             "纯 Python 标准库实现（含本界面，tkinter 属标准库），零第三方依赖。\n"
             "界面不含任何游戏规则：所有判定与结算都由引擎完成，\n"
             "界面只负责显示状态与返回玩家意图。\n\n"
@@ -915,7 +916,7 @@ def 自检():
     """无人工介入的自检（用于验证打包后的 exe 能否真正工作）。
 
     做四件事：构建界面 → 跑 3 个回合 → 存 / 读一个槽位 → 核对状态一致。
-    结果写入系统临时目录的《蜀汉突围_自检报告.txt》，退出码 0 表示全部通过。
+    结果写入系统临时目录的《九州经略_自检报告.txt》，退出码 0 表示全部通过。
     注意：存档写在临时目录（不碰玩家真实存档），且需要可用的图形环境。
     """
     import tempfile
@@ -1151,8 +1152,8 @@ def 自检():
 
 def _写自检报告(结果行, 失败):
     import tempfile
-    路径 = os.path.join(tempfile.gettempdir(), "蜀汉突围_自检报告.txt")
-    头部 = ("《三国·蜀汉突围》图形界面自检报告\n"
+    路径 = os.path.join(tempfile.gettempdir(), 自检报告文件名)
+    头部 = (f"《{项目名称}》图形界面自检报告\n"
           + "=" * 46 + "\n")
     尾部 = ("=" * 46 + "\n" + ("全部通过 ✅\n" if not 失败 else f"存在失败项 {len(失败)} 条 ❌\n"))
     try:

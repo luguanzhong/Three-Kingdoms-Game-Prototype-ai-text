@@ -12,6 +12,8 @@ import sys
 import time
 import unittest
 
+from src.project_info import 项目名称
+
 # 区域 → 相关测试模块（与 docs/区域划分与溯源.md 的区域表对应）
 区域用例 = {
     "引擎": ("test_rules", "test_boundaries", "test_endings", "test_architecture", "test_legacy_suite"),
@@ -39,7 +41,7 @@ def 展开用例(套件):
 
 
 def 主函数():
-    解析 = argparse.ArgumentParser(description="蜀汉突围 · 一键测试")
+    解析 = argparse.ArgumentParser(description=f"{项目名称} · 一键测试")
     解析.add_argument("--fast", action="store_true",
                       help="跳过旧自测全量回归（耗时较久），只跑分类用例")
     解析.add_argument("--区域", choices=sorted(区域用例),
@@ -71,7 +73,7 @@ def 主函数():
         过滤说明.append(f"--区域 {参数.区域}：只跑 {'、'.join(模块们) if 模块们 else '（暂无专属用例）'}")
 
     print("=" * 68)
-    print("蜀汉突围 · 一键测试" + ("（" + "；".join(过滤说明) + "）" if 过滤说明 else ""))
+    print(f"{项目名称} · 一键测试" + ("（" + "；".join(过滤说明) + "）" if 过滤说明 else ""))
     print("=" * 68)
     开始 = time.time()
     结果 = unittest.TextTestRunner(verbosity=2, stream=sys.stdout).run(套件)

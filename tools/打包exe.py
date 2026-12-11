@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""把《三国·蜀汉突围》图形界面打包成单文件 exe（Windows）。
+"""把《九州经略》图形界面打包成单文件 exe（Windows）。
 
 用法：
-    python tools/打包exe.py                # 输出到 dist/蜀汉突围.exe
+    python tools/打包exe.py                # 输出到 dist/九州经略.exe
     python tools/打包exe.py --名字 我的游戏  # 自定义 exe 名字
 
 依赖说明：
@@ -13,7 +13,7 @@
     * config/ 随包释放（PyInstaller 的 --add-data），因此**没有外部配置文件也能跑**；
       想改数值时，把 config/ 放到 exe 同级目录即可覆盖（见 README「配置」一节）；
     * saves/ 写在 **exe 同级目录**（见 src/save_manager.定位存档根目录），程序退出后存档保留；
-    * 双击即玩；也可命令行 `蜀汉突围.exe --自检` 做无人工自检（结果写系统临时目录）。
+    * 双击即玩；也可命令行 `九州经略.exe --自检` 做无人工自检（结果写系统临时目录）。
 """
 import os
 import shutil
@@ -21,13 +21,16 @@ import subprocess
 import sys
 
 仓库根目录 = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(仓库根目录, "src"))
+from project_info import 自检报告文件名, 项目名称
+
 入口脚本 = os.path.join(仓库根目录, "ui", "主界面.py")
 配置文件 = os.path.join(仓库根目录, "config")
 资产目录 = os.path.join(仓库根目录, "assets")
 
 
 def 主函数():
-    名字 = "蜀汉突围"
+    名字 = 项目名称
     参数 = sys.argv[1:]
     if "--名字" in 参数:
         名字 = 参数[参数.index("--名字") + 1]
@@ -85,7 +88,7 @@ def 主函数():
     print(f"\n打包成功：{产物}")
     print(f"体积：{大小:.1f} MB　（引擎＋界面＋tkinter＋配置，全部内置，双击即可运行）")
     print("验证建议：在产物目录执行　" + os.path.basename(产物) + " --自检　"
-          f"（结果写入 {os.path.join(os.environ.get('TEMP', '.'), '蜀汉突围_自检报告.txt')}）")
+          f"（结果写入 {os.path.join(os.environ.get('TEMP', '.'), 自检报告文件名)}）")
     return 0
 
 

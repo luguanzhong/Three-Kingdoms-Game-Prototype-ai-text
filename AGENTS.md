@@ -11,13 +11,15 @@ C:\Users\20874\Desktop\三国test
 ```
 
 - 桌面下只此一个是 git 仓库（已实测：`三国test` = True，无其它候选）。
-- **不得**另建独立工程、不得擅自迁移或重命名本目录。
+- 正式工程仍以本节列出的现场路径为准。根目录迁移须处理跨工程路径并完成独立回归。
 - 本目录之外还有 `D:\Deep Seek Harness`（那是 DSH 工具本体，与本游戏无关）。
 
 ## 2. 项目目标
 
-纯 Python 标准库实现的三国回合制策略游戏《蜀汉突围》：控制台版 + tkinter 图形版，
+《九州经略》当前为纯 Python 标准库实现的三国回合制策略原型：控制台版 + tkinter 图形版，
 单文件 exe 分发。**玩法已冻结在 v0.3.0**；近期全部工作在**地图**上。
+
+长期定位及阵营预留见 [扩展架构](docs/工程管理/14_长期定位与扩展架构.md)。
 
 ## 3. 工程架构（十一区域，职责与依赖方向由测试强制）
 
@@ -61,7 +63,7 @@ E:\Python\python.exe run_tests.py --fast           # 全量（当前 224 项）
 E:\Python\python.exe run_tests.py --区域 地理       # 只跑地图相关（当前 123 项）
 E:\Python\python.exe ui\主界面.py --自检            # GUI 冒烟
 E:\Python\python.exe tools\资产台账.py 校验         # 台账
-E:\Python\python.exe tools\打包exe.py              # 打包 dist/蜀汉突围.exe
+E:\Python\python.exe tools\打包exe.py              # 打包 dist/九州经略.exe
 E:\Python\python.exe tools\检查打包.py              # exe 是否过期
 ```
 
@@ -70,7 +72,7 @@ E:\Python\python.exe tools\检查打包.py              # exe 是否过期
 - 分支 `main`；远程 `https://github.com/luguanzhong/Three-Kingdoms-Game-Prototype-ai-text.git`
 - **提交信息用 `git commit -F 文件`**（中文 `-m` 会失败）
 - **未经用户明确授权：不得 push / reset / clean / 强制 checkout / 删历史 / 擅自提交未完成的开发内容**
-- 当前状态：HEAD `2f86029be3b5`，领先 origin `11` 个提交，工作区 干净（本轮的盘点文档已提交为 `9d449e9`，但**未推送**）
+- Git 状态以现场读取为准。2026-12-04 更名开工 HEAD 为 `eeb71918b468`，本地领先 13 个提交。
 
 ## 9. 资产管理规范
 

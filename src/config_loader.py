@@ -24,8 +24,10 @@ import logging
 import os
 import sys
 
+from project_info import 项目名称
+
 # M5：日志（默认不输出，由入口按 --log-level 配置；日志不替代面向用户的提示文本）
-日志 = logging.getLogger("蜀汉突围.配置")
+日志 = logging.getLogger(f"{项目名称}.配置")
 
 
 def 定位项目根目录():

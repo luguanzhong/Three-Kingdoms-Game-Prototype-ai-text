@@ -43,6 +43,7 @@ from tkinter import filedialog, messagebox, simpledialog, ttk
 sys.path.insert(0, os.path.join(根目录, "ui"))
 sys.path.insert(0, os.path.join(根目录, "src"))
 
+from project_info import 项目名称  # noqa: E402
 import 地图  # noqa: E402  （复用同一套投影，保证与游戏内地图完全对齐）
 
 工作文件 = os.path.join(根目录, "描图工作.json")
@@ -168,7 +169,7 @@ class 工作台(tk.Tk):
 
     def __init__(self, 初始图=None):
         super().__init__()
-        self.title("蜀汉突围 · 配准描图工作台")
+        self.title(f"{项目名称} · 配准描图工作台")
         self.geometry("1280x860")
         self.configure(bg=面板色)
 
@@ -455,7 +456,7 @@ class 工作台(tk.Tk):
         self._重绘()
 
     def _set_title(self):
-        self.title(f"蜀汉突围 · 配准描图工作台 —— 已完成 {len(self.完成线们)} 条边界")
+        self.title(f"{项目名称} · 配准描图工作台 —— 已完成 {len(self.完成线们)} 条边界")
 
     # ── 鼠标 ──
     def 点画布(self, 事件):

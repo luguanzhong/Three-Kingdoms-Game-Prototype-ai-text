@@ -19,10 +19,12 @@ import json
 import logging
 import os
 import sys
+
+from project_info import 项目名称
 import time
 
 # M5：日志（默认不输出，由入口按 --log-level 配置；日志不替代面向用户的提示文本）
-日志 = logging.getLogger("蜀汉突围.存档")
+日志 = logging.getLogger(f"{项目名称}.存档")
 
 # —— 版本信息 ——
 存档版本 = 1                     # 当前程序写出的存档版本
