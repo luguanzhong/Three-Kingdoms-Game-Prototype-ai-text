@@ -1,0 +1,35 @@
+# `tools/map_v2/` —— M0.5 商用地图与分层数据契约工具集
+
+> 遵循 [16_游戏地图设计规范.md](../../docs/工程管理/16_游戏地图设计规范.md) 与
+> [17_商用自然地理基座与分层数据契约.md](../../docs/工程管理/17_商用自然地理基座与分层数据契约.md)。
+>
+> **边界约束**：本目录为离线构建与校验工具，不修改已冻结玩法（v0.3.0）及正式运行期配置；M0.5-A 全部脚本仅使用 Python 标准库、完全确定性、零随机。
+
+## 模块清单（M0.5-A / M0.5-B）
+
+| 文件 | 职责 |
+| :--- | :--- |
+| `schema.py` | Layer 1 `history_core.sqlite`（9 张核心表 + 2 张辅助表）建库 DDL、许可白名单与禁用词典、确定性哈希工具 |
+| `migrate_p6r1.py` | 只读迁移 `M04-P6-R1/历史资料增量研究.sqlite`（50 张阶段表）→ 标准 11 表 `history_core.sqlite`，输出净室合规体检报告（JSON + Markdown） |
+| `gates.py` | G1～G6 六道强制自动门禁引擎（严格拓扑与嵌套、防越界、单连通、人工覆写保护、确定性与溯源、许可白名单防火墙） |
+| `hydro_extract.py` | M0.5-B 确定性同源水文提取（Priority-Flood + D8 + Strahler 分级，零 HydroSHEDS）与宏观自然阻隔带判定（规范 1-3） |
+| `build_phys_pilot.py` | M0.5-B 汉中 + 荆楚商用自然地理双窗新基座构建器（仅直读 GLO-30 与 WorldCover 2021 合法原件，输出 `catalog.json`/`basemap.gpkg`/`atoms.gpkg`/验收图） |
+| `test_m05a.py` | M0.5-A 自动化单元测试（含 G1～G6 正向放行与反向违规拦截自检） |
+| `test_m05b.py` | M0.5-B 自动化验收测试（水文/阻隔算法、G6 防火墙、缺测 null 铁律、CRS84 几何合法性） |
+
+## 常用命令
+
+```powershell
+# 运行 M0.5-A 专项测试（纯标准库）
+E:\Python\python.exe -m unittest tools.map_v2.test_m05a -v
+
+# 执行 P6-R1 -> Layer 1 净室迁移与合规体检（只读源库，输出到指定目录）
+E:\Python\python.exe tools\map_v2\migrate_p6r1.py --source "<R1_SQLITE>" --out-dir "<OUT_DIR>"
+
+# 构建 M0.5-B 商用自然地理双窗试点并运行验收测试（使用本机 GIS Python）
+& "<GIS_PYTHON>" tools\map_v2\build_phys_pilot.py
+& "<GIS_PYTHON>" -m unittest tools.map_v2.test_m05b -v
+
+# 对 Layer 2 运行包执行 G1~G6 门禁校验
+E:\Python\python.exe tools\map_v2\gates.py --bundle-dir "<BUNDLE_DIR>"
+```
