@@ -18,13 +18,20 @@
 | `arc_export.py` | M0.5-C 纯标准库共享弧段拓扑引擎（整数定量化差分弧段 + 简单环剥离防角碰自交 + 县/郡/州严格共边） |
 | `solve_layer2.py` | M0.5-C / C2 纯标准库 Layer 2 确定性三段推演器（Multi-source Top-2 Dijkstra）、208-09 切面零依赖运行包导出与 G1～G6 双跑校验 |
 | `scenario_overrides/` | `208-09_pilot.json`（双窗）与 `208-09_core.json`（全国十三州 184 县核心带）剧本覆写与显式参数 |
-| `test_m05a.py` / `test_m05b.py` / `test_m05c.py` | M0.5-A / M0.5-B / M0.5-C 自动化验收测试套件 |
+| `tk_preview.py` | M0.5-D 零第三方依赖 Tkinter 共享弧段地图预览原型（三档 LOD 州→郡→县、古典沙盘/考据视图切换、原生增量平移缩放、射线法 0.02 ms 命中与 `--benchmark` 基准） |
+| `test_m05a.py` / `test_m05b.py` / `test_m05c.py` / `test_m05d_preview.py` | M0.5-A / B / C / D 自动化验收测试套件 |
 
 ## 常用命令
 
 ```powershell
-# 运行 M0.5-A 与 M0.5-C 纯标准库专项测试
-E:\Python\python.exe -m unittest tools.map_v2.test_m05a tools.map_v2.test_m05c -v
+# 运行 M0.5-A / C / D 纯标准库专项测试（共 18 项）
+E:\Python\python.exe -m unittest tools.map_v2.test_m05a tools.map_v2.test_m05c tools.map_v2.test_m05d_preview -v
+
+# 启动零依赖 Tkinter 全国十三州共享弧段地图交互预览窗口
+E:\Python\python.exe tools\map_v2\tk_preview.py
+
+# 运行 Tkinter 帧率与命中自动化性能基准
+E:\Python\python.exe tools\map_v2\tk_preview.py --benchmark
 
 # 执行 P6-R1 -> Layer 1 净室迁移与合规体检（只读源库，输出到指定目录）
 E:\Python\python.exe tools\map_v2\migrate_p6r1.py --source "<R1_SQLITE>" --out-dir "<OUT_DIR>"
