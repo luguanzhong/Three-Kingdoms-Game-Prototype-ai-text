@@ -1,0 +1,292 @@
+{
+  "allowed_multi_part_entities": [],
+  "approved_review_locators": {
+    "loc-p1-0010": {
+      "entity_id": "xicheng",
+      "grade": "B",
+      "name": "西城",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p1_seat:regional_candidate）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p2-0003": {
+      "entity_id": "jz-adm-0911d8484ce70bf410e2",
+      "grade": "B",
+      "name": "僰道",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p2_county_seat:regional_proxy）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p2-0008": {
+      "entity_id": "jz-adm-44a1f849fc88250a0ae1",
+      "grade": "B",
+      "name": "临江",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p2_county_seat:regional_proxy）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p2-0010": {
+      "entity_id": "jz-adm-57ae3153ae5295412b7e",
+      "grade": "B",
+      "name": "鱼复",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p2_county_seat:regional_proxy）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p3-0004": {
+      "entity_id": "jz-adm-183afa4a60eeefc5e9ea",
+      "grade": "B",
+      "name": "酉阳",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p3_reviewed:既有窗口保护或古今位置争议）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p3-0019": {
+      "entity_id": "jz-adm-7e36d74e09435dee676e",
+      "grade": "B",
+      "name": "辰阳",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p3_reviewed:L）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p3-0022": {
+      "entity_id": "jz-adm-98f96e5e475ae2ddfde5",
+      "grade": "B",
+      "name": "沅陵",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p3_reviewed:P）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p3-0024": {
+      "entity_id": "jz-adm-a0a296ab4c4501d83628",
+      "grade": "B",
+      "name": "秭归",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p3_reviewed:L）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p3-0027": {
+      "entity_id": "jz-adm-d16cda0de6b083a91c9e",
+      "grade": "B",
+      "name": "巫",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p3_reviewed:既有窗口保护或古今位置争议）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p4-0016": {
+      "entity_id": "jz-adm-559c606eaf003d1ac487",
+      "grade": "B",
+      "name": "首阳",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p4_county:争议）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p4-0024": {
+      "entity_id": "jz-adm-6d579fd30e7da6dcea56",
+      "grade": "B",
+      "name": "望恒",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p4_county:争议）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0002": {
+      "entity_id": "jz-adm-0463423fa09cc298a971",
+      "grade": "B",
+      "name": "歙",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0003": {
+      "entity_id": "jz-adm-04b416461b7afbeb9dc8",
+      "grade": "B",
+      "name": "山阴",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0004": {
+      "entity_id": "jz-adm-1795d9312bf603eaa733",
+      "grade": "B",
+      "name": "平城",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0005": {
+      "entity_id": "jz-adm-2fc8f405a8f59563e306",
+      "grade": "B",
+      "name": "福禄",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0006": {
+      "entity_id": "jz-adm-313aa52d03b4b28fd482",
+      "grade": "B",
+      "name": "晋阳",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0008": {
+      "entity_id": "jz-adm-3915d642b264a85ea8f1",
+      "grade": "B",
+      "name": "无锡",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0009": {
+      "entity_id": "jz-adm-3fed12c664be7095d3bb",
+      "grade": "B",
+      "name": "龙川",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0011": {
+      "entity_id": "jz-adm-5132a395b04079916eaa",
+      "grade": "B",
+      "name": "黄",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0013": {
+      "entity_id": "jz-adm-54f45fb04497261b28cf",
+      "grade": "B",
+      "name": "阳乐",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0016": {
+      "entity_id": "jz-adm-6657ba27df1b2779dc25",
+      "grade": "B",
+      "name": "徐闻",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0022": {
+      "entity_id": "jz-adm-7390b4a4a1c354de08a5",
+      "grade": "B",
+      "name": "敦煌",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0023": {
+      "entity_id": "jz-adm-75379ea2701bcd3427ad",
+      "grade": "B",
+      "name": "羸𨻻",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0025": {
+      "entity_id": "jz-adm-859da19a831a420f82a0",
+      "grade": "B",
+      "name": "丹阳",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0027": {
+      "entity_id": "jz-adm-8796b5afa64c3d23e0b8",
+      "grade": "B",
+      "name": "临菑",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0032": {
+      "entity_id": "jz-adm-996a367d8a82d59e291b",
+      "grade": "B",
+      "name": "东平陵",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0033": {
+      "entity_id": "jz-adm-9a110206cea73621eb18",
+      "grade": "B",
+      "name": "呉",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0036": {
+      "entity_id": "jz-adm-a443740478224cdda269",
+      "grade": "B",
+      "name": "朝鲜",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0038": {
+      "entity_id": "jz-adm-ad1a79a4001baa1929ee",
+      "grade": "B",
+      "name": "皖",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0043": {
+      "entity_id": "jz-adm-bf344682f20755d03758",
+      "grade": "B",
+      "name": "章安",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0051": {
+      "entity_id": "jz-adm-daa8197a4fbfc82a360e",
+      "grade": "B",
+      "name": "掖",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0052": {
+      "entity_id": "jz-adm-e04f9ea3d13c577d608e",
+      "grade": "B",
+      "name": "合浦",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0054": {
+      "entity_id": "jz-adm-e5157dd73d4e828d01e4",
+      "grade": "B",
+      "name": "濮阳",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p5-0055": {
+      "entity_id": "jz-adm-e8df72b20de573dfdebf",
+      "grade": "B",
+      "name": "番禺",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p5_review）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p6-0002": {
+      "entity_id": "jz-adm-0c5f7f6207583d20869b",
+      "grade": "B",
+      "name": "陈",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p6_anchor_review:有冲突，保留地望待核）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p6-0005": {
+      "entity_id": "jz-adm-2cc79a4d78e3a08a306c",
+      "grade": "B",
+      "name": "汉寿",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p6_anchor_review:有冲突，保留地望待核）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p6-0011": {
+      "entity_id": "jz-adm-5b71fbdf93c9c868071c",
+      "grade": "B",
+      "name": "阳翟",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p6_anchor_review:生成）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p6-0013": {
+      "entity_id": "jz-adm-6ca751540dd3177382c2",
+      "grade": "B",
+      "name": "赣",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p6_anchor_review:生成）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p6-0022": {
+      "entity_id": "jz-adm-9afdd8a9b40a57423bd8",
+      "grade": "B",
+      "name": "广都",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p6_anchor_review:有冲突，保留地望待核）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p6-0024": {
+      "entity_id": "jz-adm-9d985803b181c346b5f1",
+      "grade": "B",
+      "name": "平都",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p6_anchor_review:有冲突，保留地望待核）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p6-0028": {
+      "entity_id": "jz-adm-be9edaf8ee715aa514fa",
+      "grade": "B",
+      "name": "许",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p6_anchor_review:生成）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p6-0029": {
+      "entity_id": "jz-adm-befba40f57ca62552f2a",
+      "grade": "B",
+      "name": "雩都",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p6_anchor_review:生成）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-p6-0031": {
+      "entity_id": "jz-adm-c85b126791c735243e27",
+      "grade": "B",
+      "name": "涪陵",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：p6_anchor_review:有冲突，保留地望待核）；所有异说与争议保留在Layer 1母库。"
+    },
+    "loc-r1-0006": {
+      "entity_id": "xi",
+      "grade": "B",
+      "name": "锡",
+      "reason": "208-09全国核心郡县带主方案连续性推定启用（原状态review_needed：r1_hypothesis:corridor_proxy）；所有异说与争议保留在Layer 1母库。"
+    }
+  },
+  "commandery_province_overrides": {
+    "yz-ba-jianan": "yizhou",
+    "yz-badong-jianan": "yizhou",
+    "yz-baxi-jianan": "yizhou"
+  },
+  "cross_sea_enabled_rules": [],
+  "description": "《九州经略》M0.5-C2 全国汉末十三州核心郡县带（208年9月切面）主方案覆写与显式参数（严禁quarantine锚点、不透支213/215后出建置）",
+  "dispute_resolutions": {},
+  "edge_boundary_seed_pad_deg": 0.45,
+  "owner_locked_atoms": {},
+  "scenario_date": "208-09",
+  "scenario_id": "208-09_core",
+  "schema_version": "map_v2_override/1.0",
+  "solver_params": {
+    "cross_commandery_factor": 1.13,
+    "elev_diff_weight": 0.0025,
+    "river_corridor_factor": 0.9,
+    "same_commandery_factor": 0.94,
+    "slope_cap_deg": 28.0,
+    "slope_weight": 0.06,
+    "tie_margin_km": 12.0,
+    "water_crossing_penalty": 0.4
+  }
+}

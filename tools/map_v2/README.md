@@ -14,9 +14,10 @@
 | `gates.py` | G1～G6 六道强制自动门禁引擎（严格拓扑与嵌套、防越界、单连通、人工覆写保护、确定性与溯源、许可白名单防火墙） |
 | `hydro_extract.py` | M0.5-B 确定性同源水文提取（Priority-Flood + D8 + Strahler 分级，零 HydroSHEDS）与宏观自然阻隔带判定（规范 1-3） |
 | `build_phys_pilot.py` | M0.5-B 汉中 + 荆楚商用自然地理双窗新基座构建器（仅直读 GLO-30 与 WorldCover 2021 合法原件，输出 `catalog.json`/`basemap.gpkg`/`atoms.gpkg`/验收图） |
+| `build_core_basemap.py` | M0.5-C2 全国汉末十三州核心郡县带商用自然地理基座构建器（AWS COG 并发断点续传缓存 + 统一中国 LCC 投影 + 海洋泛洪分离 + 水面 2m 微烧录河网 + 三带分区与跨海隔离） |
 | `arc_export.py` | M0.5-C 纯标准库共享弧段拓扑引擎（整数定量化差分弧段 + 简单环剥离防角碰自交 + 县/郡/州严格共边） |
-| `solve_layer2.py` | M0.5-C 纯标准库 Layer 2 确定性三段推演器、208-09 切面零依赖运行包导出器与 G1～G6 双跑校验 |
-| `scenario_overrides/208-09_pilot.json` | 208 年 9 月双窗剧本覆写、审定 `review_needed` 放行与推演器显式参数 |
+| `solve_layer2.py` | M0.5-C / C2 纯标准库 Layer 2 确定性三段推演器（Multi-source Top-2 Dijkstra）、208-09 切面零依赖运行包导出与 G1～G6 双跑校验 |
+| `scenario_overrides/` | `208-09_pilot.json`（双窗）与 `208-09_core.json`（全国十三州 184 县核心带）剧本覆写与显式参数 |
 | `test_m05a.py` / `test_m05b.py` / `test_m05c.py` | M0.5-A / M0.5-B / M0.5-C 自动化验收测试套件 |
 
 ## 常用命令
