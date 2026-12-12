@@ -1728,3 +1728,35 @@ class 共边地图图层:
                 )
 
         画布.共边标注矩形 = 已放记录
+
+    def 绘制前沿战线(self, 画布, 局面=None):
+        """M5-B：在地图上用醒目虚线高亮当前可由偏师攻略的共边敌控前沿县轮廓。"""
+        前沿们 = (局面 or {}).get("前沿县列表") or []
+        if not 前沿们:
+            return 0
+        宽, 高, vx0, vy0, vx1, vy1, 缩放, 偏x, 偏y = self._视窗信息(画布)
+        战线色 = 资产.地图颜色("行军敌段")
+        已画 = 0
+        for 项 in 前沿们:
+            cid = 项.get("entity_id")
+            citem = self.县们.get(cid)
+            if not citem:
+                continue
+            bx0, by0, bx1, by1 = citem["外包框"]
+            if bx1 < vx0 or bx0 > vx1 or by1 < vy0 or by0 > vy1:
+                continue
+            for ring in citem["世界环"]:
+                扁平 = []
+                for wx, wy in ring:
+                    扁平.append(wx * 缩放 + 偏x)
+                    扁平.append(wy * 缩放 + 偏y)
+                if len(扁平) >= 6:
+                    画布.create_line(
+                        *扁平,
+                        fill=战线色,
+                        width=2.2,
+                        dash=(6, 4),
+                        tags=("地图", "共边疆域", "共边前沿战线", f"前沿_{cid}"),
+                    )
+                    已画 += 1
+        return 已画

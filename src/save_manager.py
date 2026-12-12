@@ -229,6 +229,9 @@ def 采集状态(命名空间):
             "已触发": list(事件.get("已触发") or []),
             "编年史": [dict(x) for x in (事件.get("编年史") or []) if isinstance(x, dict)],
         }
+    走势 = 命名空间.get("国势历史")
+    if isinstance(走势, list):
+        结果["国势历史"] = [dict(x) for x in 走势 if isinstance(x, dict)]
     return 结果
 
 
@@ -309,6 +312,15 @@ def 应用状态(命名空间, 数据):
             命名空间["事件状态"].update(新事件)
         else:
             命名空间["事件状态"] = 新事件
+
+    # M5-B 国势历史走势：存档有则恢复，旧存档缺项则保持/默认兼容
+    源走势 = 数据.get("国势历史")
+    if isinstance(源走势, list):
+        新走势 = [dict(x) for x in 源走势 if isinstance(x, dict)]
+        if isinstance(命名空间.get("国势历史"), list):
+            命名空间["国势历史"][:] = 新走势
+        else:
+            命名空间["国势历史"] = 新走势
 
 
 # ═══════════════════════════════════════════════════════════════════════════

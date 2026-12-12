@@ -307,14 +307,19 @@ class 主窗口(tk.Tk):
         self.关隘古道开关 = tk.BooleanVar(value=True)
         self.关隘古道控件 = ttk.Checkbutton(主右, text="关隘古道", variable=self.关隘古道开关,
                                         command=self._切换关隘古道)
-        self.关隘古道控件.pack(side="left", padx=(0, 8))
+        self.关隘古道控件.pack(side="left", padx=(0, 6))
+        self.前沿战线开关 = tk.BooleanVar(value=True)
+        self.前沿战线控件 = ttk.Checkbutton(主右, text="前沿战线", variable=self.前沿战线开关,
+                                        command=self._切换前沿战线)
+        self.前沿战线控件.pack(side="left", padx=(0, 6))
         self.地貌叠加开关 = tk.BooleanVar(value=True)
         self.地貌叠加控件 = ttk.Checkbutton(主右, text="山川地貌", variable=self.地貌叠加开关,
                                         command=self._切换山川地貌)
-        self.地貌叠加控件.pack(side="left", padx=(0, 8))
+        self.地貌叠加控件.pack(side="left", padx=(0, 6))
         if self.共边数据 is None:
             self.视图模式控件.state(["disabled"])
             self.关隘古道控件.state(["disabled"])
+            self.前沿战线控件.state(["disabled"])
             self.地貌叠加控件.state(["disabled"])
         elif not self.共边数据.含地貌叠加():
             self.地貌叠加开关.set(False)
@@ -370,6 +375,7 @@ class 主窗口(tk.Tk):
         self._建行军补给页()
         self._建民生页()
         self._建事件页()
+        self._建走势页()
 
         # 右：行动 + 存档位
         右 = ttk.Frame(self, padding=(6, 0, 12, 8))
@@ -936,6 +942,118 @@ class 主窗口(tk.Tk):
             )
         self.编年计数签.configure(text=f"共 {len(编年史)} 记 · 待决 {待决数}")
 
+    def _建走势页(self):
+        """M5-B：纯 Tk Canvas 国势走势折线图标签页（零第三方依赖、零写死配色）。"""
+        self.走势页 = ttk.Frame(self.书, padding=(6, 4, 6, 4))
+        self.走势页.columnconfigure(0, weight=1)
+        self.走势页.rowconfigure(1, weight=1)
+
+        顶条 = ttk.Frame(self.走势页)
+        顶条.grid(row=0, column=0, sticky="ew", pady=(0, 4))
+        self.走势概览签 = ttk.Label(顶条, text="国势走势：—", style="次.TLabel")
+        self.走势概览签.pack(side="left")
+
+        右切 = ttk.Frame(顶条)
+        右切.pack(side="right")
+        ttk.Label(右切, text="指标：", style="次.TLabel").pack(side="left", padx=(0, 4))
+        self.走势模式变量 = tk.StringVar(value="军力与粮草")
+        self.走势模式控件 = ttk.Combobox(
+            右切, textvariable=self.走势模式变量,
+            values=("军力与粮草", "人口与控县", "民心与城池"),
+            state="readonly", width=11,
+        )
+        self.走势模式控件.pack(side="left")
+        self.走势模式控件.bind("<<ComboboxSelected>>", lambda e: self._重绘走势图())
+
+        self.走势画布 = tk.Canvas(
+            self.走势页, height=120, background=配色["面"], highlightthickness=1,
+            highlightbackground=配色["边"],
+        )
+        self.走势画布.grid(row=1, column=0, sticky="nsew")
+        self._最新走势序列 = []
+        self.走势画布.bind("<Configure>", lambda e: self._重绘走势图())
+        self.书.add(self.走势页, text="  国势走势  ")
+
+    def _刷新走势页(self, 局面):
+        序列 = 局面.get("国势历史") or []
+        self._最新走势序列 = list(序列)
+        if 序列:
+            末 = 序列[-1]
+            self.走势概览签.configure(
+                text=(
+                    f"第 {末['回合']} 回合（{末['日期']}） · 兵力 {末['兵力']:,} · "
+                    f"粮草 {末['粮草']:,} · 人口 {末['总人口']:,} · 控县 {末['控制县数']} / 控城 {末['控制城池']}"
+                )
+            )
+        else:
+            self.走势概览签.configure(text="国势走势：尚无记录")
+        self._重绘走势图()
+
+    def _重绘走势图(self):
+        画 = getattr(self, "走势画布", None)
+        if 画 is None:
+            return
+        画.delete("all")
+        宽 = max(画.winfo_width(), 360)
+        高 = max(画.winfo_height(), 110)
+        序列 = self._最新走势序列 or []
+        if not 序列:
+            画.create_text(宽 / 2, 高 / 2, text="尚无国势记录", fill=配色["次字"], font=资产.字体("正文", 9))
+            return
+
+        模式 = self.走势模式变量.get()
+        模式配置 = {
+            "军力与粮草": (("兵力", "兵力", 资产.颜色("蜀汉")), ("粮草", "粮草", 资产.地图颜色("行军线"))),
+            "人口与控县": (("总人口", "总人口", 资产.颜色("东吴")), ("控制县数", "控制县数", 资产.颜色("强调"))),
+            "民心与城池": (("民心", "民心", 资产.颜色("成功")), ("控制城池", "控制城池", 资产.颜色("曹魏"))),
+        }
+        系列组 = 模式配置.get(模式, 模式配置["军力与粮草"])
+
+        左, 右, 上, 下 = 46, 22, 22, 24
+        图宽 = max(40, 宽 - 左 - 右)
+        图高 = max(40, 高 - 上 - 下)
+
+        # 网格与边框
+        for i in range(4):
+            y = 上 + 图高 * i / 3.0
+            画.create_line(左, y, 左 + 图宽, y, fill=配色["边"], dash=(2, 4), tags="走势网格")
+        画.create_line(左, 上, 左, 上 + 图高, fill=配色["次字"], width=1, tags="走势轴")
+        画.create_line(左, 上 + 图高, 左 + 图宽, 上 + 图高, fill=配色["次字"], width=1, tags="走势轴")
+
+        n = len(序列)
+        xs = [左 + (图宽 * 0.5 if n == 1 else 图宽 * i / max(1, n - 1)) for i in range(n)]
+        for i, 条 in enumerate(序列):
+            if n <= 8 or i in (0, n - 1) or i % max(1, n // 6) == 0:
+                画.create_text(xs[i], 上 + 图高 + 11, text=f"T{条['回合']}",
+                              fill=配色["次字"], font=资产.字体("正文", 8), tags="走势轴")
+
+        图例x = 左 + 6
+        for 序, (字段, 名称, 颜色) in enumerate(系列组):
+            值们 = [float(条.get(字段, 0)) for 条 in 序列]
+            vmin = min(值们)
+            vmax = max(值们)
+            跨度 = vmax - vmin
+            if 跨度 <= 1e-9:
+                ys = [上 + 图高 * (0.38 if 序 == 0 else 0.62) for _ in 值们]
+            else:
+                ys = [上 + 图高 * (0.90 - 0.80 * (v - vmin) / 跨度) for v in 值们]
+
+            坐标平 = []
+            for x, y in zip(xs, ys):
+                坐标平.extend([x, y])
+            if len(坐标平) >= 4:
+                画.create_line(*坐标平, fill=颜色, width=2.0, tags=("走势折线", f"走势_{字段}"))
+            for x, y in zip(xs, ys):
+                画.create_oval(x - 3, y - 3, x + 3, y + 3, fill=颜色, outline=配色["面"], width=1,
+                              tags=("走势点", f"走势_{字段}"))
+
+            末值 = int(round(值们[-1]))
+            画.create_rectangle(图例x, 5, 图例x + 10, 13, fill=颜色, outline="", tags="走势图例")
+            图例文 = f"{名称}: {末值:,}（{int(round(vmin)):,}~{int(round(vmax)):,}）"
+            画.create_text(图例x + 14, 9, text=图例文, anchor="w", fill=配色["主字"],
+                          font=资产.字体("正文", 8), tags="走势图例")
+            图例x += 14 + len(图例文) * 7 + 16
+
     def _登记行军县选项(self, 详情):
         标签 = f"{详情['县']}（{详情.get('郡', '')}）"
         self._行军选项映射[标签] = 详情["entity_id"]
@@ -1348,6 +1466,7 @@ class 主窗口(tk.Tk):
                               for 城 in 局面["蜀汉城池"]])
         self._刷新民生页(局面)
         self._刷新事件页(局面)
+        self._刷新走势页(局面)
 
         self.态势文本.configure(state="normal")
         self.态势文本.delete("1.0", "end")
@@ -1404,6 +1523,14 @@ class 主窗口(tk.Tk):
         开 = self.关隘古道开关.get()
         self.图谱.设显示关隘古道(开)
         self._设状态(f"关隘古道层：{'显示（◆雄关 / ▽渡口 / 虚线古道水道）' if 开 else '隐藏'}")
+
+    def _切换前沿战线(self):
+        """开关 M5-B 可攻略前沿县虚线战线高亮层。"""
+        if self.图谱 is None:
+            return
+        开 = self.前沿战线开关.get()
+        self.图谱.设显示前沿战线(开)
+        self._设状态(f"前沿战线层：{'开启（虚线高亮当前可由偏师攻略的共边敌控县）' if 开 else '隐藏'}")
 
     def _切换山川地貌(self):
         """开关商用安全立体山川阴影 + WorldCover 真实宽幅江湖地貌叠加层。"""
@@ -1923,7 +2050,28 @@ def 自检():
                 编年含秋汛 = any("秋汛流民潮" in x.get("标题", "") for x in (事后.get("编年史") or []))
                 记(f"M5-A 历史事件与民生抉择：开局待决秋汛={有秋汛} · 赈济裁决={决成} · 粮草 {粮前}→{局.游戏.蜀汉['粮草']} · 编年史入录={编年含秋汛}",
                   有秋汛 and 决成 and 局.游戏.蜀汉["粮草"] == 粮前 - 10 and 编年含秋汛 and 事后.get("待决数量") == 0)
+                # —— M5-B 战场视觉直觉化（前沿战线高亮、孙吴 5 城动态标牌、纯 Tk 国势走势图）自检 ——
+                窗口.图谱.适应全图()
+                窗口.update()
+                战线项 = [x for x in 窗口.图谱.find_all() if "共边前沿战线" in 窗口.图谱.gettags(x)]
+                窗口.图谱.设显示前沿战线(False)
+                窗口.update()
+                战线关 = [x for x in 窗口.图谱.find_all() if "共边前沿战线" in 窗口.图谱.gettags(x)]
+                窗口.图谱.设显示前沿战线(True)
+                窗口.新开局(问确认=False, 剧本标识="sunwu_208_09")
+                局.询问回调 = lambda 提示="": "0"
+                窗口.图谱.适应全图()
+                窗口.update()
+                建业位 = 窗口.图谱.城池屏幕位置("建业")
+                建业命中 = 窗口.图谱.命中城池(*建业位) if 建业位 else None
+                局.结束回合()
+                窗口.刷新()
+                窗口.update()
+                折线项 = [x for x in 窗口.走势画布.find_all() if "走势折线" in 窗口.走势画布.gettags(x)]
+                记(f"M5-B 视觉与直觉化：前沿战线={len(战线项)}段(关后{len(战线关)}) · 孙吴动态标牌建业命中={建业命中} · 国势折线={len(折线项)}条",
+                  len(战线项) > 0 and len(战线关) == 0 and 建业命中 == "建业" and len(折线项) >= 2)
                 窗口.新开局(问确认=False, 剧本标识="shuhan_208_09")
+                局.询问回调 = lambda 提示="": "0"
                 窗口.update()
         else:
             记("十三州共边地图运行包未载入：" + "；".join(窗口.共边问题[:1]), False)
