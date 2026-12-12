@@ -84,6 +84,28 @@ class 共边运行包校验(unittest.TestCase):
             self.assertEqual(命中["州"], 期望州)
             self.assertIn(命中["等级"], ("A", "B", "C", "D"))
 
+    def test_县详情地名志结构与邻县对称性(self):
+        图层, _ = 地图.载入共边地图()
+        self.assertIsNotNone(图层)
+        详 = 图层.县详情("baozhong")
+        self.assertIsNotNone(详)
+        self.assertEqual(详["县"], "褒中")
+        self.assertEqual(详["郡"], "汉中郡")
+        self.assertEqual(详["州"], "益州")
+        self.assertTrue(bool(详["今地"]))
+        self.assertGreater(len(详["邻县"]), 0)
+        self.assertGreater(len(详["史料"]), 0)
+        # 紧邻宏观阻隔带的代表县（成固紧靠大巴山）
+        成固详 = 图层.县详情("chenggu")
+        self.assertIsNotNone(成固详)
+        self.assertIn("大巴山", 成固详["周边阻隔"])
+        # 无向邻县对称性校验：A 的每个邻县 B，其邻县列表中也应包含 A
+        for 邻 in 详["邻县"]:
+            反详 = 图层.县详情(邻["entity_id"])
+            self.assertIsNotNone(反详)
+            反ids = {x["entity_id"] for x in 反详["邻县"]}
+            self.assertIn("baozhong", 反ids)
+
 
 class 共边画布渲染测试(unittest.TestCase):
 
@@ -186,6 +208,46 @@ class 共边画布渲染测试(unittest.TestCase):
             elif 档名 == "近景":
                 河3近 = [x for x in self.画布.find_all() if "共边水系3" in self.画布.gettags(x)]
                 self.assertGreater(len(河3近), 0, "近景应渲染三级支流")
+
+    def test_点击县域触发地名志回调并高亮且城池点击仍优先(self):
+        城回调 = []
+        县回调 = []
+        self.画布.城池回调 = 城回调.append
+        self.画布.县域回调 = 县回调.append
+        self.画布.居中战场()
+        self.根.update()
+
+        class 假事件:
+            pass
+
+        # 1. 点击非游戏城池县域（罗：113.06, 28.80）应触发县域回调并渲染选中高亮
+        rx, ry = self.画布.世界到屏幕(*地图.投影(113.060, 28.800))
+        ev = 假事件()
+        ev.x, ev.y = int(rx), int(ry)
+        self.画布._按下(ev)
+        self.画布._松开(ev)
+        self.assertEqual(城回调, [])
+        self.assertEqual(len(县回调), 1)
+        self.assertEqual(县回调[0]["县"], "罗")
+        高亮 = [x for x in self.画布.find_all() if "共边选中县" in self.画布.gettags(x)]
+        self.assertGreater(len(高亮), 0)
+
+        # 2. 点击游戏大城（江陵）应仍优先触发城池回调，并清掉县高亮
+        jx, jy = self.画布.城池屏幕位置("江陵")
+        ev2 = 假事件()
+        ev2.x, ev2.y = int(jx), int(jy)
+        self.画布._按下(ev2)
+        self.画布._松开(ev2)
+        self.assertEqual(城回调, ["江陵"])
+        self.assertIsNone(self.画布.选中县)
+
+        # 3. 聚焦县跳转与清除选中
+        详 = self.画布.聚焦县("baozhong")
+        self.assertIsNotNone(详)
+        self.assertEqual(self.画布.选中县, "baozhong")
+        self.assertGreater(len([x for x in self.画布.find_all() if "共边选中县" in self.画布.gettags(x)]), 0)
+        self.画布.设选中县(None)
+        self.assertEqual([x for x in self.画布.find_all() if "共边选中县" in self.画布.gettags(x)], [])
 
 
 if __name__ == "__main__":

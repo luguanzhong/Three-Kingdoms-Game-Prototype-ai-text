@@ -154,6 +154,8 @@ class 主窗口(tk.Tk):
         self.地形数据, self.地形问题 = 地图.载入地形边界()
         # M0.5-D 商用安全、严格共边的十三州运行包（默认主疆域）
         self.共边数据, self.共边问题 = 地图.载入共边地图()
+        self.当前选中县 = None
+        self.邻县行映射 = {}
         self.图谱 = None
         self._建样式()
         self._建菜单()
@@ -346,7 +348,7 @@ class 主窗口(tk.Tk):
             self.图谱 = 地图.地图画布(中, self.地图数据, 城池回调=self.城池被点击,
                                 骨架数据=self.骨架数据, 考证数据=self.考证数据,
                                 推定数据=self.推定数据, 地形数据=self.地形数据,
-                                共边数据=self.共边数据)
+                                共边数据=self.共边数据, 县域回调=self.县域被点击)
             if self.共边数据 is not None:
                 self.图谱.显示骨架 = False
             self.图谱.grid(row=1, column=0, sticky="nsew")
@@ -390,6 +392,7 @@ class 主窗口(tk.Tk):
         滚.grid(row=0, column=1, sticky="ns")
         self.态势文本.configure(yscrollcommand=滚.set, state="disabled")
         self.书.add(态势框, text="  战区态势图（文字版·调试用）  ")
+        self._建地名志页()
 
         # 右：行动 + 存档位
         右 = ttk.Frame(self, padding=(6, 0, 12, 8))
@@ -411,6 +414,170 @@ class 主窗口(tk.Tk):
         # 状态栏
         self.状态 = ttk.Label(self, text="就绪", style="次.TLabel", padding=(14, 0, 12, 8))
         self.状态.grid(row=3, column=0, columnspan=3, sticky="ew")
+
+    def _建地名志页(self):
+        """M1-B 县域完整地名志标签页：左侧展示沿革/地望/阻隔/史料，右侧展示相邻县并支持双击跳转。"""
+        self.地名志页 = ttk.Frame(self.书, padding=(6, 4, 6, 4))
+        self.地名志页.columnconfigure(0, weight=5)
+        self.地名志页.columnconfigure(1, weight=4)
+        self.地名志页.rowconfigure(1, weight=1)
+
+        顶条 = ttk.Frame(self.地名志页)
+        顶条.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 4))
+        self.地名志标题 = ttk.Label(顶条, text="点击地图上任意县域，查看完整地名志、相邻县与史料注记", style="提示.TLabel")
+        self.地名志标题.pack(side="left")
+        右侧钮 = ttk.Frame(顶条)
+        右侧钮.pack(side="right")
+        self.地名志居中钮 = ttk.Button(右侧钮, text="地图居中该县", width=12,
+                                 command=self._地名志居中当前县, state="disabled")
+        self.地名志居中钮.pack(side="left", padx=(0, 4))
+        self.地名志清除钮 = ttk.Button(右侧钮, text="清除选中", width=9,
+                                 command=self._地名志清除选中, state="disabled")
+        self.地名志清除钮.pack(side="left")
+
+        左框 = ttk.Frame(self.地名志页)
+        左框.grid(row=1, column=0, sticky="nsew", padx=(0, 6))
+        左框.rowconfigure(0, weight=1)
+        左框.columnconfigure(0, weight=1)
+        self.地名志文本 = tk.Text(
+            左框, wrap="word", font=资产.字体("正文", 资产.字号("小字", 9)),
+            bg=资产.颜色("面板底"), fg=资产.颜色("主字"),
+            relief="flat", padx=8, pady=4, height=7,
+        )
+        self.地名志文本.grid(row=0, column=0, sticky="nsew")
+        左滚 = ttk.Scrollbar(左框, orient="vertical", command=self.地名志文本.yview)
+        左滚.grid(row=0, column=1, sticky="ns")
+        self.地名志文本.configure(yscrollcommand=左滚.set, state="disabled")
+
+        右框 = ttk.Frame(self.地名志页)
+        右框.grid(row=1, column=1, sticky="nsew")
+        右框.rowconfigure(0, weight=1)
+        右框.columnconfigure(0, weight=1)
+        列 = ("邻县", "归属", "共边", "通行", "边质")
+        宽 = (66, 86, 54, 72, 54)
+        self.邻县表 = ttk.Treeview(右框, columns=列, show="headings", height=6)
+        for 名, w in zip(列, 宽):
+            self.邻县表.heading(名, text=名)
+            self.邻县表.column(名, width=w, anchor="center")
+        self.邻县表.tag_configure("偶", background=资产.颜色("行底斑马"))
+        self.邻县表.grid(row=0, column=0, sticky="nsew")
+        右滚 = ttk.Scrollbar(右框, orient="vertical", command=self.邻县表.yview)
+        右滚.grid(row=0, column=1, sticky="ns")
+        self.邻县表.configure(yscrollcommand=右滚.set)
+        self.邻县表.bind("<Double-1>", self._邻县双击跳转)
+
+        self.书.add(self.地名志页, text="  县域地名志  ")
+        self._刷新地名志显示(None)
+
+    def _刷新地名志显示(self, 详情):
+        self.当前选中县 = 详情
+        self.邻县行映射 = {}
+        for 项 in self.邻县表.get_children():
+            self.邻县表.delete(项)
+        self.地名志文本.configure(state="normal")
+        self.地名志文本.delete("1.0", "end")
+
+        if not 详情:
+            self.地名志标题.configure(text="点击地图上任意县域，查看完整地名志、相邻县与史料注记")
+            self.地名志居中钮.configure(state="disabled")
+            self.地名志清除钮.configure(state="disabled")
+            self.地名志文本.insert(
+                "end",
+                "尚未选中县域。\n\n"
+                "· 在战区地图上左键点击任意非城池县域，即可高亮该县并展开此处完整地名志；\n"
+                "· 右侧邻县表列出全部共享边邻县（含共边长度、坡度与河谷走廊标记），双击任意邻县可直接跳转定位。",
+            )
+            self.地名志文本.configure(state="disabled")
+            return
+
+        繁体 = f"（繁：{详情['繁体']}）" if 详情.get("繁体") and 详情["繁体"] != 详情["县"] else ""
+        标题 = f"{详情['县']}{繁体}　｜　{详情.get('郡', '—')} · {详情.get('州', '—')}　[{详情.get('切面', '208-09')} 切面]"
+        self.地名志标题.configure(text=标题)
+        self.地名志居中钮.configure(state="normal")
+        self.地名志清除钮.configure(state="normal")
+
+        坐标文 = (f"{详情['经度']:.2f}°E, {详情['纬度']:.2f}°N"
+               if 详情.get("经度") is not None and 详情.get("纬度") is not None
+               else "无独立治所锚点（山区推演走廊）")
+        阻隔文 = ("、".join(详情["周边阻隔"]) + "（不可设县，须走古道关隘）"
+               if 详情.get("周边阻隔") else "无紧邻宏观深山阻隔带")
+
+        行们 = [
+            f"【行政归属】{详情.get('县', '')}{繁体} · {详情.get('郡', '—')} · {详情.get('州', '—')}（{详情.get('切面', '208-09')} 切面）",
+            f"【证据等级】{详情.get('等级说明', 详情.get('等级', '?'))}",
+            f"【古今地望】今地：{详情.get('今地', '—')}　｜　治所坐标：{坐标文}",
+            f"【辖区规模】16km 核心原子 {详情.get('原子数', 0)} 个（估算面积约 {详情.get('约面积km2', 0):,} km²）",
+            f"【自然阻隔】{阻隔文}",
+            "",
+            "【史料与沿革注记】",
+        ]
+        史料 = 详情.get("史料") or []
+        if 史料:
+            主题译 = {"admin": "建置沿革", "location": "地望考证", "boundary": "疆界考据", "dissent": "异说留档"}
+            等级译 = {
+                "direct": "直接实证",
+                "needs_date_check": "需复核当月沿革（连续性推定）",
+                "inferred": "地理/文献推断",
+            }
+            for 序, 条 in enumerate(史料, 1):
+                题 = 主题译.get(条.get("topic"), 条.get("topic") or "考据")
+                级 = 等级译.get(条.get("grade"), 条.get("grade") or "")
+                文 = (条.get("summary") or "").strip()
+                行们.append(f"  {序}. [{题}" + (f" · {级}" if 级 else "") + f"] {文}")
+        elif 详情.get("等级") == "D":
+            行们.append("  · 本区块为深山合围产生的 D 级游戏占位走廊，暂无独立古县治锚点，待后续考据专题补强。")
+        else:
+            行们.append("  · 暂无逐条细目注记（遵循 208-09 连续性推定基线）。")
+
+        self.地名志文本.insert("end", "\n".join(行们))
+        self.地名志文本.configure(state="disabled")
+
+        for 序, 邻 in enumerate(详情.get("邻县") or []):
+            归属 = f"{邻['郡']}" if not 邻["跨州"] else f"{邻['州']}·{邻['郡']}"
+            if not 邻["跨郡"]:
+                归属 = f"同郡（{邻['郡']}）"
+            通路 = f"{'河谷 ' if 邻['河谷走廊'] else ''}坡{邻['平均坡度']:.1f}°"
+            边质 = "竞争推演" if 邻["竞争推演边"] else "共边"
+            行号 = self.邻县表.insert(
+                "", "end",
+                values=(邻["县"], 归属, f"{邻['共边km']:.0f}km", 通路, 边质),
+                tags=("偶",) if 序 % 2 == 1 else (),
+            )
+            self.邻县行映射[行号] = 邻["entity_id"]
+
+    def 县域被点击(self, 详情, 切页=True):
+        """用户在共边地图上点击某县时刷新地名志标签页并自动切过去（不弹阻塞弹窗）。"""
+        self._刷新地名志显示(详情)
+        if 详情 is not None:
+            if 切页:
+                self.书.select(self.地名志页)
+            self._设状态(
+                f"地名志：{详情['县']}（{详情.get('郡', '')}·{详情.get('州', '')}）"
+                f" · 等级 {详情.get('等级', '?')} · 邻县 {len(详情.get('邻县') or [])} 个"
+                f"（双击右侧邻县表可跳转）"
+            )
+        else:
+            self._设状态("已清除县域选中")
+
+    def _地名志居中当前县(self):
+        if self.图谱 is not None and self.当前选中县:
+            self.图谱.聚焦县(self.当前选中县["entity_id"])
+
+    def _地名志清除选中(self):
+        if self.图谱 is not None:
+            self.图谱.设选中县(None)
+        self.县域被点击(None, 切页=False)
+
+    def _邻县双击跳转(self, 事件=None):
+        选中 = self.邻县表.selection()
+        if not 选中 or self.图谱 is None:
+            return
+        目标id = self.邻县行映射.get(选中[0])
+        if not 目标id:
+            return
+        详情 = self.图谱.聚焦县(目标id)
+        if 详情 is not None:
+            self.县域被点击(详情, 切页=True)
 
     def _建局势面板(self, 父):
         框 = ttk.LabelFrame(父, text=" 局势 ", padding=(10, 6, 10, 8))
@@ -697,6 +864,8 @@ class 主窗口(tk.Tk):
         self.图谱.共边考据视图 = self.共边考据开关.get()
         if not self.图谱.显示共边:
             self.图谱.悬停县 = None
+            self.图谱.选中县 = None
+            self._刷新地名志显示(None)
         self.图谱.重绘()
         状态 = self.图谱.共边状态()
         self.地图提示.configure(text=状态)
@@ -1178,6 +1347,18 @@ def 自检():
                     县命中正常 = False
                     结果行.append(f"      · {城名} 处共边命中县为 {命中}，应为 {期望县}")
             记("共边地图县级命中抽检（成都 / 江陵）", 县命中正常)
+            详 = 窗口.图谱.聚焦县("baozhong")
+            窗口.县域被点击(详, 切页=True)
+            窗口.update()
+            选中项 = [x for x in 窗口.图谱.find_all() if "共边选中县" in 窗口.图谱.gettags(x)]
+            志文 = 窗口.地名志文本.get("1.0", "end")
+            邻数 = len(窗口.邻县表.get_children())
+            记(f"县域点击高亮与完整地名志（褒中：高亮 {len(选中项)} 项 · 邻县 {邻数} 个）",
+              bool(详) and len(选中项) > 0 and "汉中郡" in 志文 and 邻数 > 0)
+            窗口._地名志清除选中()
+            窗口.update()
+            记("清除选中后画布不留选中高亮图元",
+              not [x for x in 窗口.图谱.find_all() if "共边选中县" in 窗口.图谱.gettags(x)])
         else:
             记("十三州共边地图运行包未载入：" + "；".join(窗口.共边问题[:1]), False)
 

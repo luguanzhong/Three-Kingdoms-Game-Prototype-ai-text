@@ -266,16 +266,69 @@ class 共边地图图层:
         )
 
         self.县治点 = []
+        self.治所映射 = {}
         for s in logistics.get("seeds_nodes", []):
             wx, wy = 投影函数(s["lon"], s["lat"])
-            self.县治点.append({**s, "wx": wx, "wy": wy})
+            条目 = {**s, "wx": wx, "wy": wy}
+            self.县治点.append(条目)
+            if s.get("entity_id"):
+                self.治所映射[s["entity_id"]] = 条目
 
         self.阻隔们 = []
         self.山脉名锚点 = []
         self.山峰们 = []
         self.河段们 = []
         self._加载山川河网(terrain, 投影函数)
+        self.邻县映射 = self._构建邻县索引(logistics)
         self._构建主题色()
+
+    def _构建邻县索引(self, logistics):
+        """从 graph_logistics.json 构建确定性无向邻县索引（供地名志与后续行军查询）。"""
+        索引 = {cid: [] for cid in self.县们}
+        for edge in (logistics or {}).get("county_adjacency_edges", []):
+            a = edge.get("from_county")
+            b = edge.get("to_county")
+            if a not in self.县们 or b not in self.县们 or a == b:
+                continue
+            for 本, 邻 in ((a, b), (b, a)):
+                本注 = self.注记.get(本, {})
+                邻注 = self.注记.get(邻, {})
+                邻项 = self.县们[邻]
+                本郡 = 本注.get("commandery_name", "")
+                邻郡 = 邻注.get("commandery_name", "")
+                本州 = 本注.get("province_name", "")
+                邻州 = 邻注.get("province_name", "")
+                索引[本].append({
+                    "entity_id": 邻,
+                    "县": 邻注.get("name", 邻项.get("name", 邻)),
+                    "郡": 邻郡,
+                    "州": 邻州,
+                    "跨郡": bool(本郡 and 邻郡 and 本郡 != 邻郡),
+                    "跨州": bool(本州 and 邻州 and 本州 != 邻州),
+                    "共边km": round(float(edge.get("shared_border_km", 0.0)), 1),
+                    "平均坡度": round(float(edge.get("avg_border_slope_deg", 0.0)), 1),
+                    "河谷走廊": bool(edge.get("has_river_corridor")),
+                    "竞争推演边": bool(edge.get("is_contested_edge")),
+                })
+        for cid in 索引:
+            索引[cid].sort(key=lambda x: (-x["共边km"], x["entity_id"]))
+        return 索引
+
+    def _附近阻隔山脉(self, 县项):
+        """找出与该县外包框相邻的宏观自然阻隔山脉名称（确定性去重排序）。"""
+        if not self.阻隔们:
+            return []
+        x0, y0, x1, y1 = 县项["外包框"]
+        余量 = 14.0
+        名们 = set()
+        for bar in self.阻隔们:
+            bx0, by0, bx1, by1 = bar["外包框"]
+            if not (bx1 < x0 - 余量 or bx0 > x1 + 余量 or by1 < y0 - 余量 or by0 > y1 + 余量):
+                名 = bar.get("name") or "深山阻隔带"
+                名们.add(名)
+        if len(名们) > 1 and "深山阻隔带" in 名们:
+            名们.discard("深山阻隔带")
+        return sorted(名们)
 
     def _加载山川河网(self, terrain, 投影函数):
         if not terrain:
@@ -374,8 +427,44 @@ class 共边地图图层:
             "门禁通过": bool(self.清单.get("gates_passed")),
         }
 
+    def 县详情(self, entity_id):
+        """返回指定县的完整地名志结构字典（含古今地望、相邻县、周边阻隔山脉与全部史料注记）。"""
+        item = self.县们.get(entity_id)
+        if item is None:
+            return None
+        note = self.注记.get(entity_id, {})
+        治所 = self.治所映射.get(entity_id) or {}
+        等级 = note.get("evidence_grade", item.get("evidence_grade", "?"))
+        等级释义表 = {
+            "A": "A · 实考核心（有明确原典或考古实证支撑）",
+            "B": "B · 连续性推定（基于前后史志沿革推定 208-09 延续，非当月实证）",
+            "C": "C · 地理推演（基于核验锚点与地形水系成本推演边界）",
+            "D": "D · 游戏占位（深山/低密度合围走廊，暂代归属待后续考据补县）",
+        }
+        原子数 = int(note.get("atom_count", item.get("atom_count", 0)))
+        return {
+            "entity_id": entity_id,
+            "县": note.get("name", item.get("name", entity_id)),
+            "繁体": note.get("traditional_name", ""),
+            "郡": note.get("commandery_name", ""),
+            "州": note.get("province_name", ""),
+            "等级": 等级,
+            "等级说明": 等级释义表.get(等级, str(等级)),
+            "今地": 治所.get("modern_place") or ("低密度山区占位（待后续考据补县）" if 等级 == "D" else "—"),
+            "经度": 治所.get("lon"),
+            "纬度": 治所.get("lat"),
+            "标注点": item["标注点"],
+            "外包框": item["外包框"],
+            "原子数": 原子数,
+            "约面积km2": int(round(原子数 * 256.0)),
+            "邻县": list(self.邻县映射.get(entity_id, [])),
+            "周边阻隔": self._附近阻隔山脉(item),
+            "史料": list(note.get("claims", [])),
+            "切面": self.清单.get("scenario_date", "208-09"),
+        }
+
     def 命中县(self, 世界x, 世界y):
-        """根据世界坐标快速命中所在县，返回详情字典或 None。"""
+        """根据世界坐标快速命中所在县，返回简要字典或 None。"""
         for cid, item in self.县们.items():
             bx0, by0, bx1, by1 = item["外包框"]
             if not (bx0 <= 世界x <= bx1 and by0 <= 世界y <= by1):
@@ -387,17 +476,41 @@ class 共边地图图层:
                         次数 += 1
             if 次数 % 2 == 1:
                 note = self.注记.get(cid, {})
+                治所 = self.治所映射.get(cid) or {}
                 return {
                     "entity_id": cid,
                     "县": note.get("name", item.get("name", cid)),
                     "繁体": note.get("traditional_name", ""),
                     "郡": note.get("commandery_name", ""),
                     "州": note.get("province_name", ""),
+                    "今地": 治所.get("modern_place", ""),
                     "等级": note.get("evidence_grade", item.get("evidence_grade", "?")),
                     "原子数": note.get("atom_count", item.get("atom_count", 0)),
                     "史料": note.get("claims", []),
                 }
         return None
+
+    def 绘制选中县(self, 画布, 选中县id):
+        """高亮描边当前选中的县域（白底描边 + 主题选中色双线，在任意州色上都清晰可辨）。"""
+        item = self.县们.get(选中县id)
+        if item is None:
+            return
+        缩放, 偏x, 偏y = 画布.缩放, 画布.偏移x, 画布.偏移y
+        底边 = 资产.地图颜色("城池描边")
+        亮边 = 资产.地图颜色("选中")
+        for r in item["世界环"]:
+            flat = []
+            for wx, wy in r:
+                flat.append(wx * 缩放 + 偏x)
+                flat.append(wy * 缩放 + 偏y)
+            画布.create_line(
+                flat, fill=底边, width=4.4,
+                tags=("地图", "共边疆域", "共边选中县"),
+            )
+            画布.create_line(
+                flat, fill=亮边, width=2.4,
+                tags=("地图", "共边疆域", "共边选中县"),
+            )
 
     @staticmethod
     def _视窗信息(画布):

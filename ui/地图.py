@@ -350,7 +350,7 @@ class 地图画布(tk.Canvas):
     骨架明细门槛 = 2                                            # 点位数 ≥ 此值才算"有属县依据"的郡
 
     def __init__(self, 父窗口, 数据, 城池回调=None, 骨架数据=None, 考证数据=None,
-                 推定数据=None, 地形数据=None, 共边数据=None, **关键字):
+                 推定数据=None, 地形数据=None, 共边数据=None, 县域回调=None, **关键字):
         super().__init__(父窗口, background=配色["海"], highlightthickness=0,
                        cursor="fleur", **关键字)
         self.数据 = 数据
@@ -360,11 +360,13 @@ class 地图画布(tk.Canvas):
         self.地形 = 地形数据          # 地形推断边界（SRTM/ETOPO1 + HydroRIVERS）
         self.共边 = 共边数据          # M0.5-D 十三州共享弧段运行期图层（主疆域）
         self.城池回调 = 城池回调
+        self.县域回调 = 县域回调
         self.缩放 = 1.0
         self.偏移x = 0.0
         self.偏移y = 0.0
         self.首次适应 = False
         self.选中城池 = None
+        self.选中县 = None
         self.悬停城池 = None
         self.悬停郡 = None
         self.悬停县 = None
@@ -432,7 +434,31 @@ class 地图画布(tk.Canvas):
         self.显示共边 = bool(显示) and (self.共边 is not None)
         if not self.显示共边:
             self.悬停县 = None
+            self.选中县 = None
         self.重绘()
+
+    def 设选中县(self, entity_id, 居中=False):
+        """选中并高亮指定县域；居中=True 时平滑移到视野中央并放大至可读档位。"""
+        if self.共边 is None or not entity_id or entity_id not in self.共边.县们:
+            self.选中县 = None
+            self.重绘()
+            return None
+        self.选中县 = entity_id
+        self.选中城池 = None
+        if 居中:
+            宽 = max(self.winfo_width(), 200)
+            高 = max(self.winfo_height(), 200)
+            wx, wy = self.共边.县们[entity_id]["标注点"]
+            if self.缩放 < 2.2:
+                self.缩放 = max(self.最小缩放, min(self.最大缩放, 2.4))
+            self.偏移x = 宽 * 0.5 - wx * self.缩放
+            self.偏移y = 高 * 0.5 - wy * self.缩放
+        self.重绘()
+        return self.共边.县详情(entity_id)
+
+    def 聚焦县(self, entity_id):
+        """选中并居中定位到指定县域，返回完整县详情字典。"""
+        return self.设选中县(entity_id, 居中=True)
 
     def 设共边考据视图(self, 显示):
         """切换十三州共边地图的「考据 / 置信度 A/B/C/D 视图」。"""
@@ -636,9 +662,25 @@ class 地图画布(tk.Canvas):
             城名 = self.命中城池(事件.x, 事件.y)
             if 城名 and self.城池回调 is not None:
                 self.选中城池 = 城名
+                self.选中县 = None
                 self.重绘()
                 self.城池回调(城名)
                 return
+            if self.显示共边 and self.共边 is not None:
+                命中 = self.命中县(事件.x, 事件.y)
+                if 命中 is not None:
+                    self.选中县 = 命中["entity_id"]
+                    self.选中城池 = None
+                    self.重绘()
+                    if self.县域回调 is not None:
+                        self.县域回调(self.共边.县详情(self.选中县))
+                    return
+                if self.选中县 is not None:
+                    self.选中县 = None
+                    self.重绘()
+                    if self.县域回调 is not None:
+                        self.县域回调(None)
+                    return
         self.重绘()                        # 拖完重绘一次，标签回到正确位置
 
     def 命中城池(self, 屏幕x, 屏幕y):
@@ -684,6 +726,8 @@ class 地图画布(tk.Canvas):
             self.共边.绘制水系(self)       # 同源 Copernicus DEM + WorldCover 三级河网
         else:
             self._画水系()                 # 旧模式：Natural Earth 河流与湖泊
+        if 用共边 and self.选中县:
+            self.共边.绘制选中县(self, self.选中县)
         if 用共边:
             self.共边.绘制标注(self, 考据视图=self.共边考据视图)  # 州/山脉/郡/县防重叠标注（在水系之上、城池之下）
         self._画城池()
@@ -832,14 +876,18 @@ class 地图画布(tk.Canvas):
             f"{条.get('县', '')}（{条.get('郡', '')} · {条.get('州', '')}）",
             f"置信度：{等级文} · 16km 原子 {条.get('原子数', 0)} 个 · 208-09 切面",
         ]
+        今地 = (条.get("今地") or "").strip()
+        if 今地:
+            行们.append(f"今地：{今地}")
         史料 = 条.get("史料") or []
         if 史料:
             首条 = 史料[0]
-            来源 = 首条.get("source_title") or 首条.get("source_id") or "史料记录"
-            摘录 = (首条.get("quote") or 首条.get("note") or "").strip()
-            if len(摘录) > 28:
-                摘录 = 摘录[:28] + "…"
-            行们.append(f"依据：{来源}" + (f"（{摘录}）" if 摘录 else ""))
+            摘录 = (首条.get("summary") or 首条.get("quote") or 首条.get("note") or "").strip()
+            if len(摘录) > 26:
+                摘录 = 摘录[:26] + "…"
+            if 摘录:
+                行们.append(f"注记：{摘录}")
+        行们.append("左键点击查看完整地名志与邻县通行")
         宽 = 360
         高 = 18 * len(行们) + 14
         画布宽 = max(self.winfo_width(), 宽 + 24)
@@ -1205,8 +1253,11 @@ class 地图画布(tk.Canvas):
                             fill=配色["标签次"], font=资产.字体("正文", 8),
                             tags="图例")
             偏移 += 15 + len(文字) * 12 + 16
+        操作提示 = ("滚轮缩放 · 拖动平移 · 点击城池行动 · 点击县域查地名志"
+                if (self.显示共边 and self.共边 is not None)
+                else "滚轮缩放 · 拖动平移 · 点击城池查看详情与行动")
         self.create_text(x1 + 10, y1 + 顶距 + 行高 + 4,
-                        text="滚轮缩放 · 拖动平移 · 点击城池查看详情与行动",
+                        text=操作提示,
                         anchor="nw", fill=配色["标签次"],
                         font=资产.字体("正文", 8), tags="图例")
         self.create_text(x1 + 宽 - 10, y1 + 顶距 + 3, text=f"缩放 {self.缩放:.2f}×",
