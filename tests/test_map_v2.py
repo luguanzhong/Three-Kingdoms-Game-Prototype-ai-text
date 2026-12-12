@@ -158,6 +158,33 @@ class 共边运行包校验(unittest.TestCase):
         沔阳详 = 图层.县详情("mianyang")
         self.assertTrue(any("阳平关" in s for s in 沔阳详["周边关隘"]))
 
+    def test_升级1平滑弧段与升级2地貌叠加哈希及商用许可(self):
+        import hashlib
+        目录 = 共边地图.默认目录路径()
+        图层, _ = 地图.载入共边地图(目录)
+        self.assertIsNotNone(图层)
+        统 = 图层.统计()
+        # 升级 1：571 条共享弧段全部拓扑保形平滑，零回退，哈希与 manifest 一致
+        self.assertEqual(统["平滑弧段数"], 统["弧段数"])
+        self.assertEqual(int(图层.平滑元.get("fallback_arc_count", -1)), 0)
+        sm_meta = 图层.清单.get("geometries_overview_smoothed") or {}
+        geom_path = os.path.join(目录, "geometries_overview.json")
+        with open(geom_path, "rb") as 文件:
+            self.assertEqual(hashlib.sha256(文件.read()).hexdigest(), sm_meta.get("sha256"))
+
+        # 升级 2：商用白名单透明山川地貌叠加层哈希与许可校验
+        self.assertTrue(统["含地貌叠加"])
+        ro_meta = 图层.清单.get("relief_overlay") or {}
+        self.assertEqual(ro_meta.get("file"), "relief_overlay.png")
+        png_path = os.path.join(目录, "relief_overlay.png")
+        self.assertTrue(os.path.isfile(png_path))
+        with open(png_path, "rb") as 文件:
+            actual_sha = hashlib.sha256(文件.read()).hexdigest()
+        self.assertEqual(actual_sha, ro_meta.get("sha256"))
+        self.assertEqual(actual_sha, (图层.地貌元 or {}).get("sha256"))
+        for lic in ro_meta.get("commercial_licenses") or []:
+            self.assertIn(lic, ("Public_Domain", "CC0_1_0", "CC_BY_4_0", "Copernicus_Open", "MIT"))
+
 
 class 共边画布渲染测试(unittest.TestCase):
 
@@ -339,6 +366,34 @@ class 共边画布渲染测试(unittest.TestCase):
         )
         self.assertIn("阳平关", 提示文)
         self.assertIn("金牛道", 提示文)
+
+    def test_立体山川地貌叠加默认渲染开关与三切视图兼容(self):
+        self.画布.适应全图()
+        self.根.update()
+        # 1. 默认开启，画布上应有且仅有 1 张共边地貌叠加位图
+        地貌项 = [x for x in self.画布.find_all() if "共边地貌" in self.画布.gettags(x)]
+        self.assertEqual(len(地貌项), 1)
+        self.assertEqual(self.画布.type(地貌项[0]), "image")
+        self.assertIsNotNone(self.画布._共边地貌图)
+
+        # 2. 在势力控制、考据视图与近景战场下均可稳定叠加
+        for 模式 in ("势力控制", "考据视图", "行政州郡"):
+            self.画布.设视图模式(模式)
+            self.根.update()
+            项 = [x for x in self.画布.find_all() if "共边地貌" in self.画布.gettags(x)]
+            self.assertEqual(len(项), 1, f"{模式} 视图应叠加立体山川地貌")
+        self.画布.居中战场()
+        self.根.update()
+        self.assertEqual(len([x for x in self.画布.find_all() if "共边地貌" in self.画布.gettags(x)]), 1)
+
+        # 3. 关闭山川地貌后应彻底清理位图且不影响其余共边图层
+        self.画布.设显示山川地貌(False)
+        self.根.update()
+        self.assertEqual([x for x in self.画布.find_all() if "共边地貌" in self.画布.gettags(x)], [])
+        self.assertGreater(len([x for x in self.画布.find_all() if "共边疆域" in self.画布.gettags(x)]), 10)
+        self.画布.设显示山川地貌(True)
+        self.根.update()
+        self.assertEqual(len([x for x in self.画布.find_all() if "共边地貌" in self.画布.gettags(x)]), 1)
 
 
 if __name__ == "__main__":

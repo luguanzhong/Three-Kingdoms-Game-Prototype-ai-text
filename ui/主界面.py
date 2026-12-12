@@ -281,9 +281,17 @@ class 主窗口(tk.Tk):
         self.关隘古道控件 = ttk.Checkbutton(主右, text="关隘古道", variable=self.关隘古道开关,
                                         command=self._切换关隘古道)
         self.关隘古道控件.pack(side="left", padx=(0, 8))
+        self.地貌叠加开关 = tk.BooleanVar(value=True)
+        self.地貌叠加控件 = ttk.Checkbutton(主右, text="山川地貌", variable=self.地貌叠加开关,
+                                        command=self._切换山川地貌)
+        self.地貌叠加控件.pack(side="left", padx=(0, 8))
         if self.共边数据 is None:
             self.视图模式控件.state(["disabled"])
             self.关隘古道控件.state(["disabled"])
+            self.地貌叠加控件.state(["disabled"])
+        elif not self.共边数据.含地貌叠加():
+            self.地貌叠加开关.set(False)
+            self.地貌叠加控件.state(["disabled"])
         self.底图开关 = tk.BooleanVar(value=False)
         ttk.Checkbutton(主右, text="官方底图", variable=self.底图开关,
                        command=self._切换底图).pack(side="left", padx=(0, 10))
@@ -819,6 +827,14 @@ class 主窗口(tk.Tk):
         self.图谱.设显示关隘古道(开)
         self._设状态(f"关隘古道层：{'显示（◆雄关 / ▽渡口 / 虚线古道水道）' if 开 else '隐藏'}")
 
+    def _切换山川地貌(self):
+        """开关商用安全立体山川阴影 + WorldCover 真实宽幅江湖地貌叠加层。"""
+        if self.图谱 is None:
+            return
+        开 = self.地貌叠加开关.get()
+        self.图谱.设显示山川地貌(开)
+        self._设状态(f"山川地貌层：{'开启（Copernicus DEM 立体山影 + WorldCover 宽幅江湖）' if 开 else '关闭（纯平涂行政底色）'}")
+
     def _切换底图(self):
         """开关官方底图。打开时画布缩放会吸附到整数档位（底图只能按 m/n 缩放）。"""
         if self.图谱 is None:
@@ -1132,7 +1148,8 @@ def 自检():
                            f"改为校验优雅降级：{图层.缺图说明()}")
                 窗口.图谱.设显示底图(True)
                 窗口.update()
-                图项 = [项 for 项 in 窗口.图谱.find_all() if 窗口.图谱.type(项) == "image"]
+                图项 = [项 for 项 in 窗口.图谱.find_all()
+                      if 窗口.图谱.type(项) == "image" and "官方底图" in 窗口.图谱.gettags(项)]
                 记("底图缺图时打开开关不崩、且不产生位图", not 图项)
                 记("底图缺图时状态栏说明原因", "缺图片文件" in 窗口.图谱.底图状态())
                 窗口.图谱.设显示底图(False)
@@ -1141,8 +1158,9 @@ def 自检():
                 缩放前 = 窗口.图谱.缩放
                 窗口.图谱.设显示底图(True)
                 窗口.update()
-                图项 = [项 for 项 in 窗口.图谱.find_all() if 窗口.图谱.type(项) == "image"]
-                记(f"打开底图后画布上有 {len(图项)} 张位图", len(图项) == 1)
+                图项 = [项 for 项 in 窗口.图谱.find_all()
+                      if 窗口.图谱.type(项) == "image" and "官方底图" in 窗口.图谱.gettags(项)]
+                记(f"打开底图后画布上有 {len(图项)} 张官方底图位图", len(图项) == 1)
                 倍率 = 图层.世界每像素() * 窗口.图谱.缩放
                 m, n, 精确 = 图层.吸附档位(倍率)
                 记(f"缩放已吸附到 {m}/{n} 档（精确 {精确:.6f}）", abs(精确 - 倍率) < 1e-9)
@@ -1150,8 +1168,9 @@ def 自检():
                    bool(图项) and 窗口.图谱.find_all()[0] == 图项[0])
                 窗口.图谱.设显示底图(False)
                 窗口.update()
-                记("关掉底图后画布上不再有位图",
-                   not [项 for 项 in 窗口.图谱.find_all() if 窗口.图谱.type(项) == "image"])
+                记("关掉底图后画布上不再有官方底图位图",
+                   not [项 for 项 in 窗口.图谱.find_all()
+                        if 窗口.图谱.type(项) == "image" and "官方底图" in 窗口.图谱.gettags(项)])
                 窗口.图谱.缩放 = 缩放前
                 窗口.图谱.重绘()
                 窗口.update()
@@ -1166,13 +1185,22 @@ def 自检():
               统["含山川河网"] and 统["阻隔原子数"] == 553 and 统["河段数"] > 500)
             记(f"势力控制与关隘古道已载入：{统['关隘数']} 雄关 / {统['渡口数']} 渡口 / {统['古道数']} 古道",
               统["含势力数据"] and 统["含关隘古道"] and 统["关隘数"] >= 10 and 统["古道数"] >= 8)
+            记(f"共边弧段平滑与立体山川地貌已就绪：平滑 {统['平滑弧段数']}/{统['弧段数']} 弧段 · 地貌叠加 {统['含地貌叠加']}",
+              统["平滑弧段数"] == 统["弧段数"] and 统["含地貌叠加"])
             共边项 = [x for x in 窗口.图谱.find_all() if "共边疆域" in 窗口.图谱.gettags(x)]
             阻隔项 = [x for x in 窗口.图谱.find_all() if "共边阻隔" in 窗口.图谱.gettags(x)]
+            地貌项 = [x for x in 窗口.图谱.find_all() if "共边地貌" in 窗口.图谱.gettags(x)]
             河网项 = [x for x in 窗口.图谱.find_all() if "共边水系" in 窗口.图谱.gettags(x)]
             关隘项 = [x for x in 窗口.图谱.find_all() if "共边关隘" in 窗口.图谱.gettags(x)]
             古道项 = [x for x in 窗口.图谱.find_all() if "共边古道" in 窗口.图谱.gettags(x)]
-            记(f"默认启动已渲染共边十三州主疆域（{len(共边项)} 图元，含阻隔 {len(阻隔项)} / 水系 {len(河网项)} / 关隘 {len(关隘项)} / 古道 {len(古道项)}）",
-              len(共边项) > 0 and len(阻隔项) > 0 and len(河网项) > 0 and len(关隘项) > 0 and len(古道项) > 0)
+            记(f"默认启动已渲染共边十三州主疆域（{len(共边项)} 图元，含阻隔 {len(阻隔项)} / 地貌 {len(地貌项)} / 水系 {len(河网项)} / 关隘 {len(关隘项)} / 古道 {len(古道项)}）",
+              len(共边项) > 0 and len(阻隔项) > 0 and len(地貌项) == 1 and len(河网项) > 0 and len(关隘项) > 0 and len(古道项) > 0)
+            窗口.图谱.设显示山川地貌(False)
+            窗口.update()
+            记("关闭山川地貌后画布不留地貌叠加位图",
+              not [x for x in 窗口.图谱.find_all() if "共边地貌" in 窗口.图谱.gettags(x)])
+            窗口.图谱.设显示山川地貌(True)
+            窗口.update()
             标注们 = list(窗口.图谱.共边标注矩形)
             标重叠 = 0
             for i in range(len(标注们)):

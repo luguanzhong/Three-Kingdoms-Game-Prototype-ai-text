@@ -1,0 +1,32 @@
+{
+  "schema_version": "relief_overlay_v1",
+  "file": "relief_overlay.png",
+  "sha256": "125d6813b2156d9a09e19d1320aa18a8a523986ecf5a052ecd2de1f5b3b462fa",
+  "size_bytes": 1020304,
+  "image_size": [
+    1560,
+    1200
+  ],
+  "world_origin": [
+    -440.0,
+    -240.0
+  ],
+  "world_per_px": 0.55,
+  "sources": [
+    {
+      "dataset": "Copernicus DEM GLO-30 (2km LCC)",
+      "license": "Copernicus_Open",
+      "usage": "多方向山体阴影与海拔立体渲染"
+    },
+    {
+      "dataset": "ESA WorldCover 2021 v200 (2km LCC)",
+      "license": "CC_BY_4_0",
+      "usage": "陆海掩膜与真实宽幅江湖常年水面渲染"
+    }
+  ],
+  "commercial_licenses": [
+    "Copernicus_Open",
+    "CC_BY_4_0"
+  ],
+  "disclaimer": "基于商用白名单现代高程与卫星水面渲染的半透明地貌叠加层（现代地理参照）；与游戏投影逐像素对齐。"
+}

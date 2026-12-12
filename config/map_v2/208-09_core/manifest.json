@@ -38,8 +38,8 @@
   "solver_version": "m05c_deterministic_dijkstra/1.0",
   "terrain_features": {
     "file": "terrain_features.json",
-    "sha256": "abd50a267f1ef8ba7a74d3c617ceaedfbda128b3d2bf2c62271134474642ea60",
-    "size_bytes": 108921,
+    "sha256": "da05bb91194aa89648d70e7eb7067d6c3c8424ce608113cf92841861623c1005",
+    "size_bytes": 118841,
     "stats": {
       "barrier_atom_count": 553,
       "barrier_polygon_count": 87,
@@ -73,6 +73,30 @@
     "size_bytes": 9567,
     "commercial_licenses": [
       "MIT"
+    ]
+  },
+  "geometries_overview_smoothed": {
+    "sha256": "338e3a9c34ba1d7bd2550b1de937a1eb631210a7c8879ff066ff6caccb6772eb",
+    "size_bytes": 114178,
+    "method": "endpoint_locked_chaikin_with_g1_validity_guard",
+    "default_iterations": 4,
+    "smoothed_arc_count": 571,
+    "fallback_arc_count": 0,
+    "total_arc_count": 571,
+    "total_vertices": 4879
+  },
+  "relief_overlay": {
+    "file": "relief_overlay.png",
+    "meta_file": "relief_meta.json",
+    "sha256": "125d6813b2156d9a09e19d1320aa18a8a523986ecf5a052ecd2de1f5b3b462fa",
+    "size_bytes": 1020304,
+    "image_size": [
+      1560,
+      1200
+    ],
+    "commercial_licenses": [
+      "Copernicus_Open",
+      "CC_BY_4_0"
     ]
   }
 }

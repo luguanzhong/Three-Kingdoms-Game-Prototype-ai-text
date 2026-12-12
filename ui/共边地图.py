@@ -14,7 +14,9 @@
 零第三方依赖，完全确定性，零随机。
 """
 import json
+import math
 import os
+import tkinter as tk
 
 import 资产  # noqa: E402  （同目录：配色与字体唯一入口）
 
@@ -164,6 +166,7 @@ def 载入(目录路径=None, 投影函数=None):
         terrain = _读可选json(目录, "terrain_features.json")
         factions = _读可选json(目录, "factions_control.json")
         strategic = _读可选json(目录, "strategic_network.json")
+        relief_meta = _读可选json(目录, "relief_meta.json")
     except (OSError, json.JSONDecodeError) as 异常:
         return None, [f"共边十三州运行包读取失败：{异常!r}"]
 
@@ -176,9 +179,16 @@ def 载入(目录路径=None, 投影函数=None):
         import 地图 as 地图模块
         投影函数 = 地图模块.投影
 
+    relief_path = None
+    if relief_meta and relief_meta.get("file"):
+        候选 = os.path.join(目录, relief_meta["file"])
+        if os.path.isfile(候选):
+            relief_path = 候选
+
     return 共边地图图层(
         manifest, geom, notes, logistics, 投影函数,
         terrain=terrain, factions=factions, strategic=strategic,
+        relief_meta=relief_meta, relief_path=relief_path,
     ), []
 
 
@@ -186,13 +196,22 @@ class 共边地图图层:
     """持有预投影后的 13 州 / 74 郡 / 195 县共享弧段、同源山川河网、势力控制与关隘古道。"""
 
     def __init__(self, manifest, geom, notes, logistics, 投影函数,
-                 terrain=None, factions=None, strategic=None):
+                 terrain=None, factions=None, strategic=None,
+                 relief_meta=None, relief_path=None):
         self.清单 = manifest
         self.注记 = notes
         self.交通 = logistics
         self.山川原始 = terrain
         self.势力配置 = factions
         self.关隘配置 = strategic
+        self.平滑元 = geom.get("smoothing") or {}
+        self.地貌元 = relief_meta
+        self.地貌路径 = relief_path if (relief_path and os.path.isfile(relief_path)) else None
+        self._地貌tk = None
+        self._地貌源图 = None
+        self._地貌半图 = None
+        self._地貌缓存键 = None
+        self._地貌缓存图 = None
         self.投影函数 = 投影函数
 
         q = geom["quantization"]
@@ -510,6 +529,9 @@ class 共边地图图层:
     def 含关隘古道(self):
         return bool(self.战略节点们 or self.古道们)
 
+    def 含地貌叠加(self):
+        return bool(self.地貌元 and self.地貌路径)
+
     def 统计(self):
         山川统 = (self.山川原始 or {}).get("stats") or {}
         关隘数 = sum(1 for n in self.战略节点们 if n.get("kind") == "pass")
@@ -519,6 +541,7 @@ class 共边地图图层:
             "郡数": len(self.郡们),
             "县数": len(self.县们),
             "弧段数": len(self.世界弧段),
+            "平滑弧段数": int(self.平滑元.get("smoothed_arc_count", 0)),
             "阻隔块数": len(self.阻隔们),
             "阻隔原子数": int(山川统.get("barrier_atom_count", 0)),
             "山峰数": len(self.山峰们),
@@ -529,6 +552,7 @@ class 共边地图图层:
             "含山川河网": self.含山川河网(),
             "含势力数据": self.含势力数据(),
             "含关隘古道": self.含关隘古道(),
+            "含地貌叠加": self.含地貌叠加(),
             "切面": self.清单.get("scenario_date", "208-09"),
             "门禁通过": bool(self.清单.get("gates_passed")),
         }
@@ -781,6 +805,115 @@ class 共边地图图层:
                     width=1.25 if 缩放 >= 1.5 else 1.0,
                     tags=("地图", "共边疆域", "共边山峰"),
                 )
+
+    def _确保地貌源图(self, 画布):
+        """惰性载入透明 RGBA 山川地貌叠加图并建立 1/2 降采样金字塔（纯标准库 Tk PhotoImage）。"""
+        if not self.含地貌叠加():
+            return False
+        if self._地貌源图 is not None and self._地貌tk is 画布.tk:
+            return True
+        try:
+            源 = tk.PhotoImage(master=画布, file=self.地貌路径)
+            半 = tk.PhotoImage(master=画布)
+            半.tk.call(半.name, "copy", 源.name, "-subsample", 2, 2)
+        except Exception:  # noqa: BLE001
+            self._地貌源图 = None
+            self._地貌半图 = None
+            self._地貌缓存图 = None
+            self._地貌缓存键 = None
+            return False
+        self._地貌tk = 画布.tk
+        self._地貌源图 = 源
+        self._地貌半图 = 半
+        self._地貌缓存键 = None
+        self._地貌缓存图 = None
+        return True
+
+    @staticmethod
+    def _选地貌档位(比率, 裁宽, 裁高):
+        """在显存与耗时上限内选择最贴近目标倍率的整数分数 m/n（先 zoom 再 subsample，零马赛克块）。"""
+        目标 = max(0.15, float(比率))
+        最佳 = (1, 1)
+        最佳误差 = float("inf")
+        for m in range(1, 7):
+            if m > 1 and (裁宽 * m > 3600 or 裁高 * m > 2800):
+                continue
+            n_est = max(1, min(8, int(round(m / 目标))))
+            for n in range(max(1, n_est - 1), min(8, n_est + 2)):
+                err = abs((m / n) - 目标) / 目标
+                if err < 最佳误差 - 1e-6 or (abs(err - 最佳误差) <= 1e-6 and m < 最佳[0]):
+                    最佳误差 = err
+                    最佳 = (m, n)
+        return 最佳
+
+    def 绘制地貌叠加(self, 画布):
+        """叠画商用白名单半透明山川立体阴影 + WorldCover 真实宽幅江湖（自动适配三切视图）。"""
+        if not self._确保地貌源图(画布):
+            return
+        宽 = max(画布.winfo_width(), 200)
+        高 = max(画布.winfo_height(), 200)
+        缩放, 偏x, 偏y = 画布.缩放, 画布.偏移x, 画布.偏移y
+        wx0, wy0 = 画布.屏幕到世界(0, 0)
+        wx1, wy1 = 画布.屏幕到世界(宽, 高)
+
+        ox, oy = float(self.地貌元["world_origin"][0]), float(self.地貌元["world_origin"][1])
+        s = float(self.地貌元["world_per_px"])
+
+        if s * 缩放 < 0.72 and self._地貌半图 is not None:
+            层级 = 1
+            源 = self._地貌半图
+            步 = s * 2.0
+        else:
+            层级 = 0
+            源 = self._地貌源图
+            步 = s
+        图宽, 图高 = 源.width(), 源.height()
+
+        余量 = 2
+        u0 = max(0, min(图宽, int(math.floor((wx0 - ox) / 步)) - 余量))
+        v0 = max(0, min(图高, int(math.floor((wy0 - oy) / 步)) - 余量))
+        u1 = max(0, min(图宽, int(math.ceil((wx1 - ox) / 步)) + 余量))
+        v1 = max(0, min(图高, int(math.ceil((wy1 - oy) / 步)) + 余量))
+        if u1 <= u0 or v1 <= v0:
+            return
+
+        m, n = self._选地貌档位(步 * 缩放, u1 - u0, v1 - v0)
+        键 = (层级, u0, v0, u1, v1, m, n)
+        if 键 != self._地貌缓存键 or self._地貌缓存图 is None:
+            if m == 1:
+                块 = tk.PhotoImage(master=画布)
+                if n > 1:
+                    块.tk.call(块.name, "copy", 源.name, "-from", u0, v0, u1, v1, "-subsample", n, n)
+                else:
+                    块.tk.call(块.name, "copy", 源.name, "-from", u0, v0, u1, v1)
+            else:
+                裁 = tk.PhotoImage(master=画布)
+                裁.tk.call(裁.name, "copy", 源.name, "-from", u0, v0, u1, v1)
+                放 = tk.PhotoImage(master=画布)
+                放.tk.call(放.name, "copy", 裁.name, "-zoom", m, m)
+                if n > 1:
+                    块 = tk.PhotoImage(master=画布)
+                    块.tk.call(块.name, "copy", 放.name, "-subsample", n, n)
+                else:
+                    块 = 放
+            self._地貌缓存键 = 键
+            self._地貌缓存图 = 块
+
+        if 层级 == 0:
+            cx_w = ox + 0.5 * (u0 + u1) * s
+            cy_w = oy + 0.5 * (v0 + v1) * s
+        else:
+            cx_w = ox + (u0 + u1 - 0.5) * s
+            cy_w = oy + (v0 + v1 - 0.5) * s
+
+        画布._共边地貌图 = self._地貌缓存图
+        画布.create_image(
+            cx_w * 缩放 + 偏x,
+            cy_w * 缩放 + 偏y,
+            image=self._地貌缓存图,
+            anchor="center",
+            tags=("地图", "共边疆域", "共边地貌"),
+        )
 
     def 绘制水系(self, 画布):
         """绘制与高程/县界 100% 同源对齐的三级自提取河网（视窗裁剪 + 缩放分级显隐）。"""

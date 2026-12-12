@@ -271,6 +271,8 @@ class 地图画布(tk.Canvas):
         self.视图模式 = "行政州郡"     # 三切视图：行政州郡 / 势力控制 / 考据视图
         self.共边考据视图 = False
         self.显示关隘古道 = True       # M2-A 历史关隘、渡口与古道通道（默认开启）
+        self.显示山川地貌 = True       # 升级 2：商用安全立体山川阴影 + WorldCover 真实宽幅江湖
+        self._共边地貌图 = None        # 留强引用防止 PhotoImage 被回收成空白
         # ── 官方底图（可选非边界底图，默认关闭：关闭时缩放与绘制不受影响）──
         self.显示底图 = False
         self.底图层 = None            # ui/底图.py 的 底图图层
@@ -315,6 +317,13 @@ class 地图画布(tk.Canvas):
         self.显示关隘古道 = bool(显示)
         if not self.显示关隘古道:
             self.悬停战略点 = None
+        self.重绘()
+
+    def 设显示山川地貌(self, 显示):
+        """开关商用安全立体山川阴影 + 真实宽幅江湖地貌叠加层。"""
+        self.显示山川地貌 = bool(显示)
+        if not self.显示山川地貌:
+            self._共边地貌图 = None
         self.重绘()
 
     def 设选中县(self, entity_id, 居中=False):
@@ -537,6 +546,8 @@ class 地图画布(tk.Canvas):
         用共边 = self.显示共边 and self.共边 is not None
         if 用共边:
             self._画共边地图()  # 宏观山脉阻隔带 + 唯一严格物理共边十三州主疆域
+            if self.显示山川地貌 and self.共边.含地貌叠加():
+                self.共边.绘制地貌叠加(self)  # 立体山川阴影 + WorldCover 真实宽幅江湖
         else:
             self._画州域()      # 仅在单元测试未传入共边数据时作为最小兜底
             self._画州名()
@@ -1023,8 +1034,9 @@ class 地图画布(tk.Canvas):
                             资产.地图颜色("古道")))
         if self.共边 and self.显示共边 and self.共边.含山川河网():
             统 = self.共边.统计()
-            行们.append((f"山川河网：宏观深山阻隔带（{统['阻隔原子数']} 原子不可设县）"
-                        f"+ 同源分级河网 {统['河段数']} 段（Copernicus DEM + WorldCover · 现代地理参照）",
+            地貌注 = " + 立体山影/真实江湖" if (self.显示山川地貌 and self.共边.含地貌叠加()) else ""
+            行们.append((f"山川河网：深山阻隔带（{统['阻隔原子数']} 原子）"
+                        f"+ 同源河网 {统['河段数']} 段{地貌注}（Copernicus DEM + WorldCover）",
                         资产.地图颜色("阻隔边")))
         elif self.数据 and (self.数据.get("水系") or []):
             河流 = len([t for t in self.数据["水系"] if t.get("类型") == "河流"])
