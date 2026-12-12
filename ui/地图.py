@@ -386,6 +386,7 @@ class 地图画布(tk.Canvas):
         self._底图图 = None           # 必须留引用，否则 PhotoImage 会被回收成空白
         self.局面 = {}
         self.标签矩形 = {}          # 城名 -> (x1, y1, x2, y2) 屏幕坐标，用于防重叠
+        self.共边标注矩形 = []      # [(类别, 文本, (x1, y1, x2, y2)), ...] 供测试校验零重叠
         self._拖动起点 = None
         self._拖动位移 = 0.0
         self.bind("<Configure>", self._尺寸变化)
@@ -663,8 +664,10 @@ class 地图画布(tk.Canvas):
                               fill=配色["海"], width=0, tags="背景")
         self._铺底图()          # 官方底图铺在最下层（默认关闭）
         self._画底图()
-        if self.显示共边 and self.共边 is not None:
-            self._画共边地图()  # M0.5-D 严格物理共边十三州主疆域（替代旧手绘州界）
+        self.共边标注矩形 = []
+        用共边 = self.显示共边 and self.共边 is not None
+        if 用共边:
+            self._画共边地图()  # M0.5-D/M1-A 宏观山脉阻隔带 + 严格物理共边十三州主疆域
         else:
             self._画州域()
             self._画州名()
@@ -673,10 +676,16 @@ class 地图画布(tk.Canvas):
         self._画推定()          # 推定层（1820 府界）—— 可选旧参照层
         self._画考证郡()        # 考证·郡界 —— 可选旧参照层
         self._画考证州()        # 考证·州界（**画在郡界之上**）
-        if not (self.显示共边 and self.共边 is not None):
+        if not 用共边:
             self._画海晕()      # 旧手绘州界有海面溢出，需海晕压边；共边地图已严格贴合海岸线
         self._画海岸线()        # 真实海岸线描在州域之上
-        self._画水系()          # 河流与湖泊：州域填充不透明，必须画在其上才看得见
+        if 用共边 and self.共边.含山川河网():
+            self._画水系(仅湖泊=True)      # 保留大湖面（洞庭/鄱阳/太湖等）
+            self.共边.绘制水系(self)       # 同源 Copernicus DEM + WorldCover 三级河网
+        else:
+            self._画水系()                 # 旧模式：Natural Earth 河流与湖泊
+        if 用共边:
+            self.共边.绘制标注(self, 考据视图=self.共边考据视图)  # 州/山脉/郡/县防重叠标注（在水系之上、城池之下）
         self._画城池()
         self._画图例()
         self._画郡提示()
@@ -1019,15 +1028,10 @@ class 地图画布(tk.Canvas):
                 self.create_line(self._点列表到屏幕(段), fill=配色["轮廓"],
                                  width=1.4, tags=("地图", "海岸线"))
 
-    def _画水系(self):
+    def _画水系(self, 仅湖泊=False):
         """河流与湖泊（Natural Earth 公有领域数据）。
 
-        为什么必须画这一层：光有轮廓只能认出**沿海**特征（山东半岛、辽东半岛、长江口）；
-        内陆的**四川盆地、长江中下游、华北平原、关中平原**要靠河流才认得出来 ——
-        长江穿四川盆地、渭河贯关中、黄河下游走华北平原、长江中下游串起洞庭与鄱阳。
-        所以这一层不是装饰，是"能辨认地理特征"这条要求的实现手段。
-
-        画在州域填充**之上**：州域是整片不透明填色，画在下面会被完全盖住。
+        当共边地图自带同源河网时，本方法可按 `仅湖泊=True` 只绘制湖泊，河流交由同源河网分层绘制。
         """
         水系 = self.数据.get("水系") or []
         if not 水系:
@@ -1042,7 +1046,7 @@ class 地图画布(tk.Canvas):
                 if len(点列) >= 3:
                     self.create_polygon(self._点列表到屏幕(点列), fill=湖泊,
                                         outline=湖边, width=0.8, tags=("地图", "水系"))
-            else:
+            elif not 仅湖泊:
                 屏幕 = self._点列表到屏幕(点列)
                 主 = len(点列) >= 40                      # 长河画粗一点，短支流细一点
                 self.create_line(屏幕, fill=资产.地图颜色("水系主" if 主 else "水系"),
@@ -1242,7 +1246,12 @@ class 地图画布(tk.Canvas):
             行们.append((f"考证·郡界（CHGIS·实线）：{统['郡数']} 郡"
                         f"　—— 仅孙吴及江淮东部，无益州与曹魏腹地（留白＝无数据，非无主）",
                         资产.地图颜色("考证边")))
-        if self.数据 and (self.数据.get("水系") or []):
+        if self.共边 and self.显示共边 and self.共边.含山川河网():
+            统 = self.共边.统计()
+            行们.append((f"山川河网：宏观深山阻隔带（{统['阻隔原子数']} 原子不可设县）"
+                        f"+ 同源分级河网 {统['河段数']} 段（Copernicus DEM + WorldCover · 现代地理参照）",
+                        资产.地图颜色("阻隔边")))
+        elif self.数据 and (self.数据.get("水系") or []):
             河流 = len([t for t in self.数据["水系"] if t.get("类型") == "河流"])
             湖泊 = len([t for t in self.数据["水系"] if t.get("类型") == "湖泊"])
             行们.append((f"河流 {河流} 段 · 湖泊 {湖泊} 个（Natural Earth 公有领域）"

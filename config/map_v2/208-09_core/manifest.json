@@ -35,5 +35,28 @@
   "scenario_date": "208-09",
   "scenario_id": "208-09_core",
   "schema_version": "layer2_runtime_bundle/1.0",
-  "solver_version": "m05c_deterministic_dijkstra/1.0"
+  "solver_version": "m05c_deterministic_dijkstra/1.0",
+  "terrain_features": {
+    "file": "terrain_features.json",
+    "sha256": "abd50a267f1ef8ba7a74d3c617ceaedfbda128b3d2bf2c62271134474642ea60",
+    "size_bytes": 108921,
+    "stats": {
+      "barrier_atom_count": 553,
+      "barrier_polygon_count": 87,
+      "barrier_area_km2": 126024.9,
+      "peak_glyph_count": 127,
+      "river_line_count": 744,
+      "river_point_count": 5602,
+      "tier1_count": 394,
+      "tier2_count": 194,
+      "tier3_count": 156,
+      "tier1_km": 29374.8,
+      "tier2_km": 23289.5,
+      "tier3_km": 15768.6
+    },
+    "commercial_licenses": [
+      "Copernicus_Open",
+      "CC_BY_4_0"
+    ]
+  }
 }
