@@ -589,26 +589,39 @@ class 共边地图图层:
                 "说明": "目标县不存在",
             }
         当前季节 = 季节 or (局面 or {}).get("季节") or "秋季"
+        玩家势力 = (局面 or {}).get("玩家势力") or 己方势力 or "蜀汉"
         季系 = 季节行军系数.get(当前季节, 1.0)
         势力表 = self.计算势力归属(局面)
         已结盟 = bool((局面 or {}).get("已结盟"))
-        允许势力 = {己方势力, "东吴"} if (已结盟 and 己方势力 == "蜀汉") else {己方势力}
+        友军 = "蜀汉" if 玩家势力 == "东吴" else "东吴"
+        允许势力 = {玩家势力, 友军} if 已结盟 else {玩家势力}
 
-        # 收集己方后方补给枢纽（默认蜀汉五城 + 战局中新攻占的城池）
+        # 收集己方后方补给枢纽（按当前阵营固有城池 + 战局中新攻占的城池）
         枢纽列表 = []
         已加 = set()
-        锚点表 = 城锚点 or dict(_默认蜀汉补给枢纽)
-        基城们 = ("成都", "江陵", "阆中", "汉中", "永安")
-        for 城名 in 基城们:
-            cid = 锚点表.get(城名)
-            if cid and cid in self.县们 and 势力表.get(cid) == 己方势力 and cid not in 已加:
-                已加.add(cid)
-                枢纽列表.append((城名, cid))
+        锚点表 = dict(城锚点 or dict(_默认蜀汉补给枢纽))
+        分阵营默认枢纽 = {
+            "蜀汉": (("成都", "jz-adm-385e76e1a66fd9b3e7a0"), ("江陵", "jz-adm-289922721c7a4f769798"),
+                    ("阆中", "jz-adm-191c614fb9e94585ff48"), ("汉中", "baozhong"),
+                    ("永安", "jz-adm-57ae3153ae5295412b7e")),
+            "曹魏": (("洛阳", "jz-adm-26a379d0a0f049059ea0"), ("宛城", "jz-adm-13cc96c81b20a0eda865"),
+                    ("樊城", "jz-adm-0864cbf8cfe4b58348af"), ("襄阳", "jz-adm-2edde66df679829ad862"),
+                    ("上庸", "xicheng")),
+            "东吴": (("建业", "jz-adm-864e921a85cb9c92677e"), ("吴郡", "jz-adm-9a110206cea73621eb18"),
+                    ("会稽", "jz-adm-04b416461b7afbeb9dc8"), ("柴桑", "jz-adm-3addbe3850944247932b"),
+                    ("江夏", "jz-adm-359ceacf6e0692ffdb98"), ("竟陵", "jz-adm-495c10f4c703a4945bfb"),
+                    ("安陆", "jz-adm-993dac4ac68e6f77e5a5")),
+        }
+        for 城名, cid in 分阵营默认枢纽.get(玩家势力, 分阵营默认枢纽["蜀汉"]):
+            目标cid = 锚点表.get(城名) or cid
+            if 目标cid and 目标cid in self.县们 and 势力表.get(目标cid) == 玩家势力 and 目标cid not in 已加:
+                已加.add(目标cid)
+                枢纽列表.append((城名, 目标cid))
         for 城条 in (局面 or {}).get("敌方城池") or []:
-            if 城条.get("归属") == 己方势力:
+            if 城条.get("归属") == 玩家势力:
                 城名 = 城条.get("城池")
                 cid = 锚点表.get(城名)
-                if cid and cid in self.县们 and 势力表.get(cid) == 己方势力 and cid not in 已加:
+                if cid and cid in self.县们 and 势力表.get(cid) == 玩家势力 and cid not in 已加:
                     已加.add(cid)
                     枢纽列表.append((城名, cid))
 
@@ -738,6 +751,7 @@ class 共边地图图层:
             return {"可达": False, "原因": "起点或终点县域无效"}
 
         当前季节 = 季节 or (局面 or {}).get("季节") or "秋季"
+        己方势力 = (局面 or {}).get("玩家势力") or 己方势力 or "蜀汉"
         季系 = 季节行军系数.get(当前季节, 1.0)
         势力表 = self.计算势力归属(局面)
         已结盟 = bool((局面 or {}).get("已结盟"))
@@ -970,11 +984,19 @@ class 共边地图图层:
         return 结果
 
     def 计算势力归属(self, 局面=None):
-        """计算当前战局下 195 县的实时势力归属（随攻占敌方大城与 M4-A 前沿县部分占领自动变色）。"""
+        """计算当前战局下 195 县的实时势力归属（随攻占敌方大城与 M4-A/C 前沿县部分占领自动变色）。"""
         映射 = dict(self._基础势力)
         if not 映射 or not 局面 or not self.势力配置:
             return 映射
-        城县表 = self.势力配置.get("city_capture_counties") or {}
+        城县表 = {k: list(v) for k, v in (self.势力配置.get("city_capture_counties") or {}).items()}
+        for 城名, cid列表 in (
+            ("汉中", ["baozhong", "nanzheng", "chenggu"]),
+            ("江陵", ["jz-adm-289922721c7a4f769798", "jz-adm-adff5b39588f1120a917"]),
+            ("永安", ["jz-adm-57ae3153ae5295412b7e"]),
+            ("阆中", ["jz-adm-191c614fb9e94585ff48", "jz-adm-f23d4aa6abe8c92607c9"]),
+            ("成都", ["jz-adm-385e76e1a66fd9b3e7a0"]),
+        ):
+            城县表.setdefault(城名, cid列表)
         for 城条 in 局面.get("敌方城池") or []:
             城名 = 城条.get("城池")
             归属 = 城条.get("归属")

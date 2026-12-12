@@ -143,6 +143,8 @@ class 主窗口(tk.Tk):
         self.geometry("1280x900")
         self.minsize(1080, 740)
         self.会话 = 游戏接口.会话()
+        self.可用剧本们 = self.会话.可用剧本()
+        self.当前剧本标识 = "shuhan_208_09"
         self.自动演示中 = False
         self.地图数据, self.地图错误 = 地图.载入地图数据()
         # 商用安全、严格物理共边的十三州唯一主疆域运行包（旧四套冲突边界层已于 M1-C 退役归档）
@@ -205,7 +207,13 @@ class 主窗口(tk.Tk):
     def _建菜单(self):
         条 = tk.Menu(self)
         游戏 = tk.Menu(条, tearoff=0)
-        游戏.add_command(label="新开局", accelerator="Ctrl+N", command=lambda: self.新开局())
+        游戏.add_command(label="新开局（当前阵营）", accelerator="Ctrl+N", command=lambda: self.新开局())
+        切换剧本 = tk.Menu(游戏, tearoff=0)
+        for 剧本项 in self.可用剧本们:
+            标识 = 剧本项["剧本标识"]
+            标签 = f"{剧本项['玩家称谓']} · {剧本项['剧本名称']}"
+            切换剧本.add_command(label=标签, command=lambda 标识=标识: self.新开局(问确认=True, 剧本标识=标识))
+        游戏.add_cascade(label="切换阵营剧本", menu=切换剧本)
         游戏.add_separator()
         读取 = tk.Menu(游戏, tearoff=0)
         保存 = tk.Menu(游戏, tearoff=0)
@@ -239,13 +247,32 @@ class 主窗口(tk.Tk):
         self.rowconfigure(1, weight=1)
         self.rowconfigure(2, weight=0)
 
-        # 顶部信息条
+        # 顶部信息条（含 M4-C 阵营剧本一键切换下拉）
         顶 = ttk.Frame(self, padding=(12, 8, 12, 4))
         顶.grid(row=0, column=0, columnspan=3, sticky="ew")
         self.顶部标签 = ttk.Label(顶, text="", style="标题.TLabel")
         self.顶部标签.pack(side="left")
+
         self.大事标签 = ttk.Label(顶, text="", style="次.TLabel")
         self.大事标签.pack(side="right")
+
+        阵营栏 = ttk.Frame(顶)
+        阵营栏.pack(side="right", padx=(0, 14))
+        ttk.Label(阵营栏, text="阵营剧本：", style="次.TLabel").pack(side="left", padx=(0, 4))
+        self._剧本选项映射 = {
+            f"{项['玩家称谓']} · {项['剧本名称'].split('·')[-1].strip()}": 项["剧本标识"]
+            for 项 in self.可用剧本们
+        }
+        self._剧本反向映射 = {v: k for k, v in self._剧本选项映射.items()}
+        默认剧本显名 = self._剧本反向映射.get(self.当前剧本标识, next(iter(self._剧本选项映射.keys()), "蜀汉 · 蜀汉突围"))
+        self.剧本选择变量 = tk.StringVar(value=默认剧本显名)
+        self.剧本选择控件 = ttk.Combobox(
+            阵营栏, textvariable=self.剧本选择变量,
+            values=list(self._剧本选项映射.keys()),
+            state="readonly", width=16,
+        )
+        self.剧本选择控件.pack(side="left")
+        self.剧本选择控件.bind("<<ComboboxSelected>>", self._选择阵营剧本)
 
         # 左：局势
         左 = ttk.Frame(self, padding=(12, 0, 6, 8))
@@ -901,6 +928,7 @@ class 主窗口(tk.Tk):
         框 = ttk.LabelFrame(父, text=" 局势 ", padding=(10, 6, 10, 8))
         框.pack(fill="x")
         self.局势标签 = {}
+        self.局势名标签 = {}
         行定义 = [
             ("回合", "回合"), ("日期", "日期"), ("季节", "季节"),
             ("蜀汉兵力", "蜀汉兵力"), ("有效兵力", "有效兵力"), ("精锐比例", "精锐比例"),
@@ -909,9 +937,11 @@ class 主窗口(tk.Tk):
             ("控制城池", "控制城池"), ("势力值比", "势力值比"),
         ]
         for 序号, (键, 标签) in enumerate(行定义):
-            ttk.Label(框, text=标签, style="次.TLabel").grid(row=序号, column=0, sticky="w", pady=1)
+            名签 = ttk.Label(框, text=标签, style="次.TLabel")
+            名签.grid(row=序号, column=0, sticky="w", pady=1)
             值 = ttk.Label(框, text="—", style="数值.TLabel")
             值.grid(row=序号, column=1, sticky="e", padx=(10, 0), pady=1)
+            self.局势名标签[键] = 名签
             self.局势标签[键] = 值
         框.columnconfigure(0, weight=1)
 
@@ -982,20 +1012,37 @@ class 主窗口(tk.Tk):
         读取.pack(fill="x", pady=(6, 0))
 
     # ── 会话驱动 ──
-    def 新开局(self, 问确认=True):
+    def _选择阵营剧本(self, 事件=None):
+        显名 = self.剧本选择变量.get()
+        目标标识 = self._剧本选项映射.get(显名)
+        if not 目标标识 or 目标标识 == self.当前剧本标识:
+            return
+        原显名 = self._剧本反向映射.get(self.当前剧本标识, "")
+        if not messagebox.askyesno("切换阵营剧本", f"切换到「{显名}」并重新开局？当前未存档进度将丢失。"):
+            if 原显名:
+                self.剧本选择变量.set(原显名)
+            return
+        self.新开局(问确认=False, 剧本标识=目标标识)
+
+    def 新开局(self, 问确认=True, 剧本标识=None):
+        目标标识 = 剧本标识 or self.当前剧本标识
         if 问确认 and not messagebox.askyesno(
                 "新开局", "将放弃当前进度（未存档的部分会丢失），确定开始新的一局？"):
             return
         self.自动演示中 = False
         self._写战报("", 清空=True)          # 先清空，再让引擎把开局画面写进来
         try:
-            self.会话.新开局(输出回调=self._写战报, 询问回调=self._询问)
+            self.会话.新开局(输出回调=self._写战报, 询问回调=self._询问, 剧本标识=目标标识)
         except Exception as 异常:      # 引擎自身出错也要给出可读提示，而不是让界面崩掉
             messagebox.showerror("开局失败", f"引擎启动失败：{异常!r}")
             return
+        self.当前剧本标识 = self.会话.游戏.当前剧本.get("剧本标识", 目标标识)
+        if self.当前剧本标识 in self._剧本反向映射:
+            self.剧本选择变量.set(self._剧本反向映射[self.当前剧本标识])
         self.刷新槽位()
         self.刷新()
-        self._设状态("新开局就绪：每回合只能执行一件大事，先部署将领再考虑出兵。")
+        剧本名 = self.会话.游戏.当前剧本.get("剧本名称", "新开局")
+        self._设状态(f"已开启「{剧本名}」：每回合限一件大事，可部署将领、攻略前沿县、任命太守与颁布政令。")
 
     def 执行行动(self, 行动键):
         if self.自动演示中:
@@ -1094,13 +1141,33 @@ class 主窗口(tk.Tk):
             return
         蜀 = 局面["蜀汉"]
         吴 = 局面["东吴"]
+        玩家势力 = 局面.get("玩家势力", "蜀汉")
+        玩家称谓 = 局面.get("玩家称谓", "蜀汉")
+        主敌势力 = 局面.get("主敌势力", "曹魏")
+        第三方势力 = 局面.get("第三方势力", "东吴")
+        剧本短名 = 局面.get("剧本名称", "蜀汉突围").split("·")[-1].strip()
+        当前标识 = 局面.get("剧本标识", "shuhan_208_09")
+        self.当前剧本标识 = 当前标识
+        if 当前标识 in self._剧本反向映射 and self.剧本选择变量.get() != self._剧本反向映射[当前标识]:
+            self.剧本选择变量.set(self._剧本反向映射[当前标识])
+
         势力比 = 局面["蜀汉势力值"] / max(局面["曹魏势力值"], 1)
         self.顶部标签.configure(
-            text=f"第 {局面['回合']} / {局面['总回合']} 回合　·　{局面['日期']}　·　{局面['季节']}　"
+            text=f"【{剧本短名}】第 {局面['回合']} / {局面['总回合']} 回合　·　{局面['日期']}　·　{局面['季节']}　"
                  f"·　{局面['控制城池']} 城在握")
         self.大事标签.configure(
             text=("本回合大事：已执行（请结束本回合）" if 局面["大事已用"] else "本回合大事：可用"),
             foreground=(资产.颜色("强调") if 局面["大事已用"] else 资产.颜色("成功")))
+
+        动态名 = {
+            "蜀汉兵力": f"{玩家称谓}兵力",
+            "魏国压力": f"{'魏国' if 主敌势力 == '曹魏' else 主敌势力}压力",
+            "东吴好感": f"{第三方势力}好感",
+            "东吴观望": f"{第三方势力}观望",
+        }
+        for 键, 新名 in 动态名.items():
+            if 键 in self.局势名标签:
+                self.局势名标签[键].configure(text=新名)
 
         值 = {
             "回合": f"{局面['回合']} / {局面['总回合']}",
@@ -1126,16 +1193,19 @@ class 主窗口(tk.Tk):
         情报行 = [f"{名}：{'已有' if 有 else '无'}" for 名, 有 in 情报.items()]
         self.情报标签.configure(text="\n".join(情报行) if 情报行 else "—")
         盟 = []
-        盟.append("与东吴：已结盟" if 局面["已结盟"] else "与东吴：未结盟")
+        盟.append(f"与{第三方势力}：已结盟" if 局面["已结盟"] else f"与{第三方势力}：未结盟")
         围攻 = 局面["围攻"]
         盟.append(f"围攻中：{围攻['目标']}（还需 {围攻['剩余']} 回合）" if 围攻 else "围攻中：无")
         雄关们 = 局面.get("核心雄关") or []
         if 雄关们:
-            蜀关 = [g["名称"].split("·")[0] for g in 雄关们 if g["归属"] == "蜀汉"]
-            敌关 = [g["名称"].split("·")[0] for g in 雄关们 if g["归属"] != "蜀汉"]
-            盟.append(f"己控雄关：{'/'.join(蜀关) if 蜀关 else '无'}")
+            己关 = [g["名称"].split("·")[0] for g in 雄关们 if g["归属"] == 玩家势力]
+            敌关 = [g["名称"].split("·")[0] for g in 雄关们 if g["归属"] != 玩家势力]
+            盟.append(f"己控雄关：{'/'.join(己关) if 己关 else '无'}")
             盟.append(f"敌控雄关：{'/'.join(敌关) if 敌关 else '无'}")
         self.盟约标签.configure(text="\n".join(盟))
+
+        self.书.tab(self.魏城表.master, text=f"  {主敌势力}城池  ")
+        self.书.tab(self.蜀城表.master, text=f"  {玩家称谓}城池  ")
 
         self._填表(self.将领表, [
             (将["姓名"], 将["位置"], 将["任务"], 将["子任务"], 将["指令"], 将["状态"],
@@ -1145,7 +1215,7 @@ class 主窗口(tk.Tk):
         self._填表(self.魏城表, [
             (城["城池"], 城["归属"], f"{城['守军']:,}", f"{城['粮草']:,}", 城["守将"],
              (f"断粮{城['断粮剩余']}回·{城.get('补给状态', '—')}" if 城.get("断粮剩余", 0) > 0 else 城.get("补给状态", "—")),
-             "俘" if 城["归属"] == "蜀汉" else "")
+             "俘" if 城["归属"] == 玩家势力 else "")
             for 城 in 局面["敌方城池"]])
         self._填表(self.蜀城表, [(城["城池"], f"{城['兵力']:,}", 城["将领"], "")
                               for 城 in 局面["蜀汉城池"]])
@@ -1245,11 +1315,14 @@ class 主窗口(tk.Tk):
         if self.自动演示中:
             self._设状态("自动演示进行中；结束演示后再操作地图。")
             return
+        玩家势力 = 局面.get("玩家势力", "蜀汉")
+        主目标 = 局面.get("主目标城池", "洛阳")
         魏城 = next((项 for 项 in 局面["敌方城池"] if 项["城池"] == 城名), None)
         蜀城 = next((项 for 项 in 局面["蜀汉城池"] if 项["城池"] == 城名), None)
-        if 魏城 is None and 蜀城 is None:
+        是固有 = 城名 in (局面.get("固有城池") or ())
+        if 魏城 is None and 蜀城 is None and not 是固有:
             return
-        归属 = 魏城["归属"] if 魏城 is not None else "蜀汉"
+        归属 = 魏城["归属"] if 魏城 is not None else 玩家势力
         类型 = next((城.get("类型", "") for 城 in (self.地图数据 or {}).get("城池", [])
                    if 城["名"] == 城名), "")
         驻将们 = [将["姓名"] for 将 in 局面["将领们"]
@@ -1291,7 +1364,7 @@ class 主窗口(tk.Tk):
         阻挡 = ("本局已结束" if 局面["结局"]
               else ("本回合已用过大事，请先结束本回合" if 局面["大事已用"] else ""))
 
-        if 归属 == "蜀汉":
+        if 归属 == 玩家势力:
             if 驻将们:
                 姓 = 驻将们[0]
                 序 = self.会话.序号_可行动将领(姓)
@@ -1319,8 +1392,8 @@ class 主窗口(tk.Tk):
                 if 阻挡:
                     钮.configure(state="disabled")
             else:
-                原因 = ("北伐之路未通：需先夺取宛城或樊城以打通粮道"
-                      if 城名 == "洛阳" else "当前无法进攻该城")
+                原因 = (f"进军{主目标}之路未通：需先夺取前置粮道城池"
+                      if 城名 == 主目标 else "当前无法进攻该城")
                 ttk.Label(铜牌, text=f"✕ {原因}", style="次.TLabel",
                          wraplength=240, justify="left").pack(anchor="w")
             if 序劝降 is not None:
@@ -1692,6 +1765,25 @@ def 自检():
                 成都条 = next((x for x in (民后.get("治区列表") or []) if x["名称"] == "成都"), {})
                 记(f"M4-B 治国与民生：西城入治={有西城治区} · 成都太守={成都条.get('太守')} · 农桑={成都条.get('农桑')} · 税粮=+{成都条.get('每回合税粮', 0)}",
                   有西城治区 and 任成 and 政成 and 成都条.get("太守") == "诸葛亮" and 成都条.get("农桑", 0) > 78 and 成都条.get("每回合税粮", 0) > 0)
+                # —— M4-C 曹魏 / 孙吴独立可玩多阵营剧本自检 ——
+                剧本清单 = 局.可用剧本()
+                标识们 = {x["剧本标识"] for x in 剧本清单}
+                窗口.新开局(问确认=False, 剧本标识="caowei_208_09")
+                窗口.update()
+                魏局 = 局.局面()
+                魏前沿 = len(魏局.get("前沿县列表") or [])
+                魏成都关 = 局.游戏.计算大城实战参数("成都", 10000)["敌关阻扼"]
+                窗口.新开局(问确认=False, 剧本标识="sunwu_208_09")
+                窗口.update()
+                吴局 = 局.局面()
+                吴前沿 = len(吴局.get("前沿县列表") or [])
+                吴襄阳补 = 局.游戏.大城补给状态("襄阳")["状态"]
+                记(f"M4-C 三阵营剧本：共 {len(剧本清单)} 套 · 曹魏(主目标={魏局['主目标城池']}/前沿{魏前沿}县/成都阻扼={魏成都关}) · 孙吴(主目标={吴局['主目标城池']}/前沿{吴前沿}县/襄阳={吴襄阳补})",
+                  {"shuhan_208_09", "caowei_208_09", "sunwu_208_09"}.issubset(标识们)
+                  and 魏局["玩家势力"] == "曹魏" and 魏局["主目标城池"] == "成都" and 魏前沿 >= 5 and "阳平关" in 魏成都关
+                  and 吴局["玩家势力"] == "东吴" and 吴局["主目标城池"] == "洛阳" and 吴前沿 >= 8 and 吴襄阳补 == "前线可及")
+                窗口.新开局(问确认=False, 剧本标识="shuhan_208_09")
+                窗口.update()
         else:
             记("十三州共边地图运行包未载入：" + "；".join(窗口.共边问题[:1]), False)
 
