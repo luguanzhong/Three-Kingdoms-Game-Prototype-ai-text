@@ -369,6 +369,7 @@ class 主窗口(tk.Tk):
         self._建地名志页()
         self._建行军补给页()
         self._建民生页()
+        self._建事件页()
 
         # 右：行动 + 存档位
         右 = ttk.Frame(self, padding=(6, 0, 12, 8))
@@ -809,6 +810,132 @@ class 主窗口(tk.Tk):
         for 钮 in (self.兴农钮, self.安抚钮, self.减税钮):
             钮.configure(state=政令态)
 
+    def _建事件页(self):
+        """M5-A：历史事件链、民生抉择与《本局编年史》标签页。"""
+        self.事件页 = ttk.Frame(self.书, padding=(6, 4, 6, 4))
+        self.事件页.columnconfigure(0, weight=5)
+        self.事件页.columnconfigure(1, weight=5)
+        self.事件页.rowconfigure(1, weight=1)
+
+        左顶 = ttk.Frame(self.事件页)
+        左顶.grid(row=0, column=0, sticky="ew", padx=(0, 6), pady=(0, 3))
+        self.奏议标题签 = ttk.Label(左顶, text="待决奏议：当前无待决事项", style="提示.TLabel")
+        self.奏议标题签.pack(side="left")
+        self.奏议选择变量 = tk.StringVar(value="")
+        self._待决事件映射 = {}
+        self.奏议选择控件 = ttk.Combobox(
+            左顶, textvariable=self.奏议选择变量, values=[], state="readonly", width=18,
+        )
+        self.奏议选择控件.pack(side="right")
+        self.奏议选择控件.bind("<<ComboboxSelected>>", self._切换当前奏议)
+
+        左身 = ttk.Frame(self.事件页)
+        左身.grid(row=1, column=0, sticky="nsew", padx=(0, 6))
+        左身.columnconfigure(0, weight=1)
+        左身.rowconfigure(0, weight=1)
+        self.奏议正文 = tk.Text(
+            左身, wrap="word", font=资产.字体("正文", 资产.字号("小字", 9)),
+            bg=资产.颜色("面板底"), fg=资产.颜色("主字"),
+            relief="flat", padx=8, pady=4, height=4,
+        )
+        self.奏议正文.grid(row=0, column=0, sticky="nsew")
+        self.奏议正文.configure(state="disabled")
+        self.奏议选项框 = ttk.Frame(左身)
+        self.奏议选项框.grid(row=1, column=0, sticky="ew", pady=(4, 0))
+
+        右顶 = ttk.Frame(self.事件页)
+        右顶.grid(row=0, column=1, sticky="ew", pady=(0, 3))
+        ttk.Label(右顶, text="《本局编年史》", style="提示.TLabel").pack(side="left")
+        self.编年计数签 = ttk.Label(右顶, text="共 0 记", style="次.TLabel")
+        self.编年计数签.pack(side="right")
+
+        右身 = ttk.Frame(self.事件页)
+        右身.grid(row=1, column=1, sticky="nsew")
+        右身.columnconfigure(0, weight=1)
+        右身.rowconfigure(0, weight=1)
+        列 = ("日期", "类别", "纪事")
+        宽 = (88, 62, 260)
+        self.编年表 = ttk.Treeview(右身, columns=列, show="headings", height=6)
+        for 名, w in zip(列, 宽):
+            self.编年表.heading(名, text=名)
+            self.编年表.column(名, width=w, anchor=("w" if 名 == "纪事" else "center"), stretch=(名 == "纪事"))
+        self.编年表.tag_configure("偶", background=资产.颜色("行底斑马"))
+        self.编年表.grid(row=0, column=0, sticky="nsew")
+        滚 = ttk.Scrollbar(右身, orient="vertical", command=self.编年表.yview)
+        滚.grid(row=0, column=1, sticky="ns")
+        self.编年表.configure(yscrollcommand=滚.set)
+
+        self.书.add(self.事件页, text="  编年与奏议  ")
+
+    def _切换当前奏议(self, 事件=None):
+        局面 = self.会话.局面()
+        if 局面:
+            self._渲染当前奏议(局面)
+
+    def _点击裁决奏议(self, 事件id, 选项键):
+        if self.自动演示中:
+            return
+        成功, 说明 = self.会话.裁决事件(事件id, 选项键)
+        self.刷新()
+        self._设状态(说明 if 成功 else f"裁决未成：{说明}")
+
+    def _渲染当前奏议(self, 局面):
+        for 子 in self.奏议选项框.winfo_children():
+            子.destroy()
+        显名 = self.奏议选择变量.get()
+        当前 = self._待决事件映射.get(显名)
+        self.奏议正文.configure(state="normal")
+        self.奏议正文.delete("1.0", "end")
+        if 当前 is None:
+            self.奏议标题签.configure(text="待决奏议：当前无待决事项")
+            self.奏议正文.insert("end", "当前暂无待决奏议。推进回合、季节更替或攻克新附郡县时，将自动呈报新的历史节点与民生奏议。")
+            self.奏议正文.configure(state="disabled")
+            return
+        self.奏议标题签.configure(text=f"【{当前.get('类别', '奏议')}】{当前['标题']}")
+        self.奏议正文.insert("end", 当前.get("正文", ""))
+        self.奏议正文.configure(state="disabled")
+        可操作 = (not 局面.get("结局")) and (not self.自动演示中)
+        for 项 in 当前.get("选项") or []:
+            键 = 项["键"]
+            按钮文 = f"{键}. {项['标题']}  [{项.get('说明', '')}]"
+            钮 = ttk.Button(
+                self.奏议选项框,
+                text=按钮文,
+                command=lambda eid=当前["事件id"], k=键: self._点击裁决奏议(eid, k),
+                state=("normal" if 可操作 else "disabled"),
+            )
+            钮.pack(fill="x", pady=1)
+
+    def _刷新事件页(self, 局面):
+        事件包 = 局面.get("事件") or {}
+        待决表 = 事件包.get("待决列表") or []
+        编年史 = 事件包.get("编年史") or []
+        待决数 = len(待决表)
+        self.书.tab(self.事件页, text=(f"  编年与奏议({待决数})  " if 待决数 > 0 else "  编年与奏议  "))
+
+        原选 = self.奏议选择变量.get()
+        self._待决事件映射 = {f"[{e.get('类别', '奏议')}] {e['标题']}": e for e in 待决表}
+        名列表 = list(self._待决事件映射.keys())
+        self.奏议选择控件.configure(values=名列表)
+        if 原选 in self._待决事件映射:
+            self.奏议选择变量.set(原选)
+        elif 名列表:
+            self.奏议选择变量.set(名列表[0])
+        else:
+            self.奏议选择变量.set("")
+        self._渲染当前奏议(局面)
+
+        for 项 in self.编年表.get_children():
+            self.编年表.delete(项)
+        for 序, 条 in enumerate(reversed(编年史)):
+            文本 = f"{条.get('标题', '')}：{条.get('内容', '')}"
+            self.编年表.insert(
+                "", "end",
+                values=(条.get("日期", ""), 条.get("类别", ""), 文本),
+                tags=("偶",) if 序 % 2 == 1 else (),
+            )
+        self.编年计数签.configure(text=f"共 {len(编年史)} 记 · 待决 {待决数}")
+
     def _登记行军县选项(self, 详情):
         标签 = f"{详情['县']}（{详情.get('郡', '')}）"
         self._行军选项映射[标签] = 详情["entity_id"]
@@ -1220,6 +1347,7 @@ class 主窗口(tk.Tk):
         self._填表(self.蜀城表, [(城["城池"], f"{城['兵力']:,}", 城["将领"], "")
                               for 城 in 局面["蜀汉城池"]])
         self._刷新民生页(局面)
+        self._刷新事件页(局面)
 
         self.态势文本.configure(state="normal")
         self.态势文本.delete("1.0", "end")
@@ -1782,6 +1910,19 @@ def 自检():
                   {"shuhan_208_09", "caowei_208_09", "sunwu_208_09"}.issubset(标识们)
                   and 魏局["玩家势力"] == "曹魏" and 魏局["主目标城池"] == "成都" and 魏前沿 >= 5 and "阳平关" in 魏成都关
                   and 吴局["玩家势力"] == "东吴" and 吴局["主目标城池"] == "洛阳" and 吴前沿 >= 8 and 吴襄阳补 == "前线可及")
+                窗口.新开局(问确认=False, 剧本标识="shuhan_208_09")
+                窗口.update()
+                # —— M5-A 历史事件链、民生抉择与本局编年史自检 ——
+                事初 = 局.局面().get("事件") or {}
+                有秋汛 = any(e["事件id"] == "evt_common_refugee_autumn" for e in (事初.get("待决列表") or []))
+                粮前 = 局.游戏.蜀汉["粮草"]
+                决成, _ = 局.裁决事件("evt_common_refugee_autumn", "A")
+                窗口.刷新()
+                窗口.update()
+                事后 = 局.局面().get("事件") or {}
+                编年含秋汛 = any("秋汛流民潮" in x.get("标题", "") for x in (事后.get("编年史") or []))
+                记(f"M5-A 历史事件与民生抉择：开局待决秋汛={有秋汛} · 赈济裁决={决成} · 粮草 {粮前}→{局.游戏.蜀汉['粮草']} · 编年史入录={编年含秋汛}",
+                  有秋汛 and 决成 and 局.游戏.蜀汉["粮草"] == 粮前 - 10 and 编年含秋汛 and 事后.get("待决数量") == 0)
                 窗口.新开局(问确认=False, 剧本标识="shuhan_208_09")
                 窗口.update()
         else:

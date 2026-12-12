@@ -21,11 +21,11 @@ for 目录 in (仓库根目录, 源码目录):
 # 图形界面与引擎门面同样是生产代码，故一并纳入零随机与"仅标准库"检查
 生产模块 = ("src/project_info.py", "src/蜀汉突围.py", "src/config_loader.py",
         "src/scenario_loader.py", "src/engine_rules.py", "src/war_geography.py",
-        "src/governance.py", "src/save_manager.py", "src/游戏接口.py",
+        "src/governance.py", "src/events_engine.py", "src/save_manager.py", "src/游戏接口.py",
         "ui/主界面.py", "ui/地图.py", "ui/共边地图.py", "ui/资产.py")
 # 允许出现的本地模块名（非第三方）
 本地模块名 = ("project_info", "config_loader", "scenario_loader", "engine_rules",
-         "war_geography", "governance", "save_manager", "游戏接口", "主界面", "蜀汉突围", "共边地图")
+         "war_geography", "governance", "events_engine", "save_manager", "游戏接口", "主界面", "蜀汉突围", "共边地图")
 
 
 def 载入模块(文件名, 模块名):

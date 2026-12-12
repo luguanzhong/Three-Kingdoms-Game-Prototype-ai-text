@@ -222,6 +222,13 @@ def 采集状态(命名空间):
             "本回合已施政": bool(治国.get("本回合已施政", False)),
             "治区": {名: dict(条) for 名, 条 in (治国.get("治区") or {}).items() if isinstance(条, dict)},
         }
+    事件 = 命名空间.get("事件状态")
+    if isinstance(事件, dict):
+        结果["事件状态"] = {
+            "待决事件": list(事件.get("待决事件") or []),
+            "已触发": list(事件.get("已触发") or []),
+            "编年史": [dict(x) for x in (事件.get("编年史") or []) if isinstance(x, dict)],
+        }
     return 结果
 
 
@@ -288,6 +295,20 @@ def 应用状态(命名空间, 数据):
             命名空间["治国状态"].update(新治国)
         else:
             命名空间["治国状态"] = 新治国
+
+    # M5-A 历史事件与编年史状态：存档有则恢复，旧存档缺项则保持/默认兼容
+    源事件 = 数据.get("事件状态")
+    if isinstance(源事件, dict):
+        新事件 = {
+            "待决事件": list(源事件.get("待决事件") or []),
+            "已触发": list(源事件.get("已触发") or []),
+            "编年史": [dict(x) for x in (源事件.get("编年史") or []) if isinstance(x, dict)],
+        }
+        if isinstance(命名空间.get("事件状态"), dict):
+            命名空间["事件状态"].clear()
+            命名空间["事件状态"].update(新事件)
+        else:
+            命名空间["事件状态"] = 新事件
 
 
 # ═══════════════════════════════════════════════════════════════════════════
