@@ -55,6 +55,7 @@ def 默认疆域控制():
         "模式": "city_derived",
         "县级覆写": {},
         "部分占领": {},
+        "关隘状态": {},
     }
 
 
@@ -181,6 +182,7 @@ def 采集状态(命名空间):
         "模式": str(疆域.get("模式", "city_derived")),
         "县级覆写": dict(疆域.get("县级覆写") or {}),
         "部分占领": dict(疆域.get("部分占领") or {}),
+        "关隘状态": dict(疆域.get("关隘状态") or {}),
     } if isinstance(疆域, dict) else 默认疆域控制())
 
     多势 = 命名空间.get("多势力扩展")
@@ -402,7 +404,7 @@ def 校验存档(数据):
             if 扩展键 in 数据 and not isinstance(数据[扩展键], dict):
                 错误.append(f"{扩展键} 应为对象，实际 {类型名(数据[扩展键])}")
         if isinstance(数据.get("疆域控制"), dict):
-            for 字典键 in ("县级覆写", "部分占领"):
+            for 字典键 in ("县级覆写", "部分占领", "关隘状态"):
                 if 字典键 in 数据["疆域控制"] and not isinstance(数据["疆域控制"][字典键], dict):
                     错误.append(f"疆域控制.{字典键} 应为对象，实际 {类型名(数据['疆域控制'][字典键])}")
         if isinstance(数据.get("多势力扩展"), dict):
