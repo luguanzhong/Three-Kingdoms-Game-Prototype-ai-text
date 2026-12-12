@@ -66,6 +66,8 @@ def 主函数():
         # 引擎与门面是"按名字导入"的本地模块，显式声明避免静态分析漏掉
         "--hidden-import", "蜀汉突围",
         "--hidden-import", "config_loader",
+        "--hidden-import", "scenario_loader",
+        "--hidden-import", "engine_rules",
         "--hidden-import", "save_manager",
         "--hidden-import", "游戏接口",
         "--hidden-import", "共边地图",
