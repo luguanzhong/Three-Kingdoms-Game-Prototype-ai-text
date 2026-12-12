@@ -260,16 +260,16 @@ class 主窗口(tk.Tk):
         阵营栏.pack(side="right", padx=(0, 14))
         ttk.Label(阵营栏, text="阵营剧本：", style="次.TLabel").pack(side="left", padx=(0, 4))
         self._剧本选项映射 = {
-            f"{项['玩家称谓']} · {项['剧本名称'].split('·')[-1].strip()}": 项["剧本标识"]
+            f"{项['历史切面']} · {项['玩家称谓']}·{项['剧本名称'].split('·')[-1].strip()}": 项["剧本标识"]
             for 项 in self.可用剧本们
         }
         self._剧本反向映射 = {v: k for k, v in self._剧本选项映射.items()}
-        默认剧本显名 = self._剧本反向映射.get(self.当前剧本标识, next(iter(self._剧本选项映射.keys()), "蜀汉 · 蜀汉突围"))
+        默认剧本显名 = self._剧本反向映射.get(self.当前剧本标识, next(iter(self._剧本选项映射.keys()), "208-09 · 蜀汉·蜀汉突围"))
         self.剧本选择变量 = tk.StringVar(value=默认剧本显名)
         self.剧本选择控件 = ttk.Combobox(
             阵营栏, textvariable=self.剧本选择变量,
             values=list(self._剧本选项映射.keys()),
-            state="readonly", width=16,
+            state="readonly", width=22,
         )
         self.剧本选择控件.pack(side="left")
         self.剧本选择控件.bind("<<ComboboxSelected>>", self._选择阵营剧本)
@@ -375,6 +375,7 @@ class 主窗口(tk.Tk):
         self._建行军补给页()
         self._建民生页()
         self._建事件页()
+        self._建政治页()
         self._建走势页()
 
         # 右：行动 + 存档位
@@ -942,6 +943,114 @@ class 主窗口(tk.Tk):
             )
         self.编年计数签.configure(text=f"共 {len(编年史)} 记 · 待决 {待决数}")
 
+    def _建政治页(self):
+        """M5-C：人物功勋成长、论功晋爵与三派政治集团朝议标签页。"""
+        self.政治页 = ttk.Frame(self.书, padding=(6, 4, 6, 4))
+        self.政治页.columnconfigure(0, weight=1)
+        self.政治页.rowconfigure(1, weight=1)
+
+        顶条 = ttk.Frame(self.政治页)
+        顶条.grid(row=0, column=0, sticky="ew", pady=(0, 4))
+        self.政治概览签 = ttk.Label(顶条, text="朝议态势：—", style="次.TLabel")
+        self.政治概览签.pack(side="left")
+
+        右栏 = ttk.Frame(顶条)
+        右栏.pack(side="right")
+        self.晋统钮 = ttk.Button(右栏, text="晋爵·统御+1(-6粮)", width=15, command=lambda: self._点击晋爵("统御"))
+        self.晋统钮.pack(side="left", padx=(0, 4))
+        self.晋内钮 = ttk.Button(右栏, text="晋爵·内政+1(-6粮)", width=15, command=lambda: self._点击晋爵("内政"))
+        self.晋内钮.pack(side="left", padx=(0, 8))
+        self.朝议钮 = ttk.Button(右栏, text="朝议调和(-8粮)", width=13, command=self._点击朝议调和)
+        self.朝议钮.pack(side="left")
+
+        表框 = ttk.Frame(self.政治页)
+        表框.grid(row=1, column=0, sticky="nsew")
+        表框.rowconfigure(0, weight=1)
+        表框.columnconfigure(0, weight=1)
+        列 = ("将领", "派系", "品阶", "累计功勋", "可用功勋", "统御", "内政", "状态")
+        宽 = (66, 78, 72, 64, 72, 46, 46, 56)
+        self.政治表 = ttk.Treeview(表框, columns=列, show="headings", height=6)
+        for 名, w in zip(列, 宽):
+            self.政治表.heading(名, text=名)
+            self.政治表.column(名, width=w, anchor="center")
+        self.政治表.tag_configure("偶", background=资产.颜色("行底斑马"))
+        self.政治表.grid(row=0, column=0, sticky="nsew")
+        滚 = ttk.Scrollbar(表框, orient="vertical", command=self.政治表.yview)
+        滚.grid(row=0, column=1, sticky="ns")
+        self.政治表.configure(yscrollcommand=滚.set)
+
+        self.书.add(self.政治页, text="  朝议与人物  ")
+
+    def _当前选中人物名(self):
+        选中 = self.政治表.selection()
+        if 选中:
+            值 = self.政治表.item(选中[0], "values")
+            if 值:
+                return str(值[0])
+        全部 = self.政治表.get_children()
+        if 全部:
+            值 = self.政治表.item(全部[0], "values")
+            if 值:
+                return str(值[0])
+        return None
+
+    def _点击晋爵(self, 属性名):
+        if self.自动演示中:
+            return
+        姓名 = self._当前选中人物名()
+        if not 姓名:
+            self._设状态("请先在朝议与人物表中选择一位将领")
+            return
+        成功, 说明 = self.会话.晋爵将领(姓名, 属性名)
+        self.刷新()
+        self._设状态(说明 if 成功 else f"晋爵未成：{说明}")
+
+    def _点击朝议调和(self):
+        if self.自动演示中:
+            return
+        成功, 说明 = self.会话.朝议调和()
+        self.刷新()
+        self._设状态(说明 if 成功 else f"朝议未成：{说明}")
+
+    def _刷新政治页(self, 局面):
+        政治 = 局面.get("政治") or {}
+        向心 = 政治.get("派系向心") or {}
+        派系串 = " ｜ ".join(f"{k}:{v}" for k, v in 向心.items())
+        态势 = 政治.get("朝议态势", "—")
+        已议 = bool(政治.get("本回合已朝议"))
+        self.政治概览签.configure(
+            text=f"朝议【{态势}】 {派系串} · 调和：{'已行' if 已议 else '可用'}"
+        )
+
+        原选 = self._当前选中人物名()
+        for 项 in self.政治表.get_children():
+            self.政治表.delete(项)
+        新选行 = None
+        人物们 = 政治.get("人物列表") or []
+        for 序, 条 in enumerate(人物们):
+            余功文 = f"{条['可用功勋']}{'(可晋)' if 条['可晋爵'] else ''}"
+            行号 = self.政治表.insert(
+                "", "end",
+                values=(
+                    条["姓名"], 条["派系"], 条["品阶"], str(条["功勋"]),
+                    余功文, str(条["统御"]), str(条["内政"]), 条["状态"],
+                ),
+                tags=("偶",) if 序 % 2 == 1 else (),
+            )
+            if 条["姓名"] == 原选:
+                新选行 = 行号
+        if 新选行 is not None:
+            self.政治表.selection_set(新选行)
+        elif self.政治表.get_children():
+            self.政治表.selection_set(self.政治表.get_children()[0])
+
+        可操作 = (not 局面.get("结局")) and (not self.自动演示中)
+        self.朝议钮.configure(state=("normal" if (可操作 and not 已议) else "disabled"))
+        有可晋 = any(x.get("可晋爵") for x in 人物们)
+        晋态 = "normal" if (可操作 and 有可晋) else "disabled"
+        self.晋统钮.configure(state=晋态)
+        self.晋内钮.configure(state=晋态)
+
     def _建走势页(self):
         """M5-B：纯 Tk Canvas 国势走势折线图标签页（零第三方依赖、零写死配色）。"""
         self.走势页 = ttk.Frame(self.书, padding=(6, 4, 6, 4))
@@ -1466,6 +1575,7 @@ class 主窗口(tk.Tk):
                               for 城 in 局面["蜀汉城池"]])
         self._刷新民生页(局面)
         self._刷新事件页(局面)
+        self._刷新政治页(局面)
         self._刷新走势页(局面)
 
         self.态势文本.configure(state="normal")
@@ -2004,11 +2114,11 @@ def 自检():
                 宛参数 = 局.游戏.计算大城实战参数("宛城", 10000)
                 记(f"M4-A2 劫粮道断粮联动：宛城断粮 {宛参数['断粮剩余']} 回合 · 实战守军 {局.游戏.敌方城池['宛城']['守军']}→{宛参数['实战守军']}",
                   劫成 and 宛参数["断粮剩余"] == 2 and 宛参数["实战守军"] < 局.游戏.敌方城池["宛城"]["守军"])
-                # —— M4-A3 战区 6 座核心雄关与据关阻滞/敌关阻扼及 v0.4.0 版本自检 ——
+                # —— M4-A3 战区 6 座核心雄关与据关阻滞/敌关阻扼及版本号升级自检 ——
                 雄关 = 局.游戏.核心雄关状态()
                 洛关 = 局.游戏.计算大城实战参数("洛阳", 10000)
                 记(f"M4-A3 雄关实体化与版本升级：{局.游戏.游戏版本} · 6 座核心雄关 · 洛阳敌关阻扼={洛关['敌关阻扼']}",
-                  局.游戏.游戏版本 == "v0.4.0" and len(雄关) == 6 and "虎牢关" in 洛关["敌关阻扼"] and "函谷关" in 洛关["敌关阻扼"])
+                  局.游戏.游戏版本 == "v0.5.0" and len(雄关) == 6 and "虎牢关" in 洛关["敌关阻扼"] and "函谷关" in 洛关["敌关阻扼"])
                 # —— M4-B 治国与民生系统（太守任命、新占区归顺与施政）自检 ——
                 民前 = 局.局面().get("民生") or {}
                 有西城治区 = any(x["名称"] == "西城" for x in (民前.get("治区列表") or []))
@@ -2070,6 +2180,20 @@ def 自检():
                 折线项 = [x for x in 窗口.走势画布.find_all() if "走势折线" in 窗口.走势画布.gettags(x)]
                 记(f"M5-B 视觉与直觉化：前沿战线={len(战线项)}段(关后{len(战线关)}) · 孙吴动态标牌建业命中={建业命中} · 国势折线={len(折线项)}条",
                   len(战线项) > 0 and len(战线关) == 0 and 建业命中 == "建业" and len(折线项) >= 2)
+                # —— M5-C 人物功勋成长、政治集团与第二年代剧本（219-08 襄樊威震）自检 ——
+                窗口.新开局(问确认=False, 剧本标识="shuhan_219_08")
+                局.询问回调 = lambda 提示="": "0"
+                窗口.update()
+                襄局 = 局.局面()
+                有水淹 = any(e["事件id"] == "evt_219_xiangfan_flood" for e in (襄局.get("事件") or {}).get("待决列表", []))
+                调成, _ = 局.朝议调和()
+                局.游戏.politics.记录功勋(局.游戏.政治状态, "关羽", 20)
+                晋成, _ = 局.晋爵将领("关羽", "统御")
+                关统 = 局.游戏.按姓名查找("关羽")["统御"]
+                窗口.刷新()
+                窗口.update()
+                记(f"M5-C 人物政治与219年代：{襄局['日期']} · 水淹七军事件={有水淹} · 朝议={调成} · 关羽晋爵统御={关统} · 版本={局.游戏.游戏版本}",
+                  襄局["日期"] == "建安二十四年八月" and 有水淹 and 调成 and 晋成 and 关统 == 10 and 局.游戏.游戏版本 == "v0.5.0")
                 窗口.新开局(问确认=False, 剧本标识="shuhan_208_09")
                 局.询问回调 = lambda 提示="": "0"
                 窗口.update()
