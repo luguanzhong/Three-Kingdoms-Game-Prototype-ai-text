@@ -68,6 +68,7 @@ def 主函数():
         "--hidden-import", "config_loader",
         "--hidden-import", "scenario_loader",
         "--hidden-import", "engine_rules",
+        "--hidden-import", "war_geography",
         "--hidden-import", "save_manager",
         "--hidden-import", "游戏接口",
         "--hidden-import", "共边地图",

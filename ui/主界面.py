@@ -376,6 +376,9 @@ class 主窗口(tk.Tk):
         self.地名志标题.pack(side="left")
         右侧钮 = ttk.Frame(顶条)
         右侧钮.pack(side="right")
+        self.地名志攻略钮 = ttk.Button(右侧钮, text="偏师攻略此县", width=12,
+                                 command=self._地名志攻略当前县, state="disabled")
+        self.地名志攻略钮.pack(side="left", padx=(0, 4))
         self.地名志设起钮 = ttk.Button(右侧钮, text="设为行军起点", width=12,
                                  command=lambda: self._地名志设行军端点("起"), state="disabled")
         self.地名志设起钮.pack(side="left", padx=(0, 4))
@@ -433,6 +436,7 @@ class 主窗口(tk.Tk):
 
         if not 详情:
             self.地名志标题.configure(text="点击地图上任意县域，查看完整地名志、相邻县与史料注记")
+            self.地名志攻略钮.configure(state="disabled")
             self.地名志设起钮.configure(state="disabled")
             self.地名志设终钮.configure(state="disabled")
             self.地名志居中钮.configure(state="disabled")
@@ -449,6 +453,15 @@ class 主窗口(tk.Tk):
         繁体 = f"（繁：{详情['繁体']}）" if 详情.get("繁体") and 详情["繁体"] != 详情["县"] else ""
         标题 = f"{详情['县']}{繁体}　｜　{详情.get('郡', '—')} · {详情.get('州', '—')}　[{详情.get('切面', '208-09')} 切面]"
         self.地名志标题.configure(text=标题)
+        当前局 = self.会话.局面() if getattr(self, "会话", None) is not None and self.会话.游戏 is not None else {}
+        前沿ids = {项["entity_id"] for 项 in (当前局.get("前沿县列表") or [])}
+        可攻此县 = (
+            详情["entity_id"] in 前沿ids
+            and not 当前局.get("本回合已攻前沿县")
+            and not 当前局.get("结局")
+            and not self.自动演示中
+        )
+        self.地名志攻略钮.configure(state=("normal" if 可攻此县 else "disabled"))
         self.地名志设起钮.configure(state="normal")
         self.地名志设终钮.configure(state="normal")
         self.地名志居中钮.configure(state="normal")
@@ -528,6 +541,32 @@ class 主窗口(tk.Tk):
         if self.图谱 is not None:
             self.图谱.设选中县(None)
         self.县域被点击(None, 切页=False)
+
+    def _地名志攻略当前县(self):
+        """M4-A1：从「县域地名志」直接对当前选中的曹魏前沿县发起偏师攻略（完全经引擎结算）。"""
+        if not self.当前选中县 or self.自动演示中:
+            return
+        cid = self.当前选中县["entity_id"]
+        预览 = self.会话.预览前沿县攻略(cid)
+        if 预览 is None:
+            self._设状态("该县当前并非可攻略的曹魏前沿县")
+            return
+        目标 = 预览["目标"]
+        城注 = f"\n· 攻克后同时削弱「{目标['关联大城']}」守军与粮草！" if 目标.get("关联大城") else ""
+        if not 预览["可克"]:
+            messagebox.showinfo("偏师兵力不足", 预览["说明"])
+            return
+        确认 = messagebox.askyesno(
+            f"偏师攻略「{目标['县名']}」",
+            f"{预览['说明']}{城注}\n\n"
+            f"· 每回合限实施 1 次偏师攻略（不占大事名额），攻克后实时拓展版图与补给线。\n"
+            f"是否立即派 {预览['领将名']} 出征？",
+        )
+        if not 确认:
+            return
+        成功, 战报 = self.会话.执行前沿县攻略(cid, 预览["领将名"])
+        self.刷新()
+        self._设状态(战报 if 成功 else f"攻略未成：{战报}")
 
     def _邻县双击跳转(self, 事件=None):
         选中 = self.邻县表.selection()
@@ -1475,6 +1514,21 @@ def 自检():
             窗口.update()
             记("清除行军推演后画布不留路径图元",
               not [x for x in 窗口.图谱.find_all() if "共边行军预览" in 窗口.图谱.gettags(x)])
+            # —— M4-A1 偏师攻略前沿县（县级部分占领 + 地图实时联动）自检 ——
+            局前 = 局.局面()
+            前沿 = 局前.get("前沿县列表") or []
+            记(f"M4-A1 前沿县识别：{len(前沿)} 个共边敌控前沿县", len(前沿) >= 2)
+            西城 = next((x for x in 前沿 if x["entity_id"] == "xicheng"), None)
+            if 西城 is not None:
+                上庸旧守 = next(c["守军"] for c in 局前["敌方城池"] if c["城池"] == "上庸")
+                成功, 战报 = 局.执行前沿县攻略("xicheng")
+                窗口.刷新()
+                窗口.update()
+                局后 = 局.局面()
+                上庸新守 = next(c["守军"] for c in 局后["敌方城池"] if c["城池"] == "上庸")
+                地图归属 = 窗口.共边数据.计算势力归属(局后).get("xicheng")
+                记(f"M4-A1 偏师克复西城：上庸守军 {上庸旧守}→{上庸新守} · 地图势力={地图归属}",
+                  成功 and 局后["县级覆写"].get("xicheng") == "蜀汉" and 上庸新守 < 上庸旧守 and 地图归属 == "蜀汉")
         else:
             记("十三州共边地图运行包未载入：" + "；".join(窗口.共边问题[:1]), False)
 

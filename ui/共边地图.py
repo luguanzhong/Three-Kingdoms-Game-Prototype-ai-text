@@ -970,7 +970,7 @@ class 共边地图图层:
         return 结果
 
     def 计算势力归属(self, 局面=None):
-        """计算当前战局下 195 县的实时势力归属（随敌方城池被攻占自动变色）。"""
+        """计算当前战局下 195 县的实时势力归属（随攻占敌方大城与 M4-A 前沿县部分占领自动变色）。"""
         映射 = dict(self._基础势力)
         if not 映射 or not 局面 or not self.势力配置:
             return 映射
@@ -982,6 +982,9 @@ class 共边地图图层:
                 for cid in 城县表[城名]:
                     if cid in 映射:
                         映射[cid] = 归属
+        for cid, 归属 in (局面.get("县级覆写") or {}).items():
+            if cid in 映射 and isinstance(归属, str) and 归属:
+                映射[cid] = 归属
         return 映射
 
     def 势力统计(self, 局面=None):
