@@ -370,47 +370,17 @@ class 郡属县数据(unittest.TestCase):
         self.assertFalse(南郡名 & 襄阳名, "南郡与襄阳郡不应有同名属县")
 
 
-class 郡界骨架数据(unittest.TestCase):
-    """郡界骨架数据侧（无需图形环境）：结构、警告字段、点在多边形内。"""
+class 旧骨架退役与几何工具(unittest.TestCase):
+    """M1-C 新规矩：旧 Voronoi 郡界骨架已退役归档，射线法基础几何工具继续保真。"""
 
-    @classmethod
-    def setUpClass(cls):
-        cls.骨架, cls.错误 = 地图.载入郡界骨架()
-
-    def test_骨架数据可载入且无校验错误(self):
-        self.assertIsNotNone(self.骨架, f"骨架数据应可载入：{self.错误}")
-        self.assertEqual(self.错误, [], "骨架数据校验未通过：\n" + "\n".join(self.错误))
-
-    def test_必须自带非考据边界警告(self):
-        """这是安全阀：骨架若被当成考据边界用，整个地图的可信度就崩了。"""
-        self.assertTrue(self.骨架.get("警告"), "骨架数据必须显式声明它不是考据边界")
-        警告 = self.骨架["警告"]
-        self.assertIn("不是考据边界", 警告)
-        self.assertIn("泰森多边形", 警告)
-
-    def test_六郡有属县依据(self):
-        有依据 = [条["郡"] for 条 in self.骨架["郡"] if len(条.get("县") or []) >= 2]
-        for 郡 in ("南郡", "襄阳郡", "南阳郡", "汉中郡", "巴西郡", "巴东郡"):
-            self.assertIn(郡, 有依据, f"{郡} 应有属县依据（点位数 ≥ 2）")
-
-    def test_每郡字段齐备且引用古今对照(self):
-        for 条 in self.骨架["郡"]:
-            for 字段 in ("郡", "州", "格", "县", "治所", "治所今地", "整体置信度"):
-                self.assertIn(字段, 条, f"骨架条目缺少字段 {字段}")
-            self.assertTrue(条["格"], f"{条['郡']} 没有格子")
-            self.assertTrue(条["治所今地"], f"{条['郡']} 没有治所今地名")
-
-    def test_骨架引用的一致性(self):
-        """骨架里的县与治所必须与 config/郡属县.json、config/古今地名对照.json 对得上。"""
-        对照 = json.loads(夹具.读取源码("config/古今地名对照.json")) if False else None
-        with open(os.path.join(夹具.仓库根目录, "config", "古今地名对照.json"),
-                  encoding="utf-8") as 文件:
-            对照 = json.load(文件)
-        索引 = {条["郡"]: 条 for 条 in 对照["条目"]}
-        for 条 in self.骨架["郡"]:
-            self.assertIn(条["郡"], 索引, f"{条['郡']} 不在古今地名对照里")
-            self.assertEqual(条["治所今地"], 索引[条["郡"]]["治所今地"],
-                             f"{条['郡']} 的治所今地与对照表不一致（数据不同步？）")
+    def test_旧郡界骨架已移出config并归档(self):
+        旧路径 = os.path.join(夹具.仓库根目录, "config", "郡界骨架.json")
+        归档路径 = os.path.join(夹具.仓库根目录, "legacy", "retired_map_layers", "郡界骨架.json")
+        self.assertFalse(os.path.exists(旧路径), "config/郡界骨架.json 已退役，不得继续打进 exe")
+        self.assertTrue(os.path.isfile(归档路径), "退役骨架应保留在 legacy/retired_map_layers/")
+        self.assertFalse(hasattr(地图, "载入郡界骨架"))
+        self.assertFalse(hasattr(地图.地图画布, "设显示骨架"))
+        self.assertFalse(hasattr(地图.地图画布, "命中郡"))
 
     def test_点在多边形内_凸多边形(self):
         方 = [[0, 0], [10, 0], [10, 10], [0, 10]]
@@ -424,15 +394,9 @@ class 郡界骨架数据(unittest.TestCase):
         self.assertTrue(地图.点在多边形内((2, 2), 凹))
         self.assertFalse(地图.点在多边形内((7, 7), 凹), "凹口内的点不应判为在内")
 
-    def test_骨架数据缺失时只报错不崩(self):
-        数据, 错误 = 地图.载入郡界骨架(os.path.join(tempfile.gettempdir(), "没有这个.json"))
-        self.assertIsNone(数据)
-        self.assertTrue(错误)
-        self.assertIn("未找到", 错误[0])
 
-
-class 郡界骨架渲染(unittest.TestCase):
-    """郡界骨架在画布上的行为（需图形环境）：绘制、开关、悬停命中、提示框不越界。"""
+class 共边主边界提示与图例(unittest.TestCase):
+    """M1-C 唯一共边主边界的悬停提示与图例框边界保护（替代旧骨架渲染断言）。"""
 
     def setUp(self):
         try:
@@ -446,10 +410,10 @@ class 郡界骨架渲染(unittest.TestCase):
         self.根 = tkinter.Tk()
         self.根.geometry("1200x760")
         self.地图数据, _ = 地图.载入地图数据()
-        self.骨架, _ = 地图.载入郡界骨架()
+        self.共边, _ = 地图.载入共边地图()
         self.局 = 游戏接口.会话()
         self.局.新开局(输出回调=lambda 文本: None, 询问回调=lambda 提示: "0")
-        self.画布 = 地图.地图画布(self.根, self.地图数据, 骨架数据=self.骨架)
+        self.画布 = 地图.地图画布(self.根, self.地图数据, 共边数据=self.共边)
         self.画布.pack(fill="both", expand=True)
         self.根.update()
         self.画布.重绘(self.局.局面())
@@ -459,67 +423,32 @@ class 郡界骨架渲染(unittest.TestCase):
         if getattr(self, "根", None) is not None:
             self.根.destroy()
 
-    def _与骨架有关的项(self, 标签):
-        return [项 for 项 in self.画布.find_withtag(标签)]
-
-    def test_默认绘制有依据的郡且可整体关闭(self):
-        self.画布.设显示骨架(True)
-        self.根.update()
-        有骨架项 = self._与骨架有关的项("郡界")
-        self.assertTrue(有骨架项, "默认应绘制郡界骨架")
-        self.画布.设显示骨架(False)
-        self.根.update()
-        self.assertEqual(self._与骨架有关的项("郡界"), [], "关闭后不应再有郡界项")
-        self.画布.设显示骨架(True)
-
-    def test_默认不画仅有治所的粗骨架(self):
-        self.画布.设显示粗骨架(False)
-        self.根.update()
-        细 = len(self._与骨架有关的项("郡界"))
-        self.画布.设显示粗骨架(True)
-        self.根.update()
-        全部 = len(self._与骨架有关的项("郡界"))
-        self.assertGreater(全部, 细, "打开粗骨架后应有更多格子被绘制")
-
-    def test_悬停命中郡(self):
+    def test_悬停县提示内容完整且不越界(self):
         self.画布.居中战场()
         self.根.update()
-        命中数 = 0
-        for 条 in self.画布.骨架郡们(False):
-            治所 = next((县 for 县 in 条["县"] if 县.get("是治所")), 条["县"][0])
-            x, y = self.画布.世界到屏幕(*地图.投影(*治所["坐标"]))
-            命中 = self.画布.命中郡(x, y)
-            self.assertIsNotNone(命中, f"{条['郡']} 治所处应命中某个郡")
-            self.assertEqual(命中["郡"], 条["郡"], f"{条['郡']} 治所处命中了 {命中['郡']}")
-            命中数 += 1
-        self.assertGreaterEqual(命中数, 6, "至少应有 6 个郡参与命中抽检")
-
-    def test_悬停提示带骨架字样且不越界(self):
-        self.画布.居中战场()
+        x, y = self.画布.城池屏幕位置("江陵")
+        self.画布.悬停县 = self.画布.命中县(x, y)
+        self.画布._画县提示()
         self.根.update()
-        条 = self.画布.骨架郡们(False)[0]
-        治所 = next((县 for 县 in 条["县"] if 县.get("是治所")), 条["县"][0])
-        x, y = self.画布.世界到屏幕(*地图.投影(*治所["坐标"]))
-        self.画布.悬停郡 = self.画布.命中郡(x, y)
-        self.画布._画郡提示()
-        self.根.update()
-        提示项 = self._与骨架有关的项("郡提示")
-        self.assertTrue(提示项, "悬停后应画出提示框")
+        提示项 = list(self.画布.find_withtag("县提示"))
+        self.assertTrue(提示项, "悬停县域后应画出提示框")
         文本 = "".join(self.画布.itemcget(项, "text") for 项 in 提示项
                     if self.画布.type(项) == "text")
-        self.assertIn("骨架", 文本, "提示框必须写明这是骨架")
-        self.assertIn("非考据边界", 文本)
-        self.assertIn(条["郡"], 文本)
-        框 = self.画布.bbox("郡提示")
+        self.assertIn("江陵", 文本)
+        self.assertIn("208-09", 文本)
+        框 = self.画布.bbox("县提示")
+        self.assertGreaterEqual(框[0], 0, "提示框不得超出画布左边界")
         self.assertLessEqual(框[2], self.画布.winfo_width(), "提示框不得超出画布右边界")
         self.assertLessEqual(框[3], self.画布.winfo_height(), "提示框不得超出画布下边界")
 
-    def test_图例含骨架说明且框不越界(self):
+    def test_图例含共边地图说明且框不越界(self):
         self.画布.适应全图()
         self.根.update()
-        图例文本 = "".join(self.画布.itemcget(项, "text") for 项 in self._与骨架有关的项("图例")
+        图例文本 = "".join(self.画布.itemcget(项, "text") for 项 in self.画布.find_withtag("图例")
                      if self.画布.type(项) == "text")
-        self.assertIn("骨架", 图例文本, "图例必须说明郡界是骨架")
+        self.assertIn("十三州共边地图", 图例文本, "图例必须写明当前为十三州共边地图")
+        self.assertNotIn("CHGIS", 图例文本, "已退役 CHGIS 不得出现在图例中")
+        self.assertNotIn("郡界骨架", 图例文本, "已退役骨架不得出现在图例中")
         框 = self.画布.bbox("图例")
         self.assertLessEqual(框[2], self.画布.winfo_width(), "图例框不得超出画布右边界")
         self.assertLessEqual(框[3], self.画布.winfo_height(), "图例框不得超出画布下边界")

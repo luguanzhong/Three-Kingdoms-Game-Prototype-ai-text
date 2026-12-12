@@ -145,14 +145,7 @@ class 主窗口(tk.Tk):
         self.会话 = 游戏接口.会话()
         self.自动演示中 = False
         self.地图数据, self.地图错误 = 地图.载入地图数据()
-        self.骨架数据, self.骨架错误 = 地图.载入郡界骨架()
-        # CHGIS 考证边界（可选层）：与骨架并列，读不到就置灰，绝不影响其他功能
-        self.考证数据, self.考证问题 = 地图.载入chgis边界()
-        # 第三层：推定边界（1820 府界归三国郡）—— 明确是推定，与考证层分开
-        self.推定数据, self.推定问题 = 地图.载入推定边界()
-        # 地形推断边界（SRTM/ETOPO1 + HydroRIVERS）—— 与骨架、考证并列的独立层
-        self.地形数据, self.地形问题 = 地图.载入地形边界()
-        # M0.5-D 商用安全、严格共边的十三州运行包（默认主疆域）
+        # 商用安全、严格物理共边的十三州唯一主疆域运行包（旧四套冲突边界层已于 M1-C 退役归档）
         self.共边数据, self.共边问题 = 地图.载入共边地图()
         self.当前选中县 = None
         self.邻县行映射 = {}
@@ -268,75 +261,28 @@ class 主窗口(tk.Tk):
         工具 = ttk.Frame(中)
         工具.grid(row=0, column=0, sticky="ew", pady=(0, 4))
 
-        主工具 = ttk.Frame(工具)
-        主工具.pack(fill="x")
-        ttk.Label(主工具, text="战区地图", style="标题.TLabel").pack(side="left")
-        self.地图提示 = ttk.Label(主工具, text="", style="次.TLabel")
+        ttk.Label(工具, text="战区地图", style="标题.TLabel").pack(side="left")
+        self.地图提示 = ttk.Label(工具, text="", style="次.TLabel")
         self.地图提示.pack(side="left", padx=(10, 0))
 
-        # 主地图开关与视图动作排在第一行右侧；旧参照图层排在下方紧凑一行，避免窄屏拥挤
-        主右 = ttk.Frame(主工具)
+        # 单行清爽工具栏（依据 16 号规范 2-4：唯一严格共边主边界 + 可选考据视图开关 + 可选官方底图）
+        主右 = ttk.Frame(工具)
         主右.pack(side="right")
-        self.共边开关 = tk.BooleanVar(value=(self.共边数据 is not None))
         self.共边考据开关 = tk.BooleanVar(value=False)
-        self.共边控件 = ttk.Checkbutton(主右, text="十三州共边地图", variable=self.共边开关,
-                                      command=self._切换共边)
         self.共边考据控件 = ttk.Checkbutton(主右, text="考据视图(A/B/C/D)", variable=self.共边考据开关,
-                                        command=self._切换共边)
-        self.共边控件.pack(side="left", padx=(0, 6))
-        self.共边考据控件.pack(side="left", padx=(0, 12))
+                                        command=self._切换共边考据)
+        self.共边考据控件.pack(side="left", padx=(0, 10))
         if self.共边数据 is None:
-            self.共边控件.state(["disabled"])
             self.共边考据控件.state(["disabled"])
+        self.底图开关 = tk.BooleanVar(value=False)
+        ttk.Checkbutton(主右, text="官方底图", variable=self.底图开关,
+                       command=self._切换底图).pack(side="left", padx=(0, 12))
         # 地图动作按「先粗后细、先 − 后 ＋」的自然顺序排列
         for 文字, 命令 in (("居中战场", lambda: self._地图动作("居中战场")),
                         ("适应全图", lambda: self._地图动作("适应全图")),
                         ("缩小 －", lambda: self._地图缩放(1 / 1.3)),
                         ("放大 ＋", lambda: self._地图缩放(1.3))):
             ttk.Button(主右, text=文字, width=9, command=命令).pack(side="left", padx=2)
-
-        右侧 = ttk.Frame(工具)
-        右侧.pack(fill="x", pady=(2, 0))
-        ttk.Label(右侧, text="参照图层：", style="次.TLabel").pack(side="left", padx=(0, 4))
-        # 官方底图开关（默认关闭：关闭时缩放与绘制行为与以前完全一致）
-        self.底图开关 = tk.BooleanVar(value=False)
-        ttk.Checkbutton(右侧, text="官方底图", variable=self.底图开关,
-                       command=self._切换底图).pack(side="left", padx=(0, 8))
-        # 郡界骨架开关（当新版十三州共边地图可用时默认关闭，避免旧泰森虚线叠加干扰）
-        self.骨架开关 = tk.BooleanVar(value=(self.共边数据 is None))
-        self.粗骨架开关 = tk.BooleanVar(value=False)
-        ttk.Checkbutton(右侧, text="郡界骨架", variable=self.骨架开关,
-                       command=self._切换骨架).pack(side="left", padx=(0, 8))
-        ttk.Checkbutton(右侧, text="含仅治所（虚线·更不可信）", variable=self.粗骨架开关,
-                       command=self._切换骨架).pack(side="left", padx=(0, 12))
-        # 三个独立图层开关（州界 / 郡界 / 推定层）：
-        #   · 骨架＝几何推断（各州自色）· 考证＝CHGIS 数字化（统一青灰实线）· 推定＝1820 府界（赭色点划线）
-        #   · 州界与郡界是**两个独立图层**：郡界带填充，若把州界画在下面会被整层盖住，
-        #     所以同开时州界绘制在郡界之上（见 地图.py 的 _画考证州）。
-        self.考证州开关 = tk.BooleanVar(value=False)
-        self.考证郡开关 = tk.BooleanVar(value=False)
-        self.推定开关 = tk.BooleanVar(value=False)
-        self.考证州控件 = ttk.Checkbutton(右侧, text="考证州界", variable=self.考证州开关,
-                                      command=self._切换考证)
-        self.考证郡控件 = ttk.Checkbutton(右侧, text="考证郡界", variable=self.考证郡开关,
-                                      command=self._切换考证)
-        self.推定控件 = ttk.Checkbutton(右侧, text="推定边界(1820)", variable=self.推定开关,
-                                    command=self._切换推定)
-        self.地形开关 = tk.BooleanVar(value=False)
-        self.地形控件 = ttk.Checkbutton(右侧, text="地形推断边界", variable=self.地形开关,
-                                    command=self._切换地形)
-        for 控件 in (self.考证州控件, self.考证郡控件):
-            控件.pack(side="left", padx=(0, 6))
-        self.推定控件.pack(side="left", padx=(0, 6))
-        self.地形控件.pack(side="left", padx=(0, 6))
-        # 参考地图/ 不入库、也不进 exe —— 找不到是正常情况：各自独立置灰，互不影响
-        if self.考证数据 is None:
-            self.考证州控件.state(["disabled"])
-            self.考证郡控件.state(["disabled"])
-        if self.推定数据 is None:
-            self.推定控件.state(["disabled"])
-        if self.地形数据 is None:
-            self.地形控件.state(["disabled"])
 
         if self.地图数据 is None:
             框 = ttk.LabelFrame(中, text=" 战区地图 ", padding=10)
@@ -346,28 +292,11 @@ class 主窗口(tk.Tk):
                      style="次.TLabel", justify="left").pack(anchor="w")
         else:
             self.图谱 = 地图.地图画布(中, self.地图数据, 城池回调=self.城池被点击,
-                                骨架数据=self.骨架数据, 考证数据=self.考证数据,
-                                推定数据=self.推定数据, 地形数据=self.地形数据,
                                 共边数据=self.共边数据, 县域回调=self.县域被点击)
-            if self.共边数据 is not None:
-                self.图谱.显示骨架 = False
             self.图谱.grid(row=1, column=0, sticky="nsew")
-            if self.共边数据 is not None:
-                提示 = self.图谱.共边状态()
-            else:
-                有依据 = len(self.图谱.骨架郡们(False)) if self.骨架数据 else 0
-                提示 = f"郡界骨架：{有依据} 郡（有属县依据）· 悬停可看古今对照"
-                if self.骨架数据 is None:
-                    提示 = "（郡界骨架未载入；" + (self.骨架错误[0] if self.骨架错误 else "") + "）"
-            if self.考证数据 is None:
-                提示 += "　｜　考证边界不可用"
-            else:
-                统 = self.考证数据["统计"]
-                提示 += f"　｜　考证 {统['州数']} 州 {统['郡数']} 郡"
-            if self.推定数据 is not None:
-                提示 += f"　｜　推定 {self.推定数据['统计']['郡数']} 郡"
-            if self.地形数据 is not None:
-                提示 += f"　｜　地形推断 {self.地形数据['统计']['郡数']} 郡"
+            提示 = (self.图谱.共边状态()
+                  if self.共边数据 is not None
+                  else "十三州共边地图未载入：" + (self.共边问题[0] if self.共边问题 else "运行包缺失"))
             self.地图提示.configure(text=提示)
 
         self.书 = ttk.Notebook(中, height=176)
@@ -849,36 +778,18 @@ class 主窗口(tk.Tk):
             return
         {"适应全图": self.图谱.适应全图, "居中战场": self.图谱.居中战场}[名称]()
 
-    def _切换共边(self):
-        """开关 M0.5-D 十三州共享弧段主疆域与考据视图（A/B/C/D）。"""
+    def _切换共边考据(self):
+        """切换十三州唯一共边主疆域的「古典沙盘 / 考据视图（A/B/C/D）」。"""
         if self.图谱 is None:
             return
         if self.共边数据 is None:
-            self.共边开关.set(False)
             self.共边考据开关.set(False)
             self._设状态("十三州共边地图不可用：" + ("；".join(self.共边问题[:1]) or "运行包缺失"))
             return
-        if self.共边考据开关.get() and not self.共边开关.get():
-            self.共边开关.set(True)
-        self.图谱.显示共边 = self.共边开关.get()
-        self.图谱.共边考据视图 = self.共边考据开关.get()
-        if not self.图谱.显示共边:
-            self.图谱.悬停县 = None
-            self.图谱.选中县 = None
-            self._刷新地名志显示(None)
-        self.图谱.重绘()
+        self.图谱.设共边考据视图(self.共边考据开关.get())
         状态 = self.图谱.共边状态()
         self.地图提示.configure(text=状态)
         self._设状态(状态)
-
-    def _切换骨架(self):
-        if self.图谱 is None:
-            return
-        self.图谱.设显示骨架(self.骨架开关.get())
-        self.图谱.设显示粗骨架(self.粗骨架开关.get())
-        self._设状态(f"郡界骨架：{'显示' if self.骨架开关.get() else '隐藏'}"
-                  f"（{'含' if self.粗骨架开关.get() else '不含'}仅有治所的粗骨架）"
-                  f"；骨架为几何推断，非考据边界")
 
     def _切换底图(self):
         """开关官方底图。打开时画布缩放会吸附到整数档位（底图只能按 m/n 缩放）。"""
@@ -897,55 +808,6 @@ class 主窗口(tk.Tk):
         self._设状态(self.图谱.底图状态() + 额外)
         if self.图谱.底图问题:
             self._设状态(self.图谱.底图状态() + "；提示：" + self.图谱.底图问题[0])
-
-    def _切换考证(self):
-        """开关考证州界／郡界。两者独立；不可用时给出原因（不弹错、不崩）。"""
-        if self.图谱 is None:
-            return
-        if self.考证数据 is None:
-            self.考证州开关.set(False)
-            self.考证郡开关.set(False)
-            self.图谱.设显示考证州(False)
-            self.图谱.设显示考证郡(False)
-            if self.考证州开关.get() or self.考证郡开关.get():
-                self._设状态("考证边界不可用："
-                          + ("；".join(self.考证问题[:1]) or "参考地图/ 未提供"))
-            return
-        self.图谱.设显示考证州(self.考证州开关.get())
-        self.图谱.设显示考证郡(self.考证郡开关.get())
-        开着 = self.考证州开关.get() or self.考证郡开关.get()
-        self._设状态(self.图谱.考证状态()
-                  + ("　—— 留白处＝CHGIS 无数据，不是「无主」" if 开着 else ""))
-
-    def _切换地形(self):
-        """开关地形推断边界层。不可用时给出原因（不弹错、不崩）。"""
-        if self.图谱 is None:
-            return
-        if self.地形开关.get() and self.地形数据 is None:
-            self.地形开关.set(False)
-            self.图谱.设显示地形(False)
-            self._设状态("地形推断边界不可用："
-                      + ("；".join(self.地形问题[:1]) or "数据文件不存在"))
-            return
-        self.图谱.设显示地形(self.地形开关.get())
-        self._设状态(self.图谱.地形状态()
-                  if self.地形开关.get() else "地形推断边界：关闭")
-
-    def _切换推定(self):
-        """开关推定层（1820 府界归三国郡）。"""
-        if self.图谱 is None:
-            return
-        if self.推定开关.get() and self.推定数据 is None:
-            self.推定开关.set(False)
-            self.图谱.设显示推定(False)
-            self._设状态("推定边界不可用：" + ("；".join(self.推定问题[:1]) or "参考地图/ 未提供"))
-            return
-        self.图谱.设显示推定(self.推定开关.get())
-        if self.推定开关.get():
-            self._设状态(self.图谱.推定状态()
-                      + "　—— 名称与归属为最近邻推得、边界沿用 1820 走向，仅供参照")
-        else:
-            self._设状态("推定边界（1820府界）：关闭")
 
     def 城池被点击(self, 城名):
         """在地图上点了某座城：弹出详情，并可直接发起与该城相关的行动。
@@ -1216,28 +1078,12 @@ def 自检():
         if 台账错误:
             结果行.append("      · " + "；".join(台账错误[:3]))
 
-        # —— 郡界骨架：数据 / 渲染 / 悬停命中 ——
-        if 窗口.骨架数据 is None:
-            记("郡界骨架未载入：" + "；".join(窗口.骨架错误[:1]), False)
-        else:
-            有依据 = 窗口.图谱.骨架郡们(False)
-            粗的 = [条 for 条 in 窗口.图谱.骨架郡们(True) if 条 not in 有依据]
-            记(f"郡界骨架已载入：{窗口.骨架数据['郡数']} 郡，其中 {len(有依据)} 郡有属县依据"
-              f"、{len(粗的)} 郡仅有治所", len(有依据) >= 6)
-            记("骨架数据自带「非考据边界」警告字段", bool(窗口.骨架数据.get("警告")))
-            抽检 = [条 for 条 in 有依据 if 条["郡"] in ("南郡", "南阳郡", "汉中郡")]
-            命中合格 = True
-            for 条 in 抽检:
-                治所 = next((县 for 县 in 条["县"] if 县.get("是治所")), 条["县"][0])
-                x, y = 窗口.图谱.世界到屏幕(*地图.投影(*治所["坐标"]))
-                命中 = 窗口.图谱.命中郡(x, y)
-                if 命中 is None or 命中["郡"] != 条["郡"]:
-                    命中合格 = False
-                    结果行.append(f"      · {条['郡']}治所处命中到 "
-                              f"{'空' if 命中 is None else 命中['郡']}，应为 {条['郡']}")
-            记(f"悬停命中抽检（{len(抽检)} 郡治所处应命中自身）", 命中合格)
-            越界 = 窗口.图谱.命中郡(5, 5)
-            记("画布角落处不命中任何郡", 越界 is None)
+        # —— M1-C 退役合规守卫：旧四套冲突边界不再载入、不随包分发 ——
+        配置项 = os.listdir(配置目录) if os.path.isdir(配置目录) else []
+        记("旧四套冲突边界已从运行期退役（无旧考证 / 推定 / 骨架 / 旧地形推断边界）",
+           not hasattr(窗口, "考证数据") and not hasattr(窗口, "推定数据")
+           and not hasattr(窗口, "骨架数据") and not hasattr(窗口, "地形数据")
+           and not any(名.endswith(("骨架.json", "边界.json")) for 名 in 配置项))
 
         # —— 官方底图：配准可用 / 能画出来 / 在底层 / 关掉后干干净净 ——
         图层 = 窗口.图谱.载入底图() if 窗口.图谱 is not None else None
@@ -1282,29 +1128,7 @@ def 自检():
                 窗口.图谱.重绘()
                 窗口.update()
 
-        # —— 地形推断边界（SRTM/ETOPO1 高程 + HydroRIVERS 水系）——
-        # 这一层是"可选层"：数据随 config/ 打进包，缺了也要能照常玩。
-        if 窗口.图谱 is not None and 窗口.地形数据 is not None:
-            统 = 窗口.地形数据["统计"]
-            记(f"地形推断边界已载入：{统['郡数']} 郡 / {统['总点数']} 点"
-              f"（自交 {统['自交总数']} 处、待考据 {统['待考据郡数']} 郡）",
-              统["郡数"] >= 15 and 统["自交总数"] == 0)
-            记("地形推断边界自带「非考证」警告字段",
-              bool(窗口.地形数据.get("警告")))
-            窗口.图谱.设显示地形(True)
-            窗口.update()
-            项 = [x for x in 窗口.图谱.find_all() if "地形" in 窗口.图谱.gettags(x)]
-            记(f"打开地形推断层后画布上有 {len(项)} 个多边形（应为 {统['郡数']}）",
-              len(项) == 统["郡数"])
-            窗口.图谱.设显示地形(False)
-            窗口.update()
-            记("关掉地形推断层后不留元素",
-              not [x for x in 窗口.图谱.find_all() if "地形" in 窗口.图谱.gettags(x)])
-        else:
-            结果行.append("      · 地形推断边界数据未随包提供（可选层，不影响其余功能）")
-            记("地形推断层缺失时不影响其余功能", True)
-
-        # —— M0.5-D 十三州共享弧段主疆域（config/map_v2/208-09_core/）——
+        # —— 唯一严格共边十三州主疆域（config/map_v2/208-09_core/）——
         if 窗口.图谱 is not None and 窗口.共边数据 is not None:
             统 = 窗口.共边数据.统计()
             记(f"十三州共边地图已载入：{统['州数']} 州 / {统['郡数']} 郡 / {统['县数']} 县"

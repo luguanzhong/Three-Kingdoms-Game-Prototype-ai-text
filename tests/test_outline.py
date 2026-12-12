@@ -117,8 +117,7 @@ class 轮廓渲染(unittest.TestCase):
         self.根.geometry("1000x640")
         数据, 错误 = 地图.载入地图数据()
         self.assertIsNotNone(数据, f"地图数据应可载入：{错误}")
-        骨架, _ = 地图.载入郡界骨架()          # 骨架层用于验证"虚线语汇仍留给骨架"
-        self.画布 = 地图.地图画布(self.根, 数据, 骨架数据=骨架)
+        self.画布 = 地图.地图画布(self.根, 数据)
         self.画布.pack(fill="both", expand=True)
         self.画布.适应全图()
         self.根.update()
@@ -134,25 +133,20 @@ class 轮廓渲染(unittest.TestCase):
         水系 = self._项("水系")
         self.assertGreaterEqual(len(海岸), 10, "海岸线数据在，但画布上没有对应的元素")
         self.assertGreaterEqual(len(水系), 10, "水系数据在，但画布上没有对应的元素")
-        # 海岸线必须画在州域之上，否则会被不透明的州域填充盖住（这是踩过的坑）
+        # 海岸线必须画在陆域填充之上，否则会被不透明填充盖住（这是踩过的坑）
         全部 = self.画布.find_all()
         州域项 = [项 for 项 in 全部 if any(t.startswith("州_") for t in self.画布.gettags(项))]
         if 州域项:
             self.assertGreater(min(全部.index(项) for 项 in 海岸), max(全部.index(项) for 项 in 州域项),
                                "海岸线必须排在州域之后（即画在其上），否则会被盖住")
 
-    def test_轮廓是实线而骨架是虚线(self):
-        """轮廓已是真实数据，不再用"示意"语汇；虚线留给骨架层。"""
-        轮廓项 = [项 for 项 in self.画布.find_all()
-                if self.画布.type(项) == "polygon" and "地图" in self.画布.gettags(项)
-                and any(t.startswith("郡界") for t in self.画布.gettags(项)) is False]
-        self.assertTrue(轮廓项, "应画出了轮廓/州域多边形")
-        self.画布.设显示骨架(True)
-        self.画布.设显示粗骨架(True)
-        self.根.update()
-        骨架项 = self._项("郡界")
-        self.assertTrue(any(self.画布.itemcget(项, "dash") for 项 in 骨架项),
-                        "骨架层应当仍有虚线元素（示意语汇保留在骨架层）")
+    def test_轮廓是实线且不再绘制已退役虚线骨架(self):
+        """轮廓为真实公有领域数据（实线），旧泰森虚线骨架已于 M1-C 退役。"""
+        底图项 = self._项("无数据底")
+        self.assertTrue(底图项, "应画出了 Natural Earth 中国轮廓多边形")
+        for 项 in 底图项:
+            self.assertFalse(self.画布.itemcget(项, "dash"), "中国轮廓必须为实线而非虚线")
+        self.assertEqual(self._项("郡界"), [], "已退役旧郡界骨架不得再出现在画布上")
 
 
 if __name__ == "__main__":
