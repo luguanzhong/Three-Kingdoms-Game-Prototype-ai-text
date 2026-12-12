@@ -106,6 +106,58 @@ class 共边运行包校验(unittest.TestCase):
             反ids = {x["entity_id"] for x in 反详["邻县"]}
             self.assertIn("baozhong", 反ids)
 
+    def test_势力控制配置校验与攻城实时变色(self):
+        import hashlib
+        目录 = 共边地图.默认目录路径()
+        图层, _ = 地图.载入共边地图(目录)
+        self.assertIsNotNone(图层)
+        self.assertTrue(图层.含势力数据())
+        meta = 图层.清单.get("factions_control") or {}
+        fc_path = os.path.join(目录, "factions_control.json")
+        with open(fc_path, "rb") as 文件:
+            self.assertEqual(hashlib.sha256(文件.read()).hexdigest(), meta.get("sha256"))
+
+        初始 = 图层.计算势力归属()
+        self.assertEqual(len(初始), 195)
+        self.assertEqual(初始["baozhong"], "蜀汉")
+        self.assertEqual(初始["jz-adm-289922721c7a4f769798"], "蜀汉")  # 江陵
+        self.assertEqual(初始["jz-adm-2edde66df679829ad862"], "曹魏")  # 襄阳
+        self.assertEqual(初始["xicheng"], "曹魏")                      # 上庸·西城
+
+        # 模拟玩家攻占襄阳与上庸：仅对应县翻转为蜀汉，宛城仍属曹魏（部分占领）
+        模拟局面 = {
+            "敌方城池": [
+                {"城池": "襄阳", "归属": "蜀汉"},
+                {"城池": "上庸", "归属": "蜀汉"},
+                {"城池": "宛城", "归属": "曹魏"},
+            ]
+        }
+        战后 = 图层.计算势力归属(模拟局面)
+        self.assertEqual(战后["jz-adm-2edde66df679829ad862"], "蜀汉")
+        self.assertEqual(战后["xicheng"], "蜀汉")
+        self.assertEqual(战后["xi"], "蜀汉")
+        self.assertEqual(战后["jz-adm-13cc96c81b20a0eda865"], "曹魏")  # 宛
+        详 = 图层.县详情("jz-adm-2edde66df679829ad862", 局面=模拟局面)
+        self.assertEqual(详["势力"], "蜀汉")
+
+    def test_关隘渡口古道校验与周边关隘关联(self):
+        import hashlib
+        目录 = 共边地图.默认目录路径()
+        图层, _ = 地图.载入共边地图(目录)
+        self.assertIsNotNone(图层)
+        self.assertTrue(图层.含关隘古道())
+        meta = 图层.清单.get("strategic_network") or {}
+        sn_path = os.path.join(目录, "strategic_network.json")
+        with open(sn_path, "rb") as 文件:
+            self.assertEqual(hashlib.sha256(文件.read()).hexdigest(), meta.get("sha256"))
+        统 = 图层.统计()
+        self.assertGreaterEqual(统["关隘数"], 10)
+        self.assertGreaterEqual(统["渡口数"], 5)
+        self.assertGreaterEqual(统["古道数"], 8)
+        # 沔阳紧邻阳平关
+        沔阳详 = 图层.县详情("mianyang")
+        self.assertTrue(any("阳平关" in s for s in 沔阳详["周边关隘"]))
+
 
 class 共边画布渲染测试(unittest.TestCase):
 
@@ -248,6 +300,45 @@ class 共边画布渲染测试(unittest.TestCase):
         self.assertGreater(len([x for x in self.画布.find_all() if "共边选中县" in self.画布.gettags(x)]), 0)
         self.画布.设选中县(None)
         self.assertEqual([x for x in self.画布.find_all() if "共边选中县" in self.画布.gettags(x)], [])
+
+    def test_三切视图势力染色与关隘古道渲染及悬停(self):
+        self.画布.适应全图()
+        self.根.update()
+        # 1. 切换势力控制视图：四大势力均应渲染出县级多边形
+        self.画布.设视图模式("势力控制")
+        self.根.update()
+        for 势力 in ("蜀汉", "曹魏", "东吴", "群雄"):
+            项 = [x for x in self.画布.find_all() if f"势力_{势力}" in self.画布.gettags(x)]
+            self.assertGreater(len(项), 0, f"势力控制视图应渲染 {势力} 县域")
+        self.assertIn("势力控制", self.画布.共边状态())
+
+        # 2. 关隘古道默认渲染，关闭后清理干净
+        self.assertGreater(len([x for x in self.画布.find_all() if "共边关隘" in self.画布.gettags(x)]), 5)
+        self.assertGreater(len([x for x in self.画布.find_all() if "共边渡口" in self.画布.gettags(x)]), 3)
+        self.assertGreater(len([x for x in self.画布.find_all() if "共边古道" in self.画布.gettags(x)]), 5)
+        self.画布.设显示关隘古道(False)
+        self.根.update()
+        self.assertEqual([x for x in self.画布.find_all() if "共边关隘" in self.画布.gettags(x)], [])
+        self.assertEqual([x for x in self.画布.find_all() if "共边古道" in self.画布.gettags(x)], [])
+        self.画布.设显示关隘古道(True)
+        self.画布.居中战场()
+        self.根.update()
+
+        # 3. 命中战略关隘（阳平关：106.17, 33.14）并显示悬停说明卡
+        yx, yy = self.画布.世界到屏幕(*地图.投影(106.17, 33.14))
+        命中 = self.共边.命中战略点(yx, yy, self.画布)
+        self.assertIsNotNone(命中)
+        self.assertEqual(命中["name"], "阳平关")
+        self.画布.悬停战略点 = 命中
+        self.画布._画县提示()
+        self.根.update()
+        提示文 = "".join(
+            self.画布.itemcget(x, "text")
+            for x in self.画布.find_withtag("县提示")
+            if self.画布.type(x) == "text"
+        )
+        self.assertIn("阳平关", 提示文)
+        self.assertIn("金牛道", 提示文)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,88 @@
+{
+  "schema_version": "factions_control_v1",
+  "scenario_date": "208-09",
+  "license": "MIT",
+  "disclaimer": "第 1 方剧本势力初始控制数据（对应《九州经略》建安十三年九月蜀汉北伐原型格局）；随实时战局攻占敌方城池自动动态更新县级归属。",
+  "factions": {
+    "蜀汉": {
+      "label": "蜀汉",
+      "theme_source": "map",
+      "theme_key": "蜀汉",
+      "description": "据益州巴蜀、汉中西部及荆州江陵—荆南四郡，北出汉中、东窥襄樊。"
+    },
+    "曹魏": {
+      "label": "曹魏",
+      "theme_source": "map",
+      "theme_key": "曹魏",
+      "description": "控中原司豫冀兖徐青并幽腹地及南阳、襄樊、上庸防线，兵力雄厚。"
+    },
+    "东吴": {
+      "label": "东吴",
+      "theme_source": "ui",
+      "theme_key": "东吴",
+      "description": "据江东扬州江南及江夏要冲，凭长江天险观望中原与荆襄局势。"
+    },
+    "群雄": {
+      "label": "群雄割据",
+      "theme_source": "map",
+      "theme_key": "群雄",
+      "description": "关中凉州（马腾/韩遂等）、辽东（公孙氏）与交州（士燮）等外围割据势力。"
+    }
+  },
+  "province_defaults": {
+    "yizhou": "蜀汉",
+    "jz-adm-9d59b56d5cd3ad381c89": "蜀汉",
+    "jz-adm-16857396de44bacc5c1b": "曹魏",
+    "jz-adm-5c375384a1c66a3dbd8d": "曹魏",
+    "jz-adm-81bfc4243e05652235ae": "曹魏",
+    "jz-adm-551d702ee124b275a33e": "曹魏",
+    "jz-adm-f1ec4472db7e62f69234": "曹魏",
+    "jz-adm-723c9b404fb4ef1973cb": "曹魏",
+    "jz-adm-2cff3653242ae9d0cea0": "曹魏",
+    "jz-adm-21c41b60320b47e43556": "曹魏",
+    "jz-adm-d3bd1c27a9decb019314": "东吴",
+    "jz-adm-79cfaa3c1476f2b434f5": "群雄",
+    "jz-adm-06a8cc7727a421b8b366": "群雄"
+  },
+  "commandery_overrides": {
+    "jz-adm-5d6b20ea81105584d2c3": "曹魏",
+    "jz-adm-6775ad8685f42691cf06": "东吴",
+    "jz-adm-6945f16faa27dfbb3ca2": "曹魏",
+    "jz-adm-0ab0f15749842f25526c": "曹魏",
+    "jz-adm-8786e166d3b4d281f41b": "群雄",
+    "jz-adm-56677f196d3fe5996907": "群雄",
+    "jz-adm-3959b1945601f852ae15": "群雄",
+    "jz-adm-35ab5f19b8bb68b5839a": "群雄",
+    "jz-adm-dec303d3ca6e5024d283": "群雄"
+  },
+  "county_overrides": {
+    "jz-adm-2edde66df679829ad862": "曹魏",
+    "xicheng": "曹魏",
+    "xi": "曹魏"
+  },
+  "city_capture_counties": {
+    "襄阳": [
+      "jz-adm-2edde66df679829ad862"
+    ],
+    "樊城": [
+      "jz-adm-0864cbf8cfe4b58348af"
+    ],
+    "上庸": [
+      "xicheng",
+      "xi"
+    ],
+    "宛城": [
+      "jz-adm-13cc96c81b20a0eda865",
+      "jz-adm-e1d56a91de0e7a4dc57b",
+      "jz-adm-8300cf5eec8b07a18963",
+      "jz-adm-244535caed3a112a90bb"
+    ],
+    "洛阳": [
+      "jz-adm-2e13f84cfce2bf47f2a3",
+      "jz-adm-26a379d0a0f049059ea0",
+      "jz-adm-569a1964883d2734e6ba",
+      "jz-adm-e64416cacfbef2e644f2",
+      "jz-adm-937c9885d33758a096ab"
+    ]
+  }
+}

@@ -266,8 +266,11 @@ class 地图画布(tk.Canvas):
         self.选中县 = None
         self.悬停城池 = None
         self.悬停县 = None
+        self.悬停战略点 = None
         self.显示共边 = 共边数据 is not None
+        self.视图模式 = "行政州郡"     # 三切视图：行政州郡 / 势力控制 / 考据视图
         self.共边考据视图 = False
+        self.显示关隘古道 = True       # M2-A 历史关隘、渡口与古道通道（默认开启）
         # ── 官方底图（可选非边界底图，默认关闭：关闭时缩放与绘制不受影响）──
         self.显示底图 = False
         self.底图层 = None            # ui/底图.py 的 底图图层
@@ -295,7 +298,23 @@ class 地图画布(tk.Canvas):
         self.显示共边 = bool(显示) and (self.共边 is not None)
         if not self.显示共边:
             self.悬停县 = None
+            self.悬停战略点 = None
             self.选中县 = None
+        self.重绘()
+
+    def 设视图模式(self, 模式):
+        """切换三切视图模式：「行政州郡」「势力控制」「考据视图」。"""
+        if 模式 not in 共边地图.合法视图模式:
+            return
+        self.视图模式 = 模式
+        self.共边考据视图 = (模式 == "考据视图")
+        self.重绘()
+
+    def 设显示关隘古道(self, 显示):
+        """开关历史关隘、渡口与古道图层。"""
+        self.显示关隘古道 = bool(显示)
+        if not self.显示关隘古道:
+            self.悬停战略点 = None
         self.重绘()
 
     def 设选中县(self, entity_id, 居中=False):
@@ -315,23 +334,22 @@ class 地图画布(tk.Canvas):
             self.偏移x = 宽 * 0.5 - wx * self.缩放
             self.偏移y = 高 * 0.5 - wy * self.缩放
         self.重绘()
-        return self.共边.县详情(entity_id)
+        return self.共边.县详情(entity_id, 局面=self.局面)
 
     def 聚焦县(self, entity_id):
         """选中并居中定位到指定县域，返回完整县详情字典。"""
         return self.设选中县(entity_id, 居中=True)
 
     def 设共边考据视图(self, 显示):
-        """切换十三州共边地图的「考据 / 置信度 A/B/C/D 视图」。"""
-        self.共边考据视图 = bool(显示)
-        self.重绘()
+        """兼容旧开关：True 切至「考据视图」，False 切回「行政州郡」。"""
+        self.设视图模式("考据视图" if 显示 else "行政州郡")
 
     def 命中县(self, 屏幕x, 屏幕y):
         """返回屏幕点落在十三州共边地图的哪个县内（未命中或未载入返回 None）。"""
         if self.共边 is None:
             return None
         世界x, 世界y = self.屏幕到世界(屏幕x, 屏幕y)
-        return self.共边.命中县(世界x, 世界y)
+        return self.共边.命中县(世界x, 世界y, 局面=self.局面)
 
     def 共边状态(self):
         """状态栏与自检用的一句话。"""
@@ -340,8 +358,12 @@ class 地图画布(tk.Canvas):
         if not self.显示共边:
             return "十三州共边地图：关闭"
         统 = self.共边.统计()
-        模式 = "考据视图 A/B/C/D" if self.共边考据视图 else "古典沙盘"
-        return (f"十三州共边地图（{模式}）：{统['州数']} 州 / {统['郡数']} 郡 / {统['县数']} 县"
+        if self.视图模式 == "势力控制":
+            势 = self.共边.势力统计(self.局面)
+            return (f"十三州共边地图（势力控制）：蜀汉 {势['蜀汉']} 县 · 曹魏 {势['曹魏']} 县"
+                    f" · 东吴 {势['东吴']} 县 · 群雄 {势['群雄']} 县（实时联动战局）")
+        模式文 = "考据视图 A/B/C/D" if self.视图模式 == "考据视图" else "行政州郡"
+        return (f"十三州共边地图（{模式文}）：{统['州数']} 州 / {统['郡数']} 郡 / {统['县数']} 县"
                 f" · {统['切面']} 切面 · G1~G6 签章")
 
     def 屏幕到经纬(self, 屏幕x, 屏幕y):
@@ -349,11 +371,17 @@ class 地图画布(tk.Canvas):
         return 逆投影(*self.屏幕到世界(屏幕x, 屏幕y))
 
     def _鼠标移动(self, 事件):
-        """悬停：共边县域地名志提示；只重画提示层，避免整图重绘。"""
+        """悬停：优先命中关隘/渡口，其次共边县域地名志提示；只重画提示层，避免整图重绘。"""
+        新战略点 = None
+        if self.共边 is not None and self.显示共边 and self.显示关隘古道:
+            新战略点 = self.共边.命中战略点(事件.x, 事件.y, self)
         新县 = None
-        if self.共边 is not None and self.显示共边:
+        if 新战略点 is None and self.共边 is not None and self.显示共边:
             新县 = self.命中县(事件.x, 事件.y)
-        if (新县 or {}).get("entity_id") != (self.悬停县 or {}).get("entity_id"):
+        点变 = (新战略点 or {}).get("node_id") != (self.悬停战略点 or {}).get("node_id")
+        县变 = (新县 or {}).get("entity_id") != (self.悬停县 or {}).get("entity_id")
+        if 点变 or 县变:
+            self.悬停战略点 = 新战略点
             self.悬停县 = 新县
             self._画县提示()
 
@@ -472,7 +500,7 @@ class 地图画布(tk.Canvas):
                     self.选中城池 = None
                     self.重绘()
                     if self.县域回调 is not None:
-                        self.县域回调(self.共边.县详情(self.选中县))
+                        self.县域回调(self.共边.县详情(self.选中县, 局面=self.局面))
                     return
                 if self.选中县 is not None:
                     self.选中县 = None
@@ -519,10 +547,17 @@ class 地图画布(tk.Canvas):
             self.共边.绘制水系(self)       # 同源 Copernicus DEM + WorldCover 三级河网
         else:
             self._画水系()                 # 兜底模式：Natural Earth 河流与湖泊
+        if 用共边 and self.显示关隘古道 and self.共边.含关隘古道():
+            self.共边.绘制关隘古道(self)   # M2-A 历史古道、雄关与大津渡口
         if 用共边 and self.选中县:
             self.共边.绘制选中县(self, self.选中县)
         if 用共边:
-            self.共边.绘制标注(self, 考据视图=self.共边考据视图)  # 州/山脉/郡/县防重叠标注（在水系之上、城池之下）
+            self.共边.绘制标注(
+                self,
+                考据视图=self.共边考据视图,
+                视图模式=self.视图模式,
+                显示关隘古道=self.显示关隘古道,
+            )  # 州/关隘/山脉/古道/郡/县防重叠标注（在水系之上、城池之下）
         self._画城池()
         self._画图例()
         self._画县提示()
@@ -530,12 +565,34 @@ class 地图画布(tk.Canvas):
     def _画共边地图(self):
         if not self.显示共边 or self.共边 is None:
             return
-        self.共边.绘制(self, 考据视图=self.共边考据视图)
+        self.共边.绘制(self, 考据视图=self.共边考据视图, 视图模式=self.视图模式, 局面=self.局面)
 
     def _画县提示(self):
-        """鼠标悬停在十三州共边地图任意县域时，在右上角显示该县的地名志与置信度等级。"""
+        """鼠标悬停在关隘/渡口或共边县域时，在右上角显示战略说明或地名志简卡。"""
         self.delete("县提示")
-        if not self.悬停县 or not (self.显示共边 and self.共边 is not None):
+        if not (self.显示共边 and self.共边 is not None):
+            return
+        if self.悬停战略点:
+            nd = self.悬停战略点
+            类 = "雄关险隘" if nd.get("kind") == "pass" else "战略渡口"
+            通道 = " / ".join(nd.get("corridors") or []) or "—"
+            行们 = [
+                f"{'◆' if nd.get('kind') == 'pass' else '▽'} {nd.get('name', '')}（{类} · {nd.get('region', '')}）",
+                f"所扼通道：{通道}",
+                nd.get("note", ""),
+            ]
+            宽 = 360
+            高 = 18 * len(行们) + 14
+            画布宽 = max(self.winfo_width(), 宽 + 24)
+            x1, y1 = 画布宽 - 宽 - 12, 12
+            框色 = 资产.地图颜色("关隘" if nd.get("kind") == "pass" else "渡口")
+            self.create_rectangle(x1, y1, x1 + 宽, y1 + 高, fill=配色["标签底"],
+                                 outline=框色, width=1.4, tags="县提示")
+            self.create_text(x1 + 10, y1 + 7, anchor="nw", justify="left",
+                            text="\n".join(行们), fill=配色["标签字"],
+                            font=资产.字体("正文", 9), tags="县提示")
+            return
+        if not self.悬停县:
             return
         条 = self.悬停县
         等级释义 = {
@@ -545,8 +602,9 @@ class 地图画布(tk.Canvas):
             "D": "D（低密度外推）",
         }
         等级文 = 等级释义.get(条.get("等级"), str(条.get("等级", "?")))
+        势力文 = f" · 势力：{条['势力']}" if 条.get("势力") else ""
         行们 = [
-            f"{条.get('县', '')}（{条.get('郡', '')} · {条.get('州', '')}）",
+            f"{条.get('县', '')}（{条.get('郡', '')} · {条.get('州', '')}）{势力文}",
             f"置信度：{等级文} · 16km 原子 {条.get('原子数', 0)} 个 · 208-09 切面",
         ]
         今地 = (条.get("今地") or "").strip()
@@ -947,12 +1005,22 @@ class 地图画布(tk.Canvas):
         行们 = []
         if self.共边 and self.显示共边:
             统 = self.共边.统计()
-            行们.append((f"十三州共边地图（{统['切面']} 切面 · G1~G6 签章）："
-                        f"{统['州数']} 州 / {统['郡数']} 郡 / {统['县数']} 县 · 严格物理共边 · 缩放自动切换州/郡/县",
-                        资产.地图颜色("州界描边基色")))
-            if self.共边考据视图:
+            if self.视图模式 == "势力控制":
+                势 = self.共边.势力统计(self.局面)
+                行们.append((f"势力控制视图（随攻城实时变色）：蜀汉 {势['蜀汉']} 县 · 曹魏 {势['曹魏']} 县"
+                            f" · 东吴 {势['东吴']} 县 · 群雄 {势['群雄']} 县",
+                            资产.地图颜色("蜀汉")))
+            else:
+                行们.append((f"十三州共边地图（{统['切面']} 切面 · G1~G6 签章）："
+                            f"{统['州数']} 州 / {统['郡数']} 郡 / {统['县数']} 县 · 严格物理共边 · 缩放自动切换州/郡/县",
+                            资产.地图颜色("州界描边基色")))
+            if self.视图模式 == "考据视图":
                 行们.append(("考据视图：A(实考核心) / B(连续性推定) / C(地理推演) / D(游戏占位)"
                             "　—— 点击任意县查看完整地名志", 资产.地图颜色("考证边")))
+            if self.显示关隘古道 and self.共边.含关隘古道():
+                行们.append((f"关隘古道：◆ 雄关 {统['关隘数']} 座 · ▽ 大津 {统['渡口数']} 处"
+                            f" · 虚线古道/水道 {统['古道数']} 条（悬停查看险要说明）",
+                            资产.地图颜色("古道")))
         if self.共边 and self.显示共边 and self.共边.含山川河网():
             统 = self.共边.统计()
             行们.append((f"山川河网：宏观深山阻隔带（{统['阻隔原子数']} 原子不可设县）"

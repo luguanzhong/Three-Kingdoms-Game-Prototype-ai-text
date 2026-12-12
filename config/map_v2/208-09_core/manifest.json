@@ -58,5 +58,21 @@
       "Copernicus_Open",
       "CC_BY_4_0"
     ]
+  },
+  "factions_control": {
+    "file": "factions_control.json",
+    "sha256": "e94cd8d67e80df48516ac09b7ae255c73d48456e1a3d18eb4ff22ffaea1be6d9",
+    "size_bytes": 2940,
+    "commercial_licenses": [
+      "MIT"
+    ]
+  },
+  "strategic_network": {
+    "file": "strategic_network.json",
+    "sha256": "f89892a75e371936066c2dc904dca3a786b88ada0aed00e203bb2cb295577de1",
+    "size_bytes": 9567,
+    "commercial_licenses": [
+      "MIT"
+    ]
   }
 }

@@ -265,18 +265,28 @@ class 主窗口(tk.Tk):
         self.地图提示 = ttk.Label(工具, text="", style="次.TLabel")
         self.地图提示.pack(side="left", padx=(10, 0))
 
-        # 单行清爽工具栏（依据 16 号规范 2-4：唯一严格共边主边界 + 可选考据视图开关 + 可选官方底图）
+        # 单行清爽工具栏（依据 16 号规范 2-4 & M2-A：三切视图 + 关隘古道 + 可选官方底图 + 视图动作）
         主右 = ttk.Frame(工具)
         主右.pack(side="right")
-        self.共边考据开关 = tk.BooleanVar(value=False)
-        self.共边考据控件 = ttk.Checkbutton(主右, text="考据视图(A/B/C/D)", variable=self.共边考据开关,
-                                        command=self._切换共边考据)
-        self.共边考据控件.pack(side="left", padx=(0, 10))
+        ttk.Label(主右, text="视图：", style="次.TLabel").pack(side="left", padx=(0, 2))
+        self.视图模式变量 = tk.StringVar(value="行政州郡")
+        self.视图模式控件 = ttk.Combobox(
+            主右, textvariable=self.视图模式变量,
+            values=("行政州郡", "势力控制", "考据视图"),
+            state="readonly", width=9,
+        )
+        self.视图模式控件.pack(side="left", padx=(0, 8))
+        self.视图模式控件.bind("<<ComboboxSelected>>", self._切换视图模式)
+        self.关隘古道开关 = tk.BooleanVar(value=True)
+        self.关隘古道控件 = ttk.Checkbutton(主右, text="关隘古道", variable=self.关隘古道开关,
+                                        command=self._切换关隘古道)
+        self.关隘古道控件.pack(side="left", padx=(0, 8))
         if self.共边数据 is None:
-            self.共边考据控件.state(["disabled"])
+            self.视图模式控件.state(["disabled"])
+            self.关隘古道控件.state(["disabled"])
         self.底图开关 = tk.BooleanVar(value=False)
         ttk.Checkbutton(主右, text="官方底图", variable=self.底图开关,
-                       command=self._切换底图).pack(side="left", padx=(0, 12))
+                       command=self._切换底图).pack(side="left", padx=(0, 10))
         # 地图动作按「先粗后细、先 − 后 ＋」的自然顺序排列
         for 文字, 命令 in (("居中战场", lambda: self._地图动作("居中战场")),
                         ("适应全图", lambda: self._地图动作("适应全图")),
@@ -430,13 +440,16 @@ class 主窗口(tk.Tk):
                else "无独立治所锚点（山区推演走廊）")
         阻隔文 = ("、".join(详情["周边阻隔"]) + "（不可设县，须走古道关隘）"
                if 详情.get("周边阻隔") else "无紧邻宏观深山阻隔带")
+        关隘文 = "、".join(详情["周边关隘"]) if 详情.get("周边关隘") else "无紧邻登记关隘/渡口"
+        势力文 = 详情.get("势力") or "—"
 
         行们 = [
-            f"【行政归属】{详情.get('县', '')}{繁体} · {详情.get('郡', '—')} · {详情.get('州', '—')}（{详情.get('切面', '208-09')} 切面）",
+            f"【行政归属】{详情.get('县', '')}{繁体} · {详情.get('郡', '—')} · {详情.get('州', '—')}（{详情.get('切面', '208-09')} 切面）　｜　【当前控制】{势力文}",
             f"【证据等级】{详情.get('等级说明', 详情.get('等级', '?'))}",
             f"【古今地望】今地：{详情.get('今地', '—')}　｜　治所坐标：{坐标文}",
             f"【辖区规模】16km 核心原子 {详情.get('原子数', 0)} 个（估算面积约 {详情.get('约面积km2', 0):,} km²）",
             f"【自然阻隔】{阻隔文}",
+            f"【关隘渡口】{关隘文}",
             "",
             "【史料与沿革注记】",
         ]
@@ -767,6 +780,12 @@ class 主窗口(tk.Tk):
 
         if self.图谱 is not None:                     # 地图随局面一起刷新
             self.图谱.重绘(局面)
+            if self.共边数据 is not None:
+                self.地图提示.configure(text=self.图谱.共边状态())
+                if self.当前选中县 is not None:
+                    最新详 = self.共边数据.县详情(self.当前选中县["entity_id"], 局面=局面)
+                    if 最新详 is not None:
+                        self._刷新地名志显示(最新详)
 
     # ── 地图 ──
     def _地图缩放(self, 因子):
@@ -778,18 +797,27 @@ class 主窗口(tk.Tk):
             return
         {"适应全图": self.图谱.适应全图, "居中战场": self.图谱.居中战场}[名称]()
 
-    def _切换共边考据(self):
-        """切换十三州唯一共边主疆域的「古典沙盘 / 考据视图（A/B/C/D）」。"""
+    def _切换视图模式(self, 事件=None):
+        """三切视图：行政州郡 / 势力控制 / 考据视图。"""
         if self.图谱 is None:
             return
         if self.共边数据 is None:
-            self.共边考据开关.set(False)
+            self.视图模式变量.set("行政州郡")
             self._设状态("十三州共边地图不可用：" + ("；".join(self.共边问题[:1]) or "运行包缺失"))
             return
-        self.图谱.设共边考据视图(self.共边考据开关.get())
+        模式 = self.视图模式变量.get()
+        self.图谱.设视图模式(模式)
         状态 = self.图谱.共边状态()
         self.地图提示.configure(text=状态)
         self._设状态(状态)
+
+    def _切换关隘古道(self):
+        """开关 M2-A 历史关隘、渡口与古道图层。"""
+        if self.图谱 is None:
+            return
+        开 = self.关隘古道开关.get()
+        self.图谱.设显示关隘古道(开)
+        self._设状态(f"关隘古道层：{'显示（◆雄关 / ▽渡口 / 虚线古道水道）' if 开 else '隐藏'}")
 
     def _切换底图(self):
         """开关官方底图。打开时画布缩放会吸附到整数档位（底图只能按 m/n 缩放）。"""
@@ -1136,11 +1164,15 @@ def 自检():
               统["州数"] == 13 and 统["郡数"] == 74 and 统["县数"] == 195 and 统["门禁通过"])
             记(f"同源山川河网已载入：{统['阻隔原子数']} 阻隔原子 / {统['山峰数']} 山峰符 / {统['河段数']} 河段",
               统["含山川河网"] and 统["阻隔原子数"] == 553 and 统["河段数"] > 500)
+            记(f"势力控制与关隘古道已载入：{统['关隘数']} 雄关 / {统['渡口数']} 渡口 / {统['古道数']} 古道",
+              统["含势力数据"] and 统["含关隘古道"] and 统["关隘数"] >= 10 and 统["古道数"] >= 8)
             共边项 = [x for x in 窗口.图谱.find_all() if "共边疆域" in 窗口.图谱.gettags(x)]
             阻隔项 = [x for x in 窗口.图谱.find_all() if "共边阻隔" in 窗口.图谱.gettags(x)]
             河网项 = [x for x in 窗口.图谱.find_all() if "共边水系" in 窗口.图谱.gettags(x)]
-            记(f"默认启动已渲染共边十三州主疆域（{len(共边项)} 图元，含阻隔 {len(阻隔项)} / 水系 {len(河网项)}）",
-              len(共边项) > 0 and len(阻隔项) > 0 and len(河网项) > 0)
+            关隘项 = [x for x in 窗口.图谱.find_all() if "共边关隘" in 窗口.图谱.gettags(x)]
+            古道项 = [x for x in 窗口.图谱.find_all() if "共边古道" in 窗口.图谱.gettags(x)]
+            记(f"默认启动已渲染共边十三州主疆域（{len(共边项)} 图元，含阻隔 {len(阻隔项)} / 水系 {len(河网项)} / 关隘 {len(关隘项)} / 古道 {len(古道项)}）",
+              len(共边项) > 0 and len(阻隔项) > 0 and len(河网项) > 0 and len(关隘项) > 0 and len(古道项) > 0)
             标注们 = list(窗口.图谱.共边标注矩形)
             标重叠 = 0
             for i in range(len(标注们)):
@@ -1151,7 +1183,16 @@ def 自检():
                         标重叠 += 1
             记(f"共边地图防重叠标注：{len(标注们)} 个可见标签，重叠 {标重叠} 处",
               len(标注们) > 0 and 标重叠 == 0)
-            窗口.图谱.设共边考据视图(True)
+            窗口.图谱.设视图模式("势力控制")
+            窗口.update()
+            势力项 = [x for x in 窗口.图谱.find_all() if "共边势力" in 窗口.图谱.gettags(x)]
+            记(f"切换势力控制视图渲染县级势力面 {len(势力项)} 个", len(势力项) > 100)
+            窗口.图谱.设显示关隘古道(False)
+            窗口.update()
+            记("关闭关隘古道后画布不留关隘/古道图元",
+              not [x for x in 窗口.图谱.find_all() if "共边关隘" in 窗口.图谱.gettags(x) or "共边古道" in 窗口.图谱.gettags(x)])
+            窗口.图谱.设显示关隘古道(True)
+            窗口.图谱.设视图模式("考据视图")
             窗口.update()
             县项 = [x for x in 窗口.图谱.find_all() if "共边县" in 窗口.图谱.gettags(x)]
             记(f"切换考据视图(A/B/C/D)后渲染可见县域 {len(县项)} 个", len(县项) > 0)
@@ -1159,7 +1200,7 @@ def 自检():
             窗口.update()
             记("关闭共边地图后画布不留共边图元",
               not [x for x in 窗口.图谱.find_all() if "共边疆域" in 窗口.图谱.gettags(x)])
-            窗口.图谱.设共边考据视图(False)
+            窗口.图谱.设视图模式("行政州郡")
             窗口.图谱.设显示共边(True)
             窗口.update()
             抽检城 = [("成都", "成都"), ("江陵", "江陵")]

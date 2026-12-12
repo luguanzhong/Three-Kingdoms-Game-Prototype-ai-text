@@ -1,0 +1,300 @@
+{
+  "schema_version": "strategic_network_v1",
+  "scenario_date": "208-09",
+  "license": "MIT",
+  "disclaimer": "第 1 方历史关隘、渡口与古道通道数据（基于公有领域史志文献独立标定，严禁拷贝 CHGIS/OSM）；用于呈现穿越宏观自然阻隔带的战略通道。",
+  "nodes": [
+    {
+      "node_id": "pass-yangping",
+      "name": "阳平关",
+      "kind": "pass",
+      "lon": 106.17,
+      "lat": 33.14,
+      "priority": 1,
+      "region": "汉中郡",
+      "corridors": ["金牛道", "陈仓道"],
+      "note": "汉中盆地西大门，控金牛、陈仓咽喉，守此关则汉中稳固。"
+    },
+    {
+      "node_id": "pass-jiange",
+      "name": "剑阁",
+      "kind": "pass",
+      "lon": 105.56,
+      "lat": 32.21,
+      "priority": 1,
+      "region": "广汉郡",
+      "corridors": ["金牛道"],
+      "note": "大小剑山栈道天险，一夫当关万夫莫开，蜀中北面最后门户。"
+    },
+    {
+      "node_id": "pass-sanguan",
+      "name": "散关",
+      "kind": "pass",
+      "lon": 107.06,
+      "lat": 34.25,
+      "priority": 1,
+      "region": "右扶风",
+      "corridors": ["陈仓道", "褒斜道"],
+      "note": "秦岭北麓关隘，扼陈仓道北口，为汉中北出关中必争之地。"
+    },
+    {
+      "node_id": "pass-tongguan",
+      "name": "潼关",
+      "kind": "pass",
+      "lon": 110.24,
+      "lat": 34.61,
+      "priority": 1,
+      "region": "弘农郡",
+      "corridors": ["洛阳—关中大道"],
+      "note": "黄河折弯与华山北麓夹峙天险，东控中原、西蔽关中。"
+    },
+    {
+      "node_id": "pass-hangu",
+      "name": "函谷关",
+      "kind": "pass",
+      "lon": 110.90,
+      "lat": 34.63,
+      "priority": 1,
+      "region": "弘农郡",
+      "corridors": ["洛阳—关中大道"],
+      "note": "东接洛阳、西通潼关的崤函古道雄关。"
+    },
+    {
+      "node_id": "pass-wuguan",
+      "name": "武关",
+      "kind": "pass",
+      "lon": 110.48,
+      "lat": 33.49,
+      "priority": 1,
+      "region": "弘农郡",
+      "corridors": ["武关道"],
+      "note": "秦岭东南缺口，控宛城直趋蓝田长安的商洛古道。"
+    },
+    {
+      "node_id": "pass-hulao",
+      "name": "虎牢关",
+      "kind": "pass",
+      "lon": 113.23,
+      "lat": 34.81,
+      "priority": 1,
+      "region": "河南尹",
+      "corridors": ["洛阳—关中大道"],
+      "note": "嵩山北麓与黄河之间险隘，扼守洛阳东面咽喉。"
+    },
+    {
+      "node_id": "pass-baidi",
+      "name": "白帝城·夔门",
+      "kind": "pass",
+      "lon": 109.57,
+      "lat": 31.04,
+      "priority": 1,
+      "region": "巴东郡",
+      "corridors": ["三峡水道"],
+      "note": "瞿塘峡西口绝壁雄关，控扼荆州沿江入蜀之唯一水道。"
+    },
+    {
+      "node_id": "pass-ruxukou",
+      "name": "濡须口",
+      "kind": "pass",
+      "lon": 118.08,
+      "lat": 31.42,
+      "priority": 2,
+      "region": "庐江郡",
+      "corridors": ["淮南—濡须通道"],
+      "note": "巢湖入江咽喉，曹魏南下攻吴与东吴北拒的江淮水陆门户。"
+    },
+    {
+      "node_id": "pass-hefei",
+      "name": "合肥",
+      "kind": "pass",
+      "lon": 117.23,
+      "lat": 31.86,
+      "priority": 2,
+      "region": "九江郡",
+      "corridors": ["淮南—濡须通道"],
+      "note": "淮南重镇，曹魏东南前哨，屏蔽寿春与淮河防线。"
+    },
+    {
+      "node_id": "pass-jingxing",
+      "name": "井陉关",
+      "kind": "pass",
+      "lon": 114.02,
+      "lat": 38.03,
+      "priority": 2,
+      "region": "常山国",
+      "corridors": ["太行井陉道"],
+      "note": "太行八陉第五陉，联结冀州平原与并州太原盆地。"
+    },
+    {
+      "node_id": "pass-huguan",
+      "name": "壶关",
+      "kind": "pass",
+      "lon": 113.36,
+      "lat": 36.11,
+      "priority": 2,
+      "region": "太原郡",
+      "corridors": ["太行上党道"],
+      "note": "上党东出邺城与河内的太行险关。"
+    },
+    {
+      "node_id": "pass-juyong",
+      "name": "居庸关",
+      "kind": "pass",
+      "lon": 116.07,
+      "lat": 40.29,
+      "priority": 2,
+      "region": "上谷郡",
+      "corridors": ["幽燕北道"],
+      "note": "太行燕山交汇军都陉关隘，幽州北控塞外咽喉。"
+    },
+    {
+      "node_id": "pass-xiaoguan",
+      "name": "萧关",
+      "kind": "pass",
+      "lon": 106.27,
+      "lat": 36.02,
+      "priority": 2,
+      "region": "安定郡",
+      "corridors": ["陇关道"],
+      "note": "六盘山北麓雄关，关中西北防务要隘。"
+    },
+    {
+      "node_id": "ford-hanjin",
+      "name": "汉津",
+      "kind": "ford",
+      "lon": 113.45,
+      "lat": 30.65,
+      "priority": 1,
+      "region": "江夏郡",
+      "corridors": ["汉水走廊"],
+      "note": "汉水下游要津，连接襄阳南下水师与江陵、夏口防线。"
+    },
+    {
+      "node_id": "ford-chibi",
+      "name": "赤壁·乌林",
+      "kind": "ford",
+      "lon": 113.91,
+      "lat": 29.87,
+      "priority": 1,
+      "region": "江夏郡",
+      "corridors": ["三峡水道"],
+      "note": "长江中游南岸赤壁与北岸乌林对峙江防渡口。"
+    },
+    {
+      "node_id": "ford-mengjin",
+      "name": "孟津",
+      "kind": "ford",
+      "lon": 112.44,
+      "lat": 34.83,
+      "priority": 1,
+      "region": "河南尹",
+      "corridors": ["洛阳—关中大道"],
+      "note": "洛阳正北黄河古渡，南北转运河内粮草大津。"
+    },
+    {
+      "node_id": "ford-baima",
+      "name": "白马津",
+      "kind": "ford",
+      "lon": 114.58,
+      "lat": 35.58,
+      "priority": 2,
+      "region": "东郡",
+      "corridors": ["官渡河防线"],
+      "note": "黄河官渡东翼大渡口，控河北南下兖豫通道。"
+    },
+    {
+      "node_id": "ford-yanjin",
+      "name": "延津",
+      "kind": "ford",
+      "lon": 114.18,
+      "lat": 35.15,
+      "priority": 2,
+      "region": "东郡",
+      "corridors": ["官渡河防线"],
+      "note": "白马津上游黄河渡口，与白马互为犄角。"
+    },
+    {
+      "node_id": "ford-pujin",
+      "name": "蒲津渡",
+      "kind": "ford",
+      "lon": 110.30,
+      "lat": 34.85,
+      "priority": 2,
+      "region": "河东郡",
+      "corridors": ["洛阳—关中大道"],
+      "note": "河东渡黄河直入左冯翊之重要古津。"
+    }
+  ],
+  "corridors": [
+    {
+      "corridor_id": "road-jinniu",
+      "name": "金牛道",
+      "kind": "mountain_road",
+      "pts": [[104.07, 30.65], [104.45, 31.13], [105.18, 31.64], [105.56, 32.21], [105.84, 32.44], [106.17, 33.14], [107.03, 33.07]],
+      "note": "成都经剑阁、阳平关通汉中之入蜀主干栈道。"
+    },
+    {
+      "corridor_id": "road-baoxie",
+      "name": "褒斜道",
+      "kind": "mountain_road",
+      "pts": [[107.03, 33.07], [106.98, 33.15], [107.18, 33.65], [107.45, 34.12], [107.75, 34.26], [108.94, 34.27]],
+      "note": "汉中沿褒水、斜水翻越秦岭直趋关中郿坞与长安。"
+    },
+    {
+      "corridor_id": "road-chencang",
+      "name": "陈仓道",
+      "kind": "mountain_road",
+      "pts": [[106.17, 33.14], [106.52, 33.75], [106.92, 34.08], [107.06, 34.25], [107.15, 34.37]],
+      "note": "阳平关经故道北出大散关抵陈仓之西翼险道。"
+    },
+    {
+      "corridor_id": "road-ziwu",
+      "name": "子午道",
+      "kind": "mountain_road",
+      "pts": [[107.37, 33.16], [108.15, 33.24], [108.45, 33.70], [108.90, 34.05], [108.94, 34.27]],
+      "note": "汉中东经子午谷北穿秦岭直指长安之奇兵通道。"
+    },
+    {
+      "corridor_id": "road-micang",
+      "name": "米仓道",
+      "kind": "mountain_road",
+      "pts": [[107.03, 33.07], [106.86, 32.65], [106.75, 32.15], [106.45, 31.85], [105.97, 31.58]],
+      "note": "汉中翻越米仓山南通巴西阆中之战略支道。"
+    },
+    {
+      "corridor_id": "water-sanxia",
+      "name": "三峡水道",
+      "kind": "waterway",
+      "pts": [[106.55, 29.56], [108.38, 30.81], [109.57, 31.04], [110.76, 30.97], [111.29, 30.70], [112.19, 30.35], [113.91, 29.87]],
+      "note": "长江出巴东夔门、三峡东下江陵与赤壁之核心水道。"
+    },
+    {
+      "corridor_id": "water-hanshui",
+      "name": "汉水走廊",
+      "kind": "waterway",
+      "pts": [[107.03, 33.07], [109.03, 32.69], [110.10, 32.07], [111.20, 32.35], [112.16, 32.03], [112.60, 31.20], [113.45, 30.65]],
+      "note": "贯通汉中、上庸、襄樊与汉津之水陆大动脉。"
+    },
+    {
+      "corridor_id": "road-wuguan",
+      "name": "武关道",
+      "kind": "mountain_road",
+      "pts": [[112.54, 33.01], [111.65, 33.22], [110.48, 33.49], [109.90, 33.86], [109.32, 34.16], [108.94, 34.27]],
+      "note": "宛城西北经丹水、武关穿秦岭入关中之古商道。"
+    },
+    {
+      "corridor_id": "road-luoyang-guanzhong",
+      "name": "崤函大道",
+      "kind": "imperial_road",
+      "pts": [[113.85, 34.03], [113.23, 34.81], [112.60, 34.73], [111.75, 34.77], [110.90, 34.63], [110.24, 34.61], [108.94, 34.27]],
+      "note": "连接许昌、虎牢关、洛阳、函谷关、潼关与长安的帝国干道。"
+    },
+    {
+      "corridor_id": "road-huainan",
+      "name": "淮南—濡须通道",
+      "kind": "imperial_road",
+      "pts": [[113.85, 34.03], [115.65, 33.20], [116.78, 32.57], [117.23, 31.86], [118.08, 31.42], [118.78, 32.04]],
+      "note": "许昌经寿春、合肥、濡须口南窥建业之江淮战道。"
+    }
+  ]
+}

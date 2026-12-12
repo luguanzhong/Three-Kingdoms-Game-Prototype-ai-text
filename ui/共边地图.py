@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
-"""《九州经略》共边十三州运行期地图图层（M0.5-D / M1-A 零第三方依赖）。
+"""《九州经略》共边十三州运行期地图图层（M0.5-D / M1 / M2-A 零第三方依赖）。
 
 职责：
-1. 读取 `config/map_v2/208-09_core/` 下的共享弧段运行包（纯 JSON，经 G1～G6 门禁签章）与
-   同源山川河网运行包 `terrain_features.json`（Copernicus DEM GLO-30 + ESA WorldCover 2021）；
-2. 将 571 条量化差分共享弧段、87 块宏观自然阻隔带（553 原子）、127 个山峰符及 744 段三级同源河网
-   一次性解码并投影至 `ui/地图.py` 同款世界坐标，建立外包框缓存；
-3. 提供三档缩放 LOD 自适应绘制（全景 13 州 → 中景 74 郡 → 近景视窗内 195 县）、宏观山脉阻隔带、
-   三级同源水系与双视角切换（「古典沙盘」与「考据 / 置信度 A/B/C/D」），配色与字体一律经 `ui/资产.py`
-   读取，零写死；
-4. 提供确定性屏幕防重叠标注引擎（州名 / 宏观山脉名 / 郡名 / 县名）与纯标准库射线法 `命中县(世界x, 世界y)`。
+1. 读取 `config/map_v2/208-09_core/` 下的共享弧段运行包（经 G1～G6 门禁签章）、同源山川河网
+   `terrain_features.json`、势力控制配置 `factions_control.json` 及历史关隘古道 `strategic_network.json`；
+2. 将 571 条共享弧段、87 块宏观自然阻隔带（553 原子）、127 个山峰符、744 段三级同源河网、
+   20 处关隘/渡口与 10 条历史古道一次性投影至 `ui/地图.py` 同款世界坐标，建立外包框缓存；
+3. 提供三切视图模式（「行政州郡」「势力控制」「考据视图」），其中势力控制视图支持按实时战局
+   `局面["敌方城池"]` 动态刷新县级归属；全部配色与字体一律经 `ui/资产.py` 读取，零写死；
+4. 提供确定性屏幕防重叠标注引擎（州名 / 宏观山脉名 / 关隘渡口 / 古道 / 郡名 / 县名）、
+   无向邻县索引、完整 `县详情()` 及纯标准库射线法 `命中县()`。
 
 零第三方依赖，完全确定性，零随机。
 """
@@ -20,6 +20,7 @@ import 资产  # noqa: E402  （同目录：配色与字体唯一入口）
 
 
 默认剧本目录 = os.path.join("map_v2", "208-09_core")
+合法视图模式 = ("行政州郡", "势力控制", "考据视图")
 _等级排序 = {"A": 0, "B": 1, "C": 2, "D": 3}
 _候选偏移 = (
     (0, 0),
@@ -137,8 +138,16 @@ def 默认目录路径():
         )
 
 
+def _读可选json(目录, 文件名):
+    路径 = os.path.join(目录, 文件名)
+    if not os.path.isfile(路径):
+        return None
+    with open(路径, encoding="utf-8") as f:
+        return json.load(f)
+
+
 def 载入(目录路径=None, 投影函数=None):
-    """读取共边十三州运行包及可选山川河网包。目录缺失或损坏时优雅返回 (None, 问题列表)。"""
+    """读取共边十三州运行包及山川、势力、关隘古道包。缺失或损坏时优雅返回 (None, 问题列表)。"""
     目录 = 目录路径 or 默认目录路径()
     manifest_p = os.path.join(目录, "manifest.json")
     geom_p = os.path.join(目录, "geometries_overview.json")
@@ -150,21 +159,11 @@ def 载入(目录路径=None, 投影函数=None):
             manifest = json.load(f)
         with open(geom_p, encoding="utf-8") as f:
             geom = json.load(f)
-        notes_p = os.path.join(目录, "gazetteer_notes.json")
-        notes = {}
-        if os.path.isfile(notes_p):
-            with open(notes_p, encoding="utf-8") as f:
-                notes = json.load(f)
-        log_p = os.path.join(目录, "graph_logistics.json")
-        logistics = {}
-        if os.path.isfile(log_p):
-            with open(log_p, encoding="utf-8") as f:
-                logistics = json.load(f)
-        terrain_p = os.path.join(目录, "terrain_features.json")
-        terrain = None
-        if os.path.isfile(terrain_p):
-            with open(terrain_p, encoding="utf-8") as f:
-                terrain = json.load(f)
+        notes = _读可选json(目录, "gazetteer_notes.json") or {}
+        logistics = _读可选json(目录, "graph_logistics.json") or {}
+        terrain = _读可选json(目录, "terrain_features.json")
+        factions = _读可选json(目录, "factions_control.json")
+        strategic = _读可选json(目录, "strategic_network.json")
     except (OSError, json.JSONDecodeError) as 异常:
         return None, [f"共边十三州运行包读取失败：{异常!r}"]
 
@@ -177,17 +176,23 @@ def 载入(目录路径=None, 投影函数=None):
         import 地图 as 地图模块
         投影函数 = 地图模块.投影
 
-    return 共边地图图层(manifest, geom, notes, logistics, 投影函数, terrain=terrain), []
+    return 共边地图图层(
+        manifest, geom, notes, logistics, 投影函数,
+        terrain=terrain, factions=factions, strategic=strategic,
+    ), []
 
 
 class 共边地图图层:
-    """持有预投影后的 13 州 / 74 郡 / 195 县共享弧段几何与同源山川河网，供 地图画布 高速渲染。"""
+    """持有预投影后的 13 州 / 74 郡 / 195 县共享弧段、同源山川河网、势力控制与关隘古道。"""
 
-    def __init__(self, manifest, geom, notes, logistics, 投影函数, terrain=None):
+    def __init__(self, manifest, geom, notes, logistics, 投影函数,
+                 terrain=None, factions=None, strategic=None):
         self.清单 = manifest
         self.注记 = notes
         self.交通 = logistics
         self.山川原始 = terrain
+        self.势力配置 = factions
+        self.关隘配置 = strategic
         self.投影函数 = 投影函数
 
         q = geom["quantization"]
@@ -279,56 +284,14 @@ class 共边地图图层:
         self.山峰们 = []
         self.河段们 = []
         self._加载山川河网(terrain, 投影函数)
+
+        self.战略节点们 = []
+        self.古道们 = []
+        self._加载关隘古道(strategic, 投影函数)
+
         self.邻县映射 = self._构建邻县索引(logistics)
+        self._基础势力 = self._构建基础势力映射(factions)
         self._构建主题色()
-
-    def _构建邻县索引(self, logistics):
-        """从 graph_logistics.json 构建确定性无向邻县索引（供地名志与后续行军查询）。"""
-        索引 = {cid: [] for cid in self.县们}
-        for edge in (logistics or {}).get("county_adjacency_edges", []):
-            a = edge.get("from_county")
-            b = edge.get("to_county")
-            if a not in self.县们 or b not in self.县们 or a == b:
-                continue
-            for 本, 邻 in ((a, b), (b, a)):
-                本注 = self.注记.get(本, {})
-                邻注 = self.注记.get(邻, {})
-                邻项 = self.县们[邻]
-                本郡 = 本注.get("commandery_name", "")
-                邻郡 = 邻注.get("commandery_name", "")
-                本州 = 本注.get("province_name", "")
-                邻州 = 邻注.get("province_name", "")
-                索引[本].append({
-                    "entity_id": 邻,
-                    "县": 邻注.get("name", 邻项.get("name", 邻)),
-                    "郡": 邻郡,
-                    "州": 邻州,
-                    "跨郡": bool(本郡 and 邻郡 and 本郡 != 邻郡),
-                    "跨州": bool(本州 and 邻州 and 本州 != 邻州),
-                    "共边km": round(float(edge.get("shared_border_km", 0.0)), 1),
-                    "平均坡度": round(float(edge.get("avg_border_slope_deg", 0.0)), 1),
-                    "河谷走廊": bool(edge.get("has_river_corridor")),
-                    "竞争推演边": bool(edge.get("is_contested_edge")),
-                })
-        for cid in 索引:
-            索引[cid].sort(key=lambda x: (-x["共边km"], x["entity_id"]))
-        return 索引
-
-    def _附近阻隔山脉(self, 县项):
-        """找出与该县外包框相邻的宏观自然阻隔山脉名称（确定性去重排序）。"""
-        if not self.阻隔们:
-            return []
-        x0, y0, x1, y1 = 县项["外包框"]
-        余量 = 14.0
-        名们 = set()
-        for bar in self.阻隔们:
-            bx0, by0, bx1, by1 = bar["外包框"]
-            if not (bx1 < x0 - 余量 or bx0 > x1 + 余量 or by1 < y0 - 余量 or by0 > y1 + 余量):
-                名 = bar.get("name") or "深山阻隔带"
-                名们.add(名)
-        if len(名们) > 1 and "深山阻隔带" in 名们:
-            名们.discard("深山阻隔带")
-        return sorted(名们)
 
     def _加载山川河网(self, terrain, 投影函数):
         if not terrain:
@@ -379,6 +342,130 @@ class 共边地图图层:
                 "外包框": _环外包框(pts),
             })
 
+    def _加载关隘古道(self, strategic, 投影函数):
+        if not strategic:
+            return
+        for nd in strategic.get("nodes", []):
+            wx, wy = 投影函数(float(nd["lon"]), float(nd["lat"]))
+            self.战略节点们.append({
+                **nd,
+                "wx": wx,
+                "wy": wy,
+            })
+        self.战略节点们.sort(key=lambda x: (int(x.get("priority", 9)), x.get("node_id", "")))
+
+        for cor in strategic.get("corridors", []):
+            pts = [投影函数(float(lon), float(lat)) for lon, lat in cor.get("pts", [])]
+            if len(pts) < 2:
+                continue
+            mid = pts[len(pts) // 2]
+            self.古道们.append({
+                **cor,
+                "世界点": pts,
+                "外包框": _环外包框(pts),
+                "标注点": mid,
+            })
+
+    def _构建邻县索引(self, logistics):
+        """从 graph_logistics.json 构建确定性无向邻县索引（供地名志与后续行军查询）。"""
+        索引 = {cid: [] for cid in self.县们}
+        for edge in (logistics or {}).get("county_adjacency_edges", []):
+            a = edge.get("from_county")
+            b = edge.get("to_county")
+            if a not in self.县们 or b not in self.县们 or a == b:
+                continue
+            for 本, 邻 in ((a, b), (b, a)):
+                本注 = self.注记.get(本, {})
+                邻注 = self.注记.get(邻, {})
+                邻项 = self.县们[邻]
+                本郡 = 本注.get("commandery_name", "")
+                邻郡 = 邻注.get("commandery_name", "")
+                本州 = 本注.get("province_name", "")
+                邻州 = 邻注.get("province_name", "")
+                索引[本].append({
+                    "entity_id": 邻,
+                    "县": 邻注.get("name", 邻项.get("name", 邻)),
+                    "郡": 邻郡,
+                    "州": 邻州,
+                    "跨郡": bool(本郡 and 邻郡 and 本郡 != 邻郡),
+                    "跨州": bool(本州 and 邻州 and 本州 != 邻州),
+                    "共边km": round(float(edge.get("shared_border_km", 0.0)), 1),
+                    "平均坡度": round(float(edge.get("avg_border_slope_deg", 0.0)), 1),
+                    "河谷走廊": bool(edge.get("has_river_corridor")),
+                    "竞争推演边": bool(edge.get("is_contested_edge")),
+                })
+        for cid in 索引:
+            索引[cid].sort(key=lambda x: (-x["共边km"], x["entity_id"]))
+        return 索引
+
+    def _构建基础势力映射(self, factions):
+        if not factions:
+            return {}
+        prov_def = factions.get("province_defaults") or {}
+        cmd_ov = factions.get("commandery_overrides") or {}
+        cnt_ov = factions.get("county_overrides") or {}
+        结果 = {}
+        for cid, citem in self.县们.items():
+            cmd_id = citem.get("commandery_id")
+            cmd = self.郡们.get(cmd_id) or {}
+            pid = cmd.get("province_id")
+            归属 = prov_def.get(pid, "群雄")
+            if cmd_id in cmd_ov:
+                归属 = cmd_ov[cmd_id]
+            if cid in cnt_ov:
+                归属 = cnt_ov[cid]
+            结果[cid] = 归属
+        return 结果
+
+    def 计算势力归属(self, 局面=None):
+        """计算当前战局下 195 县的实时势力归属（随敌方城池被攻占自动变色）。"""
+        映射 = dict(self._基础势力)
+        if not 映射 or not 局面 or not self.势力配置:
+            return 映射
+        城县表 = self.势力配置.get("city_capture_counties") or {}
+        for 城条 in 局面.get("敌方城池") or []:
+            城名 = 城条.get("城池")
+            归属 = 城条.get("归属")
+            if 城名 in 城县表 and 归属:
+                for cid in 城县表[城名]:
+                    if cid in 映射:
+                        映射[cid] = 归属
+        return 映射
+
+    def 势力统计(self, 局面=None):
+        映射 = self.计算势力归属(局面)
+        计 = {"蜀汉": 0, "曹魏": 0, "东吴": 0, "群雄": 0}
+        for 归属 in 映射.values():
+            计[归属] = 计.get(归属, 0) + 1
+        return 计
+
+    def _附近阻隔山脉(self, 县项):
+        if not self.阻隔们:
+            return []
+        x0, y0, x1, y1 = 县项["外包框"]
+        余量 = 14.0
+        名们 = set()
+        for bar in self.阻隔们:
+            bx0, by0, bx1, by1 = bar["外包框"]
+            if not (bx1 < x0 - 余量 or bx0 > x1 + 余量 or by1 < y0 - 余量 or by0 > y1 + 余量):
+                名们.add(bar.get("name") or "深山阻隔带")
+        if len(名们) > 1 and "深山阻隔带" in 名们:
+            名们.discard("深山阻隔带")
+        return sorted(名们)
+
+    def _附近战略节点(self, 县项):
+        if not self.战略节点们:
+            return []
+        x0, y0, x1, y1 = 县项["外包框"]
+        余量 = 16.0
+        结果 = []
+        for nd in self.战略节点们:
+            wx, wy = nd["wx"], nd["wy"]
+            if (x0 - 余量) <= wx <= (x1 + 余量) and (y0 - 余量) <= wy <= (y1 + 余量):
+                类 = "关隘" if nd.get("kind") == "pass" else "渡口"
+                结果.append(f"{nd['name']}（{类}）")
+        return 结果
+
     def _构建主题色(self):
         陆色 = 资产.地图颜色("陆")
         基色链 = (
@@ -407,12 +494,26 @@ class 共边地图图层:
             "C": 资产.地图颜色("推定填充"),
             "D": 资产.地图颜色("无数据底"),
         }
+        self.势力配色 = {
+            "蜀汉": _混合色(陆色, 资产.地图颜色("蜀汉"), 0.42),
+            "曹魏": _混合色(陆色, 资产.地图颜色("曹魏"), 0.40),
+            "东吴": _混合色(陆色, 资产.颜色("东吴"), 0.40),
+            "群雄": _混合色(陆色, 资产.地图颜色("群雄"), 0.38),
+        }
 
     def 含山川河网(self):
         return bool(self.阻隔们 or self.河段们)
 
+    def 含势力数据(self):
+        return bool(self._基础势力)
+
+    def 含关隘古道(self):
+        return bool(self.战略节点们 or self.古道们)
+
     def 统计(self):
         山川统 = (self.山川原始 or {}).get("stats") or {}
+        关隘数 = sum(1 for n in self.战略节点们 if n.get("kind") == "pass")
+        渡口数 = sum(1 for n in self.战略节点们 if n.get("kind") == "ford")
         return {
             "州数": len(self.州们),
             "郡数": len(self.郡们),
@@ -422,13 +523,18 @@ class 共边地图图层:
             "阻隔原子数": int(山川统.get("barrier_atom_count", 0)),
             "山峰数": len(self.山峰们),
             "河段数": len(self.河段们),
+            "关隘数": 关隘数,
+            "渡口数": 渡口数,
+            "古道数": len(self.古道们),
             "含山川河网": self.含山川河网(),
+            "含势力数据": self.含势力数据(),
+            "含关隘古道": self.含关隘古道(),
             "切面": self.清单.get("scenario_date", "208-09"),
             "门禁通过": bool(self.清单.get("gates_passed")),
         }
 
-    def 县详情(self, entity_id):
-        """返回指定县的完整地名志结构字典（含古今地望、相邻县、周边阻隔山脉与全部史料注记）。"""
+    def 县详情(self, entity_id, 局面=None):
+        """返回指定县的完整地名志结构字典（含实时势力控制、古今地望、邻县、阻隔、关隘与史料）。"""
         item = self.县们.get(entity_id)
         if item is None:
             return None
@@ -442,12 +548,14 @@ class 共边地图图层:
             "D": "D · 游戏占位（深山/低密度合围走廊，暂代归属待后续考据补县）",
         }
         原子数 = int(note.get("atom_count", item.get("atom_count", 0)))
+        实时势力 = self.计算势力归属(局面).get(entity_id, "—")
         return {
             "entity_id": entity_id,
             "县": note.get("name", item.get("name", entity_id)),
             "繁体": note.get("traditional_name", ""),
             "郡": note.get("commandery_name", ""),
             "州": note.get("province_name", ""),
+            "势力": 实时势力,
             "等级": 等级,
             "等级说明": 等级释义表.get(等级, str(等级)),
             "今地": 治所.get("modern_place") or ("低密度山区占位（待后续考据补县）" if 等级 == "D" else "—"),
@@ -459,12 +567,28 @@ class 共边地图图层:
             "约面积km2": int(round(原子数 * 256.0)),
             "邻县": list(self.邻县映射.get(entity_id, [])),
             "周边阻隔": self._附近阻隔山脉(item),
+            "周边关隘": self._附近战略节点(item),
             "史料": list(note.get("claims", [])),
             "切面": self.清单.get("scenario_date", "208-09"),
         }
 
-    def 命中县(self, 世界x, 世界y):
+    def 命中战略点(self, 屏幕x, 屏幕y, 画布, 半径=11):
+        """返回鼠标命中的关隘/渡口节点（未命中返回 None）。"""
+        if not self.战略节点们:
+            return None
+        缩放, 偏x, 偏y = 画布.缩放, 画布.偏移x, 画布.偏移y
+        最近, 最近距 = None, 半径 + 1.0
+        for nd in self.战略节点们:
+            sx = nd["wx"] * 缩放 + 偏x
+            sy = nd["wy"] * 缩放 + 偏y
+            距 = ((sx - 屏幕x) ** 2 + (sy - 屏幕y) ** 2) ** 0.5
+            if 距 <= 半径 and 距 < 最近距:
+                最近, 最近距 = nd, 距
+        return 最近
+
+    def 命中县(self, 世界x, 世界y, 局面=None):
         """根据世界坐标快速命中所在县，返回简要字典或 None。"""
+        实时势力 = self.计算势力归属(局面) if self._基础势力 else {}
         for cid, item in self.县们.items():
             bx0, by0, bx1, by1 = item["外包框"]
             if not (bx0 <= 世界x <= bx1 and by0 <= 世界y <= by1):
@@ -483,6 +607,7 @@ class 共边地图图层:
                     "繁体": note.get("traditional_name", ""),
                     "郡": note.get("commandery_name", ""),
                     "州": note.get("province_name", ""),
+                    "势力": 实时势力.get(cid, ""),
                     "今地": 治所.get("modern_place", ""),
                     "等级": note.get("evidence_grade", item.get("evidence_grade", "?")),
                     "原子数": note.get("atom_count", item.get("atom_count", 0)),
@@ -491,7 +616,7 @@ class 共边地图图层:
         return None
 
     def 绘制选中县(self, 画布, 选中县id):
-        """高亮描边当前选中的县域（白底描边 + 主题选中色双线，在任意州色上都清晰可辨）。"""
+        """高亮描边当前选中的县域（白底描边 + 主题选中色双线，在任意底色上都清晰可辨）。"""
         item = self.县们.get(选中县id)
         if item is None:
             return
@@ -521,17 +646,16 @@ class 共边地图图层:
         return 宽, 高, vx0, vy0, vx1, vy1, 画布.缩放, 画布.偏移x, 画布.偏移y
 
     @staticmethod
-    def _当前档位(缩放, 考据视图):
-        if 考据视图:
-            return 2
+    def _缩放档位(缩放):
         if 缩放 < 1.35:
             return 0
         if 缩放 < 2.9:
             return 1
         return 2
 
-    def 绘制(self, 画布, 考据视图=False):
-        """绘制宏观山脉阻隔带 + 严格共边十三州主疆域（三档缩放 LOD 自适应 + 视窗外包框裁剪）。"""
+    def 绘制(self, 画布, 考据视图=False, 视图模式=None, 局面=None):
+        """绘制宏观山脉阻隔带 + 十三州严格共边主疆域（支持行政州郡 / 势力控制 / 考据视图三切）。"""
+        模式 = 视图模式 or ("考据视图" if 考据视图 else "行政州郡")
         _, _, vx0, vy0, vx1, vy1, 缩放, 偏x, 偏y = self._视窗信息(画布)
 
         def _可见(框):
@@ -544,7 +668,7 @@ class 共边地图图层:
                 flat.append(wy * 缩放 + 偏y)
             return flat
 
-        # 1. 先铺宏观自然阻隔带（与县域 100% 互斥）：被阻隔带环抱的盆地县域随后覆盖在其上，天然零孔洞伪影
+        # 1. 先铺宏观自然阻隔带（与县域 100% 互斥）：盆地县域随后覆盖在其上，天然零孔洞伪影
         if self.阻隔们:
             阻隔底 = 资产.地图颜色("阻隔填充")
             阻隔边 = 资产.地图颜色("阻隔边")
@@ -559,8 +683,9 @@ class 共边地图图层:
                     tags=("地图", "共边疆域", "共边阻隔", f"共边阻隔_{bar['barrier_id']}"),
                 )
 
-        # 2. 绘制三档缩放 LOD 共边疆域（全景 13 州 → 中景 74 郡 → 近景 195 县）
-        lod = self._当前档位(缩放, 考据视图)
+        # 2. 按视图模式决定渲染粒度：势力控制与考据视图均精确到县级（实时体现部分占领）
+        缩放档 = self._缩放档位(缩放)
+        lod = 2 if 模式 in ("考据视图", "势力控制") else 缩放档
         州边色 = 资产.地图颜色("州界描边基色")
         郡边色 = 资产.地图颜色("轮廓")
         县边色 = 资产.地图颜色("界线")
@@ -595,38 +720,47 @@ class 共边地图图层:
                         tags=("地图", "共边疆域", "共边州线"),
                     )
         else:
+            实时势力 = self.计算势力归属(局面) if 模式 == "势力控制" else {}
+            县线宽 = 0.45 if (模式 == "势力控制" and 缩放档 == 0) else 0.7
             for cid, citem in self.县们.items():
                 if not _可见(citem["外包框"]):
                     continue
-                if 考据视图:
+                if 模式 == "考据视图":
                     fill = self.等级配色.get(citem.get("evidence_grade"), 无数据色)
+                    附加标 = ("共边考据",)
+                elif 模式 == "势力控制":
+                    归属 = 实时势力.get(cid, "群雄")
+                    fill = self.势力配色.get(归属, 无数据色)
+                    附加标 = ("共边势力", f"势力_{归属}")
                 else:
                     cmd = self.郡们.get(citem["commandery_id"])
                     pid = cmd["province_id"] if cmd else None
                     fill = self.州配色.get(pid, 无数据色)
+                    附加标 = ()
                 for r in citem["世界环"]:
                     画布.create_polygon(
-                        _展平(r), fill=fill, outline=县边色, width=0.7,
-                        tags=("地图", "共边疆域", "共边县", f"共边县_{citem['name']}"),
+                        _展平(r), fill=fill, outline=县边色, width=县线宽,
+                        tags=("地图", "共边疆域", "共边县", f"共边县_{citem['name']}") + 附加标,
                     )
-            for cmd_id, citem in self.郡们.items():
-                if not _可见(citem["外包框"]):
-                    continue
-                for r in citem["世界环"]:
-                    画布.create_line(
-                        _展平(r), fill=郡边色, width=1.1,
-                        tags=("地图", "共边疆域", "共边郡线"),
-                    )
+            if 缩放档 >= 1 or 模式 == "考据视图":
+                for cmd_id, citem in self.郡们.items():
+                    if not _可见(citem["外包框"]):
+                        continue
+                    for r in citem["世界环"]:
+                        画布.create_line(
+                            _展平(r), fill=郡边色, width=1.05,
+                            tags=("地图", "共边疆域", "共边郡线"),
+                        )
             for pid, pitem in self.州们.items():
                 if not _可见(pitem["外包框"]):
                     continue
                 for r in pitem["世界环"]:
                     画布.create_line(
-                        _展平(r), fill=州边色, width=2.0,
+                        _展平(r), fill=州边色, width=1.9,
                         tags=("地图", "共边疆域", "共边州线"),
                     )
 
-        # 3. 宏观山脉阻隔带上叠画古典山峰符（∧），直观表现秦巴/横断/武陵等天然险阻
+        # 3. 宏观山脉阻隔带上叠画古典山峰符（∧）
         if self.山峰们:
             山峰色 = 资产.地图颜色("山峰符")
             步长 = 2 if 缩放 < 1.1 else 1
@@ -686,15 +820,76 @@ class 共边地图图层:
                 tags=("地图", "共边疆域", "共边水系", f"共边水系{tier}"),
             )
 
-    def 绘制标注(self, 画布, 考据视图=False):
-        """确定性屏幕防重叠标注：按 州名 → 宏观山脉名 → 郡名 → 县名 优先级排布并避让游戏城池点位。"""
+    def 绘制关隘古道(self, 画布):
+        """绘制穿越宏观自然阻隔带的历史古道/战略水道、雄关（◆）与大津渡口（▽）。"""
+        if not self.含关隘古道():
+            return
+        _, _, vx0, vy0, vx1, vy1, 缩放, 偏x, 偏y = self._视窗信息(画布)
+
+        古道色 = 资产.地图颜色("古道")
+        水道色 = 资产.地图颜色("古水道")
+        关隘色 = 资产.地图颜色("关隘")
+        渡口色 = 资产.地图颜色("渡口")
+        描边色 = 资产.地图颜色("城池描边")
+
+        for cor in self.古道们:
+            框 = cor["外包框"]
+            if 框[2] < vx0 or 框[0] > vx1 or 框[3] < vy0 or 框[1] > vy1:
+                continue
+            flat = []
+            for wx, wy in cor["世界点"]:
+                flat.append(wx * 缩放 + 偏x)
+                flat.append(wy * 缩放 + 偏y)
+            是水道 = cor.get("kind") == "waterway"
+            画布.create_line(
+                flat,
+                fill=水道色 if 是水道 else 古道色,
+                width=2.1 if 缩放 >= 2.2 else 1.5,
+                dash=(7, 3, 2, 3) if 是水道 else (5, 3),
+                tags=("地图", "共边疆域", "共边古道", f"古道_{cor['corridor_id']}"),
+            )
+
+        r_pass = 5.4 if 缩放 >= 2.0 else 4.3
+        r_ford = 5.0 if 缩放 >= 2.0 else 4.0
+        for nd in self.战略节点们:
+            wx, wy = nd["wx"], nd["wy"]
+            if not (vx0 <= wx <= vx1 and vy0 <= wy <= vy1):
+                continue
+            sx = wx * 缩放 + 偏x
+            sy = wy * 缩放 + 偏y
+            if nd.get("kind") == "pass":
+                画布.create_polygon(
+                    sx, sy - r_pass,
+                    sx + r_pass, sy,
+                    sx, sy + r_pass,
+                    sx - r_pass, sy,
+                    fill=关隘色,
+                    outline=描边色,
+                    width=1.2,
+                    tags=("地图", "共边疆域", "共边关隘", f"战略点_{nd['node_id']}"),
+                )
+            else:
+                画布.create_polygon(
+                    sx - r_ford, sy - r_ford * 0.7,
+                    sx + r_ford, sy - r_ford * 0.7,
+                    sx, sy + r_ford * 1.0,
+                    fill=渡口色,
+                    outline=描边色,
+                    width=1.1,
+                    tags=("地图", "共边疆域", "共边渡口", f"战略点_{nd['node_id']}"),
+                )
+
+    def 绘制标注(self, 画布, 考据视图=False, 视图模式=None, 显示关隘古道=True):
+        """确定性屏幕防重叠标注：按 州名 → 关隘渡口 → 宏观山脉/古道 → 郡名 → 县名 排布并避让城池。"""
+        模式 = 视图模式 or ("考据视图" if 考据视图 else "行政州郡")
         宽, 高, vx0, vy0, vx1, vy1, 缩放, 偏x, 偏y = self._视窗信息(画布)
-        lod = self._当前档位(缩放, 考据视图)
+        缩放档 = self._缩放档位(缩放)
+        标注档 = 2 if 模式 == "考据视图" else 缩放档
 
         def _可见(框):
             return not (框[2] < vx0 or 框[0] > vx1 or 框[3] < vy0 or 框[1] > vy1)
 
-        # 避让 10 座游戏大城圆点，避免行政字压在城池图标上
+        # 避让 10 座游戏大城圆点，避免文字压在城池图标上
         城池禁区 = []
         if getattr(画布, "数据", None):
             for 城 in 画布.数据.get("城池") or []:
@@ -712,9 +907,12 @@ class 共边地图图层:
         州名描边 = 资产.地图颜色("州名描边")
         次字色 = 资产.地图颜色("标签次")
         山名色 = 资产.地图颜色("阻隔边")
+        关隘色 = 资产.地图颜色("关隘")
+        渡口色 = 资产.地图颜色("渡口")
+        古道色 = 资产.地图颜色("古道")
 
         # 1. 十三州名（全景 / 中景最高优先）
-        if lod <= 1:
+        if 标注档 <= 1:
             for pitem in self._州排序:
                 if not _可见(pitem["外包框"]):
                     continue
@@ -737,8 +935,32 @@ class 共边地图图层:
                     tags=("地图", "共边疆域", "共边州名"),
                 )
 
-        # 2. 主要宏观山脉名称（全景 / 中景次优先）
-        if lod <= 1 and self.山脉名锚点:
+        # 2. 战略关隘与渡口名（打开关隘古道且缩放 ≥ 1.15 时按优先级排布）
+        if 显示关隘古道 and self.战略节点们 and 缩放 >= 1.15:
+            最高级 = 2 if 缩放 >= 1.9 else 1
+            for nd in self.战略节点们:
+                if int(nd.get("priority", 9)) > 最高级:
+                    continue
+                wx, wy = nd["wx"], nd["wy"]
+                if not (vx0 <= wx <= vx1 and vy0 <= wy <= vy1):
+                    continue
+                cx, cy = wx * 缩放 + 偏x, wy * 缩放 + 偏y - 11
+                放 = _尝试放标注(cx, cy, nd["name"], 次字号, 已放框, 宽, 高, 城池禁区)
+                if 放 is None:
+                    continue
+                sx, sy, 框 = 放
+                已放框.append(框)
+                是关 = nd.get("kind") == "pass"
+                已放记录.append(("关隘名" if 是关 else "渡口名", nd["name"], 框))
+                画布.create_text(
+                    sx, sy, text=nd["name"],
+                    fill=关隘色 if 是关 else 渡口色,
+                    font=资产.字体("标题", 次字号, True),
+                    tags=("地图", "共边疆域", "共边关隘名"),
+                )
+
+        # 3. 主要宏观山脉名（全景 / 中景）
+        if 标注档 <= 1 and self.山脉名锚点:
             for bar in self.山脉名锚点:
                 if not _可见(bar["外包框"]):
                     continue
@@ -756,8 +978,27 @@ class 共边地图图层:
                     tags=("地图", "共边疆域", "共边山脉名"),
                 )
 
-        # 3. 中景郡名（严格防重叠）
-        if lod == 1:
+        # 4. 古道名（中近景且打开关隘古道）
+        if 显示关隘古道 and self.古道们 and 缩放 >= 2.0:
+            for cor in self.古道们:
+                if not _可见(cor["外包框"]):
+                    continue
+                wx, wy = cor["标注点"]
+                cx, cy = wx * 缩放 + 偏x, wy * 缩放 + 偏y
+                放 = _尝试放标注(cx, cy, cor["name"], 次字号, 已放框, 宽, 高, 城池禁区)
+                if 放 is None:
+                    continue
+                sx, sy, 框 = 放
+                已放框.append(框)
+                已放记录.append(("古道名", cor["name"], 框))
+                画布.create_text(
+                    sx, sy, text=cor["name"], fill=古道色,
+                    font=资产.字体("正文", 次字号),
+                    tags=("地图", "共边疆域", "共边古道名"),
+                )
+
+        # 5. 中景郡名（严格防重叠）
+        if 标注档 == 1:
             for citem in self._郡排序:
                 if not _可见(citem["外包框"]):
                     continue
@@ -775,14 +1016,14 @@ class 共边地图图层:
                     tags=("地图", "共边疆域", "共边郡名"),
                 )
 
-        # 4. 近景县名（严格防重叠，高置信度与大县优先）
-        elif lod == 2 and 缩放 >= 2.2:
+        # 6. 近景县名（严格防重叠，高置信度与大县优先）
+        elif 标注档 == 2 and 缩放 >= 2.2:
             for citem in self._县排序:
                 if not _可见(citem["外包框"]):
                     continue
                 wx, wy = citem["标注点"]
                 cx, cy = wx * 缩放 + 偏x, wy * 缩放 + 偏y
-                文本 = f"{citem['name']}[{citem.get('evidence_grade', '?')}]" if 考据视图 else citem["name"]
+                文本 = f"{citem['name']}[{citem.get('evidence_grade', '?')}]" if 模式 == "考据视图" else citem["name"]
                 放 = _尝试放标注(cx, cy, 文本, 次字号, 已放框, 宽, 高, 城池禁区)
                 if 放 is None:
                     continue
