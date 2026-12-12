@@ -23,6 +23,19 @@ import 资产  # noqa: E402  （同目录：配色与字体唯一入口）
 
 默认剧本目录 = os.path.join("map_v2", "208-09_core")
 合法视图模式 = ("行政州郡", "势力控制", "考据视图")
+季节行军系数 = {
+    "春季": 1.0,
+    "夏季": 1.1,
+    "秋季": 1.0,
+    "冬季": 1.5,
+}
+_默认蜀汉补给枢纽 = (
+    ("成都", "jz-adm-385e76e1a66fd9b3e7a0"),
+    ("江陵", "jz-adm-289922721c7a4f769798"),
+    ("阆中", "jz-adm-191c614fb9e94585ff48"),
+    ("汉中", "baozhong"),
+    ("永安", "jz-adm-57ae3153ae5295412b7e"),
+)
 _等级排序 = {"A": 0, "B": 1, "C": 2, "D": 3}
 _候选偏移 = (
     (0, 0),
@@ -98,6 +111,36 @@ def _解码差分点列(差分点列, 原点经, 原点纬, 比例, 投影函数
         lat = 原点纬 + cy / 比例
         pts.append(投影函数(lon, lat))
     return pts
+
+
+def _解码差分经纬点列(差分点列, 原点经, 原点纬, 比例):
+    pts = []
+    cx, cy = 0, 0
+    for dx, dy in 差分点列:
+        cx += int(dx)
+        cy += int(dy)
+        pts.append((原点经 + cx / 比例, 原点纬 + cy / 比例))
+    return pts
+
+
+def _球面距离km(lon1, lat1, lon2, lat2):
+    r = 6371.0
+    p1 = math.radians(lat1)
+    p2 = math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lon2 - lon1)
+    a = math.sin(dp * 0.5) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl * 0.5) ** 2
+    return 2.0 * r * math.asin(min(1.0, math.sqrt(a)))
+
+
+def _点到线段距离平方(px, py, ax, ay, bx, by):
+    vx, vy = bx - ax, by - ay
+    d2 = vx * vx + vy * vy
+    if d2 <= 1e-12:
+        return (px - ax) ** 2 + (py - ay) ** 2
+    t = max(0.0, min(1.0, ((px - ax) * vx + (py - ay) * vy) / d2))
+    qx, qy = ax + t * vx, ay + t * vy
+    return (px - qx) ** 2 + (py - qy) ** 2
 
 
 def _估算字框(中心x, 中心y, 文本, 字号):
@@ -221,6 +264,10 @@ class 共边地图图层:
             _解码差分点列(arc, ox, oy, sc, 投影函数)
             for arc in geom["arcs"]
         ]
+        self._经纬弧段 = [
+            _解码差分经纬点列(arc, ox, oy, sc)
+            for arc in geom["arcs"]
+        ]
 
         def _拼环(环列表):
             结果 = []
@@ -309,6 +356,7 @@ class 共边地图图层:
         self._加载关隘古道(strategic, 投影函数)
 
         self.邻县映射 = self._构建邻县索引(logistics)
+        self._县经纬 = self._构建县经纬映射(geom)
         self._基础势力 = self._构建基础势力映射(factions)
         self._构建主题色()
 
@@ -416,6 +464,491 @@ class 共边地图图层:
         for cid in 索引:
             索引[cid].sort(key=lambda x: (-x["共边km"], x["entity_id"]))
         return 索引
+
+    def _构建县经纬映射(self, geom):
+        """为全部 195 县建立确定性代表经纬度（优先治所锚点，次取县域主环经纬均值）。"""
+        结果 = {}
+        for cid, s in self.治所映射.items():
+            if s.get("lon") is not None and s.get("lat") is not None:
+                结果[cid] = (float(s["lon"]), float(s["lat"]))
+        for cid, item in sorted((geom.get("counties") or {}).items()):
+            if cid in 结果:
+                continue
+            lons, lats = [], []
+            for spec in item.get("rings", []):
+                for idx in spec:
+                    aid = idx if idx >= 0 else ~idx
+                    seg = self._经纬弧段[aid]
+                    for lon, lat in seg:
+                        lons.append(lon)
+                        lats.append(lat)
+            if lons:
+                结果[cid] = (sum(lons) / len(lons), sum(lats) / len(lats))
+            else:
+                结果[cid] = (110.0, 32.0)
+        return 结果
+
+    def 解析城市锚点(self, 地图数据=None):
+        """把游戏 10 座城池确定性映射至共边县 entity_id（优先采用攻占县表与坐标命中）。"""
+        锚点 = {}
+        城县表 = (self.势力配置 or {}).get("city_capture_counties") or {}
+        if 地图数据 and 地图数据.get("城池"):
+            for 城 in 地图数据["城池"]:
+                名 = 城["名"]
+                wx, wy = self.投影函数(城["经度"], 城["纬度"])
+                命中 = self.命中县(wx, wy)
+                命中id = 命中["entity_id"] if 命中 else None
+                候选 = 城县表.get(名) or []
+                if 候选:
+                    if 命中id in 候选:
+                        锚点[名] = 命中id
+                    elif 候选[0] in self.县们:
+                        锚点[名] = 候选[0]
+                    elif 命中id:
+                        锚点[名] = 命中id
+                elif 命中id:
+                    锚点[名] = 命中id
+        for 名, cid in _默认蜀汉补给枢纽:
+            if 名 not in 锚点 and cid in self.县们:
+                锚点[名] = cid
+        return 锚点
+
+    def _判断路径沿线关隘与古道(self, 世界折线):
+        """按路径先后顺序确定性找出途经的战略关隘/渡口与历史古道/水道。"""
+        if len(世界折线) < 2:
+            return [], []
+        关隘列表 = []
+        已见点 = set()
+        # 节点命中半径：13 世界像素（约 25~35 km 战略控制走廊）
+        点阈值平方 = 13.5 ** 2
+        for seg_idx in range(len(世界折线) - 1):
+            ax, ay = 世界折线[seg_idx]
+            bx, by = 世界折线[seg_idx + 1]
+            for nd in self.战略节点们:
+                nid = nd["node_id"]
+                if nid in 已见点:
+                    continue
+                if _点到线段距离平方(nd["wx"], nd["wy"], ax, ay, bx, by) <= 点阈值平方:
+                    已见点.add(nid)
+                    类 = "雄关" if nd.get("kind") == "pass" else "渡口"
+                    关隘列表.append({
+                        "node_id": nid,
+                        "name": nd["name"],
+                        "kind": nd.get("kind", "pass"),
+                        "label": f"{'◆' if nd.get('kind') == 'pass' else '▽'}{nd['name']}（{类}）",
+                    })
+
+        古道列表 = []
+        已见道 = set()
+        道阈值平方 = 11.5 ** 2
+        for cor in self.古道们:
+            cid = cor["corridor_id"]
+            if cid in 已见道:
+                continue
+            pts = cor["世界点"]
+            if not pts:
+                continue
+            命中点 = 0
+            for px, py in pts:
+                if any(_点到线段距离平方(px, py, 世界折线[i][0], 世界折线[i][1],
+                                   世界折线[i + 1][0], 世界折线[i + 1][1]) <= 道阈值平方
+                       for i in range(len(世界折线) - 1)):
+                    命中点 += 1
+            if 命中点 >= 2 and (命中点 / len(pts)) >= 0.40:
+                已见道.add(cid)
+                古道列表.append(cor["name"])
+        return 关隘列表, 古道列表
+
+    def _边行军参数(self, 起点id, 邻条, 季节系数):
+        lon1, lat1 = self._县经纬.get(起点id, (110.0, 32.0))
+        lon2, lat2 = self._县经纬.get(邻条["entity_id"], (110.0, 32.0))
+        距离km = max(16.0, _球面距离km(lon1, lat1, lon2, lat2))
+        坡度 = float(邻条.get("平均坡度", 0.0))
+        河谷 = bool(邻条.get("河谷走廊", False))
+        地形系数 = (1.0 + 0.14 * 坡度) * (0.85 if 河谷 else 1.0)
+        天数 = max(1.0, (距离km / 28.0) * 地形系数 * 季节系数)
+        return 距离km, 天数, 地形系数
+
+    def 评估补给线(self, 目标id, 局面=None, 己方势力="蜀汉", 季节=None, 城锚点=None):
+        """纯标准库多源确定性 Dijkstra：从己方后方补给枢纽出发，评估到达目标县的补给线状态。
+
+        仅允许穿行己方控制县域（若与东吴已结盟，同步开放东吴控制县域作为友军过境水道/走廊）。
+        状态分三档：「畅通」（目标在己方连通网内）、「前线可及」（敌控目标紧邻己方畅通前哨）、「断绝」。
+        """
+        if 目标id not in self.县们:
+            return {
+                "畅通": False,
+                "状态": "断绝",
+                "补给源": "",
+                "补给路径ids": [],
+                "补给世界折线": [],
+                "补给里程km": 0.0,
+                "补给天数": 0.0,
+                "损耗率": 0.0,
+                "借道东吴": False,
+                "说明": "目标县不存在",
+            }
+        当前季节 = 季节 or (局面 or {}).get("季节") or "秋季"
+        季系 = 季节行军系数.get(当前季节, 1.0)
+        势力表 = self.计算势力归属(局面)
+        已结盟 = bool((局面 or {}).get("已结盟"))
+        允许势力 = {己方势力, "东吴"} if (已结盟 and 己方势力 == "蜀汉") else {己方势力}
+
+        # 收集己方后方补给枢纽（默认蜀汉五城 + 战局中新攻占的城池）
+        枢纽列表 = []
+        已加 = set()
+        锚点表 = 城锚点 or dict(_默认蜀汉补给枢纽)
+        基城们 = ("成都", "江陵", "阆中", "汉中", "永安")
+        for 城名 in 基城们:
+            cid = 锚点表.get(城名)
+            if cid and cid in self.县们 and 势力表.get(cid) == 己方势力 and cid not in 已加:
+                已加.add(cid)
+                枢纽列表.append((城名, cid))
+        for 城条 in (局面 or {}).get("敌方城池") or []:
+            if 城条.get("归属") == 己方势力:
+                城名 = 城条.get("城池")
+                cid = 锚点表.get(城名)
+                if cid and cid in self.县们 and 势力表.get(cid) == 己方势力 and cid not in 已加:
+                    已加.add(cid)
+                    枢纽列表.append((城名, cid))
+
+        # 多源确定性 Dijkstra（仅沿允许势力县域扩展）
+        最佳 = {}  # cid -> (days, km, hops, hub_name, prev_cid)
+        待探 = []
+        for 城名, cid in 枢纽列表:
+            状态 = (0.0, 0.0, 0, 城名, None)
+            最佳[cid] = 状态
+            待探.append((0.0, 0, cid, 城名, 0.0))
+
+        while 待探:
+            最佳idx = min(range(len(待探)), key=待探.__getitem__)
+            cur_days, hops, u, hub, cur_km = 待探.pop(最佳idx)
+            记录 = 最佳.get(u)
+            if 记录 is None or (cur_days, hops) > (记录[0], 记录[2]):
+                continue
+            for 邻 in self.邻县映射.get(u, []):
+                v = 邻["entity_id"]
+                if 势力表.get(v) not in 允许势力:
+                    continue
+                dkm, ddays, _ = self._边行军参数(u, 邻, 季系)
+                # 借道盟友东吴略增协调耗损
+                加权天 = ddays * (1.12 if 势力表.get(v) != 己方势力 else 1.0)
+                nd = cur_days + 加权天
+                nk = cur_km + dkm
+                nh = hops + 1
+                旧 = 最佳.get(v)
+                if 旧 is None or (nd, nh, hub) < (旧[0], 旧[2], 旧[3]):
+                    最佳[v] = (nd, nk, nh, hub, u)
+                    待探.append((nd, nh, v, hub, nk))
+
+        def _回溯(终点):
+            链 = []
+            cur = 终点
+            while cur is not None:
+                链.append(cur)
+                cur = 最佳[cur][4]
+            链.reverse()
+            return 链
+
+        def _构建折线(链):
+            return [self.县们[c]["标注点"] for c in 链 if c in self.县们]
+
+        # 情况 1：目标县本身在己方补给连通网内 → 畅通
+        if 目标id in 最佳:
+            days, km, _, hub, _ = 最佳[目标id]
+            链 = _回溯(目标id)
+            借吴 = any(势力表.get(c) == "东吴" for c in 链)
+            损耗 = min(45.0, round(km / 35.0 * 季系, 1))
+            注 = f"由{hub}直连己方县域（{len(链) - 1} 段 · {km:.0f} km）"
+            if 借吴:
+                注 += " · 含吴蜀盟约借道段"
+            return {
+                "畅通": True,
+                "状态": "畅通",
+                "补给源": hub,
+                "前哨id": 目标id,
+                "前哨名": self.县们[目标id]["name"],
+                "补给路径ids": 链,
+                "补给世界折线": _构建折线(链),
+                "补给里程km": round(km, 1),
+                "补给天数": round(days, 1),
+                "损耗率": 损耗,
+                "借道东吴": 借吴,
+                "说明": 注,
+            }
+
+        # 情况 2：目标为敌控县，检查其邻县是否存在己方畅通前哨 → 前线可及
+        候选前哨 = []
+        for 邻 in self.邻县映射.get(目标id, []):
+            nid = 邻["entity_id"]
+            if nid in 最佳:
+                days, km, hops, hub, _ = 最佳[nid]
+                候选前哨.append((days, hops, nid, hub, km))
+        if 候选前哨:
+            候选前哨.sort()
+            days, _, 前哨id, hub, km = 候选前哨[0]
+            链 = _回溯(前哨id)
+            借吴 = any(势力表.get(c) == "东吴" for c in 链)
+            损耗 = min(50.0, round(km / 32.0 * 季系, 1))
+            前哨名 = self.县们[前哨id]["name"]
+            return {
+                "畅通": True,
+                "状态": "前线可及",
+                "补给源": hub,
+                "前哨id": 前哨id,
+                "前哨名": 前哨名,
+                "补给路径ids": 链,
+                "补给世界折线": _构建折线(链),
+                "补给里程km": round(km, 1),
+                "补给天数": round(days, 1),
+                "损耗率": 损耗,
+                "借道东吴": 借吴,
+                "说明": f"粮草可由{hub}运抵前线集结点「{前哨名}」（{km:.0f} km），攻克目标后即可向前延伸",
+            }
+
+        # 情况 3：深处敌后或自然阻隔带隔断 → 断绝
+        城县表 = (self.势力配置 or {}).get("city_capture_counties") or {}
+        是洛阳区 = 目标id in (城县表.get("洛阳") or [])
+        提示 = "目标位于敌控纵深，己方补给线尚未接通，强行孤军深入将面临断粮风险"
+        if 是洛阳区:
+            敌城状态 = {c.get("城池"): c.get("归属") for c in (局面 or {}).get("敌方城池") or []}
+            if 敌城状态.get("宛城") != 己方势力 and 敌城状态.get("樊城") != 己方势力:
+                提示 = "北伐粮道未通：须先攻克宛城或樊城并推进前线，方可为洛阳战役建立稳固补给线"
+            else:
+                提示 = "宛城/樊城前哨已克（满足北伐粮道前置），但至洛阳间仍有敌控缓冲县，需持续推进前线"
+        return {
+            "畅通": False,
+            "状态": "断绝",
+            "补给源": "",
+            "前哨id": "",
+            "前哨名": "",
+            "补给路径ids": [],
+            "补给世界折线": [],
+            "补给里程km": 0.0,
+            "补给天数": 0.0,
+            "损耗率": 0.0,
+            "借道东吴": False,
+            "说明": 提示,
+        }
+
+    def 规划行军路线(self, 起点id, 终点id, 局面=None, 季节=None, 城锚点=None,
+                     起点名=None, 终点名=None, 己方势力="蜀汉"):
+        """纯标准库确定性 Dijkstra：计算任意两城/两县的行军路线、地形/季节耗时、途经关隘与补给状态。"""
+        if 起点id not in self.县们 or 终点id not in self.县们:
+            return {"可达": False, "原因": "起点或终点县域无效"}
+
+        当前季节 = 季节 or (局面 or {}).get("季节") or "秋季"
+        季系 = 季节行军系数.get(当前季节, 1.0)
+        势力表 = self.计算势力归属(局面)
+        已结盟 = bool((局面 or {}).get("已结盟"))
+        友方势力 = {己方势力, "东吴"} if (已结盟 and 己方势力 == "蜀汉") else {己方势力}
+
+        起显名 = 起点名 or self.县们[起点id]["name"]
+        终显名 = 终点名 or self.县们[终点id]["name"]
+        补给 = self.评估补给线(终点id, 局面=局面, 己方势力=己方势力, 季节=当前季节, 城锚点=城锚点)
+
+        if 起点id == 终点id:
+            pt = self.县们[起点id]["标注点"]
+            return {
+                "可达": True,
+                "起点id": 起点id,
+                "终点id": 终点id,
+                "起点名": 起显名,
+                "终点名": 终显名,
+                "季节": 当前季节,
+                "季节系数": 季系,
+                "路径县ids": [起点id],
+                "路径县名": [self.县们[起点id]["name"]],
+                "世界折线": [pt],
+                "分段详情": [],
+                "总里程km": 0.0,
+                "预计天数": 0.0,
+                "约合回合": 0.0,
+                "平均坡度": 0.0,
+                "河谷段数": 0,
+                "途经关隘": [],
+                "途经古道": [],
+                "敌控阻拦县": [],
+                "补给状态": 补给,
+            }
+
+        最佳 = {起点id: (0.0, 0, None, None)}  # cid -> (score, hops, prev_cid, edge_dict)
+        待探 = [(0.0, 0, 起点id)]
+        while 待探:
+            最佳idx = min(range(len(待探)), key=待探.__getitem__)
+            score, hops, u = 待探.pop(最佳idx)
+            记录 = 最佳.get(u)
+            if 记录 is None or (score, hops) > (记录[0], 记录[1]):
+                continue
+            if u == 终点id:
+                break
+            for 邻 in self.邻县映射.get(u, []):
+                v = 邻["entity_id"]
+                dkm, ddays, _ = self._边行军参数(u, 邻, 季系)
+                敌控 = 势力表.get(v) not in 友方势力
+                ns = score + ddays * (1.15 if 敌控 else 1.0)
+                nh = hops + 1
+                旧 = 最佳.get(v)
+                if 旧 is None or (ns, nh) < (旧[0], 旧[1]):
+                    最佳[v] = (ns, nh, u, 邻)
+                    待探.append((ns, nh, v))
+
+        if 终点id not in 最佳:
+            return {
+                "可达": False,
+                "起点id": 起点id,
+                "终点id": 终点id,
+                "起点名": 起显名,
+                "终点名": 终显名,
+                "季节": 当前季节,
+                "原因": f"「{起显名}」至「{终显名}」被宏观自然阻隔带完全隔断，暂无贯通道路",
+                "补给状态": 补给,
+            }
+
+        链 = []
+        边链 = []
+        cur = 终点id
+        while cur is not None:
+            链.append(cur)
+            _, _, prev, edge = 最佳[cur]
+            if edge is not None:
+                边链.append((prev, cur, edge))
+            cur = prev
+        链.reverse()
+        边链.reverse()
+
+        世界折线 = [self.县们[c]["标注点"] for c in 链]
+        分段 = []
+        总里程 = 0.0
+        总天数 = 0.0
+        坡度之和 = 0.0
+        河谷数 = 0
+        敌控县 = []
+        for u, v, edge in 边链:
+            dkm, ddays, _ = self._边行军参数(u, edge, 季系)
+            总里程 += dkm
+            总天数 += ddays
+            坡 = float(edge.get("平均坡度", 0.0))
+            坡度之和 += 坡
+            是河 = bool(edge.get("河谷走廊", False))
+            if 是河:
+                河谷数 += 1
+            v归属 = 势力表.get(v, "群雄")
+            敌控 = v归属 not in 友方势力
+            if 敌控:
+                敌控县.append(f"{self.县们[v]['name']}（{v归属}）")
+            分段.append({
+                "from_id": u,
+                "to_id": v,
+                "起点县": self.县们[u]["name"],
+                "终点县": self.县们[v]["name"],
+                "距离km": round(dkm, 1),
+                "平均坡度": round(坡, 1),
+                "河谷走廊": 是河,
+                "天数": round(ddays, 1),
+                "归属": v归属,
+                "敌控": 敌控,
+            })
+
+        关隘列表, 古道列表 = self._判断路径沿线关隘与古道(世界折线)
+        return {
+            "可达": True,
+            "起点id": 起点id,
+            "终点id": 终点id,
+            "起点名": 起显名,
+            "终点名": 终显名,
+            "季节": 当前季节,
+            "季节系数": 季系,
+            "路径县ids": 链,
+            "路径县名": [self.县们[c]["name"] for c in 链],
+            "世界折线": 世界折线,
+            "分段详情": 分段,
+            "总里程km": round(总里程, 1),
+            "预计天数": round(总天数, 1),
+            "约合回合": round(总天数 / 30.0, 1),
+            "平均坡度": round(坡度之和 / max(len(分段), 1), 1),
+            "河谷段数": 河谷数,
+            "途经关隘": 关隘列表,
+            "途经古道": 古道列表,
+            "敌控阻拦县": 敌控县,
+            "补给状态": 补给,
+        }
+
+    def 绘制行军预览(self, 画布, 规划):
+        """在地图上绘制 M2-B 行军推演路线（友军段/敌控突破段）与实时己方补给线。"""
+        if not 规划 or not 规划.get("可达"):
+            return
+        缩放, 偏x, 偏y = 画布.缩放, 画布.偏移x, 画布.偏移y
+        底边 = 资产.地图颜色("城池描边")
+        行军色 = 资产.地图颜色("行军线")
+        敌段色 = 资产.地图颜色("行军敌段")
+        补给色 = 资产.地图颜色("补给畅通")
+        断绝色 = 资产.地图颜色("补给断绝")
+        字色 = 资产.地图颜色("标签字")
+
+        def _转屏(wx, wy):
+            return wx * 缩放 + 偏x, wy * 缩放 + 偏y
+
+        # 1. 先画己方实时补给线（若存在畅通/前线可及补给链）
+        补给 = 规划.get("补给状态") or {}
+        补折 = 补给.get("补给世界折线") or []
+        if len(补折) >= 2:
+            flat = []
+            for wx, wy in 补折:
+                sx, sy = _转屏(wx, wy)
+                flat.extend((sx, sy))
+            画布.create_line(
+                flat, fill=底边, width=5.6, capstyle="round", joinstyle="round",
+                tags=("地图", "共边疆域", "共边行军预览", "共边补给线"),
+            )
+            画布.create_line(
+                flat, fill=补给色, width=2.8, capstyle="round", joinstyle="round",
+                tags=("地图", "共边疆域", "共边行军预览", "共边补给线"),
+            )
+
+        # 2. 再画行军分段（友军行军段实线 / 敌控突破段虚线）
+        分段们 = 规划.get("分段详情") or []
+        for 段 in 分段们:
+            p0 = self.县们[段["from_id"]]["标注点"]
+            p1 = self.县们[段["to_id"]]["标注点"]
+            x0, y0 = _转屏(*p0)
+            x1, y1 = _转屏(*p1)
+            主色 = 敌段色 if 段["敌控"] else 行军色
+            画布.create_line(
+                x0, y0, x1, y1, fill=底边, width=6.2, capstyle="round",
+                tags=("地图", "共边疆域", "共边行军预览", "共边行军线"),
+            )
+            画布.create_line(
+                x0, y0, x1, y1, fill=主色, width=3.4, capstyle="round",
+                dash=(8, 4) if 段["敌控"] else (),
+                tags=("地图", "共边疆域", "共边行军预览", "共边行军线"),
+            )
+
+        # 3. 途径节点与起止徽标
+        折线 = 规划.get("世界折线") or []
+        for idx, (wx, wy) in enumerate(折线):
+            sx, sy = _转屏(wx, wy)
+            if idx == 0 or idx == len(折线) - 1:
+                是起 = (idx == 0)
+                徽色 = 补给色 if 是起 else (行军色 if 补给.get("畅通") else 断绝色)
+                r = 8.5
+                画布.create_oval(
+                    sx - r, sy - r, sx + r, sy + r,
+                    fill=徽色, outline=底边, width=1.8,
+                    tags=("地图", "共边疆域", "共边行军预览", "共边行军标记"),
+                )
+                画布.create_text(
+                    sx, sy, text="起" if 是起 else "终", fill=底边,
+                    font=资产.字体("标题", 资产.字号("地图图例", 8), True),
+                    tags=("地图", "共边疆域", "共边行军预览", "共边行军标记"),
+                )
+            else:
+                r = 3.2
+                画布.create_oval(
+                    sx - r, sy - r, sx + r, sy + r,
+                    fill=底边, outline=字色, width=1.2,
+                    tags=("地图", "共边疆域", "共边行军预览", "共边行军节点"),
+                )
 
     def _构建基础势力映射(self, factions):
         if not factions:

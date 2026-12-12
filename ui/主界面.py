@@ -340,6 +340,7 @@ class 主窗口(tk.Tk):
         self.态势文本.configure(yscrollcommand=滚.set, state="disabled")
         self.书.add(态势框, text="  战区态势图（文字版·调试用）  ")
         self._建地名志页()
+        self._建行军补给页()
 
         # 右：行动 + 存档位
         右 = ttk.Frame(self, padding=(6, 0, 12, 8))
@@ -375,6 +376,12 @@ class 主窗口(tk.Tk):
         self.地名志标题.pack(side="left")
         右侧钮 = ttk.Frame(顶条)
         右侧钮.pack(side="right")
+        self.地名志设起钮 = ttk.Button(右侧钮, text="设为行军起点", width=12,
+                                 command=lambda: self._地名志设行军端点("起"), state="disabled")
+        self.地名志设起钮.pack(side="left", padx=(0, 4))
+        self.地名志设终钮 = ttk.Button(右侧钮, text="设为行军终点", width=12,
+                                 command=lambda: self._地名志设行军端点("终"), state="disabled")
+        self.地名志设终钮.pack(side="left", padx=(0, 4))
         self.地名志居中钮 = ttk.Button(右侧钮, text="地图居中该县", width=12,
                                  command=self._地名志居中当前县, state="disabled")
         self.地名志居中钮.pack(side="left", padx=(0, 4))
@@ -426,6 +433,8 @@ class 主窗口(tk.Tk):
 
         if not 详情:
             self.地名志标题.configure(text="点击地图上任意县域，查看完整地名志、相邻县与史料注记")
+            self.地名志设起钮.configure(state="disabled")
+            self.地名志设终钮.configure(state="disabled")
             self.地名志居中钮.configure(state="disabled")
             self.地名志清除钮.configure(state="disabled")
             self.地名志文本.insert(
@@ -440,6 +449,8 @@ class 主窗口(tk.Tk):
         繁体 = f"（繁：{详情['繁体']}）" if 详情.get("繁体") and 详情["繁体"] != 详情["县"] else ""
         标题 = f"{详情['县']}{繁体}　｜　{详情.get('郡', '—')} · {详情.get('州', '—')}　[{详情.get('切面', '208-09')} 切面]"
         self.地名志标题.configure(text=标题)
+        self.地名志设起钮.configure(state="normal")
+        self.地名志设终钮.configure(state="normal")
         self.地名志居中钮.configure(state="normal")
         self.地名志清除钮.configure(state="normal")
 
@@ -528,6 +539,199 @@ class 主窗口(tk.Tk):
         详情 = self.图谱.聚焦县(目标id)
         if 详情 is not None:
             self.县域被点击(详情, 切页=True)
+
+    def _建行军补给页(self):
+        """M2-B 确定性行军路径、地形/季节耗时与己方补给线预览标签页。"""
+        self.行军页 = ttk.Frame(self.书, padding=(6, 4, 6, 4))
+        self.行军页.columnconfigure(0, weight=5)
+        self.行军页.columnconfigure(1, weight=5)
+        self.行军页.rowconfigure(1, weight=1)
+
+        self._行军选项映射 = {}
+        self.行军段行映射 = {}
+        城市顺序 = ("汉中", "成都", "江陵", "阆中", "永安", "上庸", "襄阳", "樊城", "宛城", "洛阳")
+        锚点表 = self.图谱.城市锚点 if self.图谱 is not None else {}
+        选项名 = []
+        for 城名 in 城市顺序:
+            if 城名 in 锚点表:
+                self._行军选项映射[城名] = 锚点表[城名]
+                选项名.append(城名)
+
+        顶条 = ttk.Frame(self.行军页)
+        顶条.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 4))
+        ttk.Label(顶条, text="起点：", style="次.TLabel").pack(side="left")
+        self.行军起点变量 = tk.StringVar(value=选项名[0] if 选项名 else "")
+        self.行军起点控件 = ttk.Combobox(
+            顶条, textvariable=self.行军起点变量, values=选项名, state="readonly", width=11,
+        )
+        self.行军起点控件.pack(side="left", padx=(0, 8))
+        ttk.Label(顶条, text="终点：", style="次.TLabel").pack(side="left")
+        默认终 = "洛阳" if "洛阳" in 选项名 else (选项名[-1] if 选项名 else "")
+        self.行军终点变量 = tk.StringVar(value=默认终)
+        self.行军终点控件 = ttk.Combobox(
+            顶条, textvariable=self.行军终点变量, values=选项名, state="readonly", width=11,
+        )
+        self.行军终点控件.pack(side="left", padx=(0, 8))
+        self.行军推演钮 = ttk.Button(顶条, text="推演路线", width=10, command=lambda: self._执行行军推演(聚焦=True))
+        self.行军推演钮.pack(side="left", padx=(0, 4))
+        self.行军清除钮 = ttk.Button(顶条, text="清除路线", width=9, command=self._清除行军推演)
+        self.行军清除钮.pack(side="left", padx=(0, 10))
+        self.行军简报 = ttk.Label(顶条, text="可在下拉选城，或在「县域地名志」任选两县推演", style="次.TLabel")
+        self.行军简报.pack(side="left")
+        if self.共边数据 is None or not 选项名:
+            self.行军起点控件.state(["disabled"])
+            self.行军终点控件.state(["disabled"])
+            self.行军推演钮.state(["disabled"])
+            self.行军清除钮.state(["disabled"])
+
+        左框 = ttk.Frame(self.行军页)
+        左框.grid(row=1, column=0, sticky="nsew", padx=(0, 6))
+        左框.rowconfigure(0, weight=1)
+        左框.columnconfigure(0, weight=1)
+        self.行军摘要文本 = tk.Text(
+            左框, wrap="word", font=资产.字体("正文", 资产.字号("小字", 9)),
+            bg=资产.颜色("面板底"), fg=资产.颜色("主字"),
+            relief="flat", padx=8, pady=4, height=7,
+        )
+        self.行军摘要文本.grid(row=0, column=0, sticky="nsew")
+        左滚 = ttk.Scrollbar(左框, orient="vertical", command=self.行军摘要文本.yview)
+        左滚.grid(row=0, column=1, sticky="ns")
+        self.行军摘要文本.configure(yscrollcommand=左滚.set, state="disabled")
+
+        右框 = ttk.Frame(self.行军页)
+        右框.grid(row=1, column=1, sticky="nsew")
+        右框.rowconfigure(0, weight=1)
+        右框.columnconfigure(0, weight=1)
+        列 = ("段", "路段", "里程", "地形", "天数", "归属")
+        宽 = (32, 102, 52, 68, 44, 52)
+        self.行军段表 = ttk.Treeview(右框, columns=列, show="headings", height=6)
+        for 名, w in zip(列, 宽):
+            self.行军段表.heading(名, text=名)
+            self.行军段表.column(名, width=w, anchor="center")
+        self.行军段表.tag_configure("偶", background=资产.颜色("行底斑马"))
+        self.行军段表.grid(row=0, column=0, sticky="nsew")
+        右滚 = ttk.Scrollbar(右框, orient="vertical", command=self.行军段表.yview)
+        右滚.grid(row=0, column=1, sticky="ns")
+        self.行军段表.configure(yscrollcommand=右滚.set)
+        self.行军段表.bind("<Double-1>", self._行军段双击定位)
+
+        self.书.add(self.行军页, text="  行军与补给  ")
+        self._刷新行军显示(None)
+
+    def _登记行军县选项(self, 详情):
+        标签 = f"{详情['县']}（{详情.get('郡', '')}）"
+        self._行军选项映射[标签] = 详情["entity_id"]
+        现值 = list(self.行军起点控件["values"])
+        if 标签 not in 现值:
+            现值.append(标签)
+            self.行军起点控件.configure(values=现值)
+            self.行军终点控件.configure(values=现值)
+        return 标签
+
+    def _地名志设行军端点(self, 端):
+        if not self.当前选中县 or self.图谱 is None:
+            return
+        标签 = self._登记行军县选项(self.当前选中县)
+        if 端 == "起":
+            self.行军起点变量.set(标签)
+        else:
+            self.行军终点变量.set(标签)
+        self.书.select(self.行军页)
+        self._执行行军推演(聚焦=True)
+
+    def _执行行军推演(self, 聚焦=True):
+        if self.图谱 is None or self.共边数据 is None:
+            return
+        起名 = self.行军起点变量.get()
+        终名 = self.行军终点变量.get()
+        起id = self._行军选项映射.get(起名)
+        终id = self._行军选项映射.get(终名)
+        if not 起id or not 终id:
+            self._设状态("请先选择有效的行军起点与终点")
+            return
+        规划 = self.图谱.设行军规划(起id, 终id, 起点名=起名, 终点名=终名, 聚焦=聚焦)
+        self._刷新行军显示(规划)
+        if 规划 and 规划.get("可达"):
+            补 = 规划.get("补给状态") or {}
+            self._设状态(
+                f"行军推演：{起名} → {终名} · {规划['总里程km']:.0f} km / 约 {规划['预计天数']:.1f} 天"
+                f"（{规划['季节']}） · 补给线：{补.get('状态', '—')}"
+            )
+        elif 规划:
+            self._设状态(规划.get("原因", "目标不可达"))
+
+    def _清除行军推演(self):
+        if self.图谱 is not None:
+            self.图谱.清除行军规划()
+        self._刷新行军显示(None)
+        self._设状态("已清除地图行军与补给线预览")
+
+    def _行军段双击定位(self, 事件=None):
+        选中 = self.行军段表.selection()
+        if not 选中 or self.图谱 is None:
+            return
+        目标id = self.行军段行映射.get(选中[0])
+        if not 目标id:
+            return
+        详 = self.图谱.聚焦县(目标id)
+        if 详 is not None:
+            self._刷新地名志显示(详)
+
+    def _刷新行军显示(self, 规划):
+        self.行军段行映射 = {}
+        for 项 in self.行军段表.get_children():
+            self.行军段表.delete(项)
+        self.行军摘要文本.configure(state="normal")
+        self.行军摘要文本.delete("1.0", "end")
+
+        if not 规划:
+            self.行军简报.configure(text="可在下拉选城，或在「县域地名志」任选两县推演")
+            self.行军摘要文本.insert(
+                "end",
+                "尚未开启行军路线推演。\n\n"
+                "· 选择任意两城（或在地图点选县域后点「设为行军起点/终点」），再点「推演路线」；\n"
+                "· 基于 graph_logistics.json 纯标准库确定性 Dijkstra，综合地形坡度、河谷走廊与当前季节估算耗时，\n"
+                "  并按实时战局判定己方后方补给线是否畅通（攻城推进或季节更替时自动刷新）。",
+            )
+            self.行军摘要文本.configure(state="disabled")
+            return
+
+        if not 规划.get("可达"):
+            self.行军简报.configure(text=f"不可达：{规划.get('起点名', '')} → {规划.get('终点名', '')}")
+            self.行军摘要文本.insert("end", f"【不可达】{规划.get('原因', '路径受阻')}\n")
+            self.行军摘要文本.configure(state="disabled")
+            return
+
+        补 = 规划.get("补给状态") or {}
+        关隘文 = "、".join(x["label"] for x in (规划.get("途经关隘") or [])) or "无重要关隘/渡口"
+        古道文 = "、".join(规划.get("途经古道") or []) or "普通郡县道"
+        敌控们 = 规划.get("敌控阻拦县") or []
+        敌控文 = f"{len(敌控们)} 县（" + "、".join(敌控们[:6]) + ("…" if len(敌控们) > 6 else "") + "）" if 敌控们 else "全程友军控制（无敌控阻拦）"
+        self.行军简报.configure(
+            text=f"{规划['起点名']} → {规划['终点名']}：{规划['总里程km']:.0f} km · 约 {规划['预计天数']:.1f} 天（{规划['约合回合']:.1f} 回合） · 补给「{补.get('状态', '—')}」"
+        )
+        行们 = [
+            f"【推演路径】{' → '.join(规划.get('路径县名') or [])}",
+            f"【里程耗时】总计 {规划['总里程km']:.1f} km · 约 {规划['预计天数']:.1f} 天（约 {规划['约合回合']:.1f} 回合）",
+            f"【地形季节】当前{规划['季节']}（系数 ×{规划['季节系数']:.2f}） · 平均坡度 {规划['平均坡度']:.1f}° · 河谷段 {规划['河谷段数']} 处",
+            f"【途经险要】关隘/渡口：{关隘文}",
+            f"【历史通道】{古道文}",
+            f"【敌控阻拦】{敌控文}",
+            f"【补给评估】{补.get('状态', '—')}（损耗估算 {补.get('损耗率', 0.0):.1f}%）—— {补.get('说明', '')}",
+            "（注：本页基于共边交通图进行确定性战略推演，不改变已冻结的 v0.3.0 引擎战斗结算）",
+        ]
+        self.行军摘要文本.insert("end", "\n".join(行们))
+        self.行军摘要文本.configure(state="disabled")
+
+        for 序, 段 in enumerate(规划.get("分段详情") or [], 1):
+            地形 = f"{'河谷 ' if 段['河谷走廊'] else ''}坡{段['平均坡度']:.1f}°"
+            归属 = f"{段['归属']}{'·敌' if 段['敌控'] else ''}"
+            行号 = self.行军段表.insert(
+                "", "end",
+                values=(str(序), f"{段['起点县']}→{段['终点县']}", f"{段['距离km']:.0f}km", 地形, f"{段['天数']:.1f}天", 归属),
+                tags=("偶",) if 序 % 2 == 0 else (),
+            )
+            self.行军段行映射[行号] = 段["to_id"]
 
     def _建局势面板(self, 父):
         框 = ttk.LabelFrame(父, text=" 局势 ", padding=(10, 6, 10, 8))
@@ -794,6 +998,10 @@ class 主窗口(tk.Tk):
                     最新详 = self.共边数据.县详情(self.当前选中县["entity_id"], 局面=局面)
                     if 最新详 is not None:
                         self._刷新地名志显示(最新详)
+                if self.图谱.当前行军规划 is not None:
+                    最新规 = self.图谱.刷新行军规划()
+                    self._刷新行军显示(最新规)
+                    self.图谱.重绘(局面)
 
     # ── 地图 ──
     def _地图缩放(self, 因子):
@@ -1252,6 +1460,19 @@ def 自检():
             窗口.update()
             记("清除选中后画布不留选中高亮图元",
               not [x for x in 窗口.图谱.find_all() if "共边选中县" in 窗口.图谱.gettags(x)])
+            # —— M2-B 确定性行军路径与补给线预览自检 ——
+            窗口.行军起点变量.set("汉中")
+            窗口.行军终点变量.set("洛阳")
+            窗口._执行行军推演(聚焦=False)
+            窗口.update()
+            行军项 = [x for x in 窗口.图谱.find_all() if "共边行军预览" in 窗口.图谱.gettags(x)]
+            规划 = 窗口.图谱.当前行军规划 or {}
+            记(f"M2-B 行军推演渲染（汉中→洛阳：{规划.get('总里程km', 0):.0f} km / {len(行军项)} 图元 / 补给 {(规划.get('补给状态') or {}).get('状态', '?')}）",
+              bool(规划.get("可达")) and len(行军项) > 0 and (规划.get("补给状态") or {}).get("状态") == "断绝")
+            窗口._清除行军推演()
+            窗口.update()
+            记("清除行军推演后画布不留路径图元",
+              not [x for x in 窗口.图谱.find_all() if "共边行军预览" in 窗口.图谱.gettags(x)])
         else:
             记("十三州共边地图运行包未载入：" + "；".join(窗口.共边问题[:1]), False)
 

@@ -273,6 +273,8 @@ class 地图画布(tk.Canvas):
         self.显示关隘古道 = True       # M2-A 历史关隘、渡口与古道通道（默认开启）
         self.显示山川地貌 = True       # 升级 2：商用安全立体山川阴影 + WorldCover 真实宽幅江湖
         self._共边地貌图 = None        # 留强引用防止 PhotoImage 被回收成空白
+        self.城市锚点 = 共边数据.解析城市锚点(数据) if (共边数据 is not None and 数据) else {}
+        self.当前行军规划 = None        # M2-B 确定性行军路线与补给线预览结果
         # ── 官方底图（可选非边界底图，默认关闭：关闭时缩放与绘制不受影响）──
         self.显示底图 = False
         self.底图层 = None            # ui/底图.py 的 底图图层
@@ -302,6 +304,7 @@ class 地图画布(tk.Canvas):
             self.悬停县 = None
             self.悬停战略点 = None
             self.选中县 = None
+            self.当前行军规划 = None
         self.重绘()
 
     def 设视图模式(self, 模式):
@@ -324,6 +327,56 @@ class 地图画布(tk.Canvas):
         self.显示山川地貌 = bool(显示)
         if not self.显示山川地貌:
             self._共边地貌图 = None
+        self.重绘()
+
+    def 设行军规划(self, 起点id, 终点id, 起点名=None, 终点名=None, 聚焦=False):
+        """规划并高亮显示两城/两县的确定性行军路线与己方补给线（M2-B）。"""
+        if self.共边 is None:
+            return None
+        规划 = self.共边.规划行军路线(
+            起点id, 终点id,
+            局面=self.局面,
+            城锚点=self.城市锚点,
+            起点名=起点名,
+            终点名=终点名,
+        )
+        self.当前行军规划 = 规划 if 规划.get("可达") else None
+        if 聚焦 and self.当前行军规划 is not None:
+            点们 = list(self.当前行军规划.get("世界折线") or [])
+            补折 = (self.当前行军规划.get("补给状态") or {}).get("补给世界折线") or []
+            点们.extend(补折)
+            if 点们:
+                宽 = max(self.winfo_width(), 200)
+                高 = max(self.winfo_height(), 200)
+                x0 = min(p[0] for p in 点们) - 32.0
+                x1 = max(p[0] for p in 点们) + 32.0
+                y0 = min(p[1] for p in 点们) - 28.0
+                y1 = max(p[1] for p in 点们) + 28.0
+                新缩 = min(宽 / max(x1 - x0, 60.0), 高 / max(y1 - y0, 60.0)) * 0.86
+                self.缩放 = max(self.最小缩放, min(self.最大缩放, min(新缩, 4.5)))
+                self.偏移x = (宽 - (x1 - x0) * self.缩放) * 0.5 - x0 * self.缩放
+                self.偏移y = (高 - (y1 - y0) * self.缩放) * 0.5 - y0 * self.缩放
+        self.重绘()
+        return 规划
+
+    def 刷新行军规划(self):
+        """按最新战局与季节重算当前激活的行军与补给线预览。"""
+        if self.共边 is None or not self.当前行军规划:
+            return None
+        旧 = self.当前行军规划
+        新 = self.共边.规划行军路线(
+            旧["起点id"], 旧["终点id"],
+            局面=self.局面,
+            城锚点=self.城市锚点,
+            起点名=旧.get("起点名"),
+            终点名=旧.get("终点名"),
+        )
+        self.当前行军规划 = 新 if 新.get("可达") else None
+        return 新
+
+    def 清除行军规划(self):
+        """清除地图上的行军推演与补给线高亮。"""
+        self.当前行军规划 = None
         self.重绘()
 
     def 设选中县(self, entity_id, 居中=False):
@@ -560,6 +613,8 @@ class 地图画布(tk.Canvas):
             self._画水系()                 # 兜底模式：Natural Earth 河流与湖泊
         if 用共边 and self.显示关隘古道 and self.共边.含关隘古道():
             self.共边.绘制关隘古道(self)   # M2-A 历史古道、雄关与大津渡口
+        if 用共边 and self.当前行军规划 and self.当前行军规划.get("可达"):
+            self.共边.绘制行军预览(self, self.当前行军规划)  # M2-B 确定性行军路线与补给线
         if 用共边 and self.选中县:
             self.共边.绘制选中县(self, self.选中县)
         if 用共边:
@@ -1032,6 +1087,11 @@ class 地图画布(tk.Canvas):
                 行们.append((f"关隘古道：◆ 雄关 {统['关隘数']} 座 · ▽ 大津 {统['渡口数']} 处"
                             f" · 虚线古道/水道 {统['古道数']} 条（悬停查看险要说明）",
                             资产.地图颜色("古道")))
+            if self.当前行军规划 and self.当前行军规划.get("可达"):
+                补 = self.当前行军规划.get("补给状态") or {}
+                行们.append((f"行军推演（{self.当前行军规划['起点名']}→{self.当前行军规划['终点名']}）："
+                            f"金线友军段 / 红虚线敌控段 / 绿线己方补给线（当前：{补.get('状态', '—')}）",
+                            资产.地图颜色("行军线")))
         if self.共边 and self.显示共边 and self.共边.含山川河网():
             统 = self.共边.统计()
             地貌注 = " + 立体山影/真实江湖" if (self.显示山川地貌 and self.共边.含地貌叠加()) else ""

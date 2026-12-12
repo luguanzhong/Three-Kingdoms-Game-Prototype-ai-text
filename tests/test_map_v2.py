@@ -185,6 +185,54 @@ class 共边运行包校验(unittest.TestCase):
         for lic in ro_meta.get("commercial_licenses") or []:
             self.assertIn(lic, ("Public_Domain", "CC0_1_0", "CC_BY_4_0", "Copernicus_Open", "MIT"))
 
+    def test_M2B确定性行军路径季节系数与补给线状态(self):
+        数据, _ = 地图.载入地图数据()
+        图层, _ = 地图.载入共边地图()
+        self.assertIsNotNone(图层)
+        锚点 = 图层.解析城市锚点(数据)
+        for 城名 in ("成都", "江陵", "阆中", "汉中", "永安", "襄阳", "樊城", "宛城", "上庸", "洛阳"):
+            self.assertIn(城名, 锚点, f"缺少城池锚点：{城名}")
+
+        # 1. 严格确定性 + 成都→汉中（友军畅通 + 剑阁/阳平关 + 金牛道）
+        规1 = 图层.规划行军路线(锚点["成都"], 锚点["汉中"], 季节="秋季", 城锚点=锚点, 起点名="成都", 终点名="汉中")
+        规2 = 图层.规划行军路线(锚点["成都"], 锚点["汉中"], 季节="秋季", 城锚点=锚点, 起点名="成都", 终点名="汉中")
+        self.assertEqual(规1, 规2, "同输入两次推演必须字节级一致（零随机）")
+        self.assertTrue(规1["可达"])
+        self.assertEqual(规1["敌控阻拦县"], [])
+        关名 = {x["name"] for x in 规1["途经关隘"]}
+        self.assertIn("剑阁", 关名)
+        self.assertIn("阳平关", 关名)
+        self.assertIn("金牛道", 规1["途经古道"])
+        self.assertEqual(规1["补给状态"]["状态"], "畅通")
+
+        # 2. 汉中→洛阳：冬季耗时显著大于秋季，且未取宛/樊时补给断绝
+        秋洛 = 图层.规划行军路线(锚点["汉中"], 锚点["洛阳"], 季节="秋季", 城锚点=锚点, 起点名="汉中", 终点名="洛阳")
+        冬洛 = 图层.规划行军路线(锚点["汉中"], 锚点["洛阳"], 季节="冬季", 城锚点=锚点, 起点名="汉中", 终点名="洛阳")
+        self.assertTrue(秋洛["可达"] and 冬洛["可达"])
+        self.assertGreater(冬洛["预计天数"], 秋洛["预计天数"] * 1.35)
+        self.assertEqual(秋洛["补给状态"]["状态"], "断绝")
+        self.assertIn("宛城", 秋洛["补给状态"]["说明"])
+
+        # 3. 襄阳初始为「前线可及」，模拟攻占襄阳后实时翻转为「畅通」
+        初襄 = 图层.评估补给线(锚点["襄阳"], 城锚点=锚点)
+        self.assertEqual(初襄["状态"], "前线可及")
+        占襄 = 图层.评估补给线(锚点["襄阳"], 局面={"敌方城池": [{"城池": "襄阳", "归属": "蜀汉"}]}, 城锚点=锚点)
+        self.assertEqual(占襄["状态"], "畅通")
+
+        # 4. 吴蜀结盟开放东吴过境补给
+        东吴县 = [cid for cid, fac in 图层._基础势力.items() if fac == "东吴" and 图层.邻县映射.get(cid)]
+        self.assertTrue(东吴县)
+        未盟数 = sum(1 for cid in 东吴县 if 图层.评估补给线(cid, 局面={"已结盟": False}, 城锚点=锚点)["状态"] == "畅通")
+        已盟数 = sum(1 for cid in 东吴县 if 图层.评估补给线(cid, 局面={"已结盟": True}, 城锚点=锚点)["状态"] == "畅通")
+        self.assertEqual(未盟数, 0)
+        self.assertGreater(已盟数, 5)
+
+        # 5. 被深山阻隔带隔断的孤立县返回不可达，不抛异常
+        孤立 = [cid for cid in 图层.县们 if not 图层.邻县映射.get(cid)]
+        if 孤立:
+            断 = 图层.规划行军路线(锚点["汉中"], 孤立[0], 城锚点=锚点)
+            self.assertFalse(断["可达"])
+
 
 class 共边画布渲染测试(unittest.TestCase):
 
@@ -394,6 +442,24 @@ class 共边画布渲染测试(unittest.TestCase):
         self.画布.设显示山川地貌(True)
         self.根.update()
         self.assertEqual(len([x for x in self.画布.find_all() if "共边地貌" in self.画布.gettags(x)]), 1)
+
+    def test_M2B画布行军与补给线渲染及清除(self):
+        self.画布.适应全图()
+        self.根.update()
+        锚点 = self.画布.城市锚点
+        规划 = self.画布.设行军规划(锚点["汉中"], 锚点["上庸"], 起点名="汉中", 终点名="上庸", 聚焦=True)
+        self.根.update()
+        self.assertTrue(规划["可达"])
+        行军项 = [x for x in self.画布.find_all() if "共边行军预览" in self.画布.gettags(x)]
+        补给项 = [x for x in self.画布.find_all() if "共边补给线" in self.画布.gettags(x)]
+        标记项 = [x for x in self.画布.find_all() if "共边行军标记" in self.画布.gettags(x)]
+        self.assertGreater(len(行军项), 4)
+        self.assertGreater(len(补给项), 0)
+        self.assertGreaterEqual(len(标记项), 4)  # 起点圆+字 + 终点圆+字
+
+        self.画布.清除行军规划()
+        self.根.update()
+        self.assertEqual([x for x in self.画布.find_all() if "共边行军预览" in self.画布.gettags(x)], [])
 
 
 if __name__ == "__main__":
