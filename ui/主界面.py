@@ -341,6 +341,7 @@ class 主窗口(tk.Tk):
         self.书.add(态势框, text="  战区态势图（文字版·调试用）  ")
         self._建地名志页()
         self._建行军补给页()
+        self._建民生页()
 
         # 右：行动 + 存档位
         右 = ttk.Frame(self, padding=(6, 0, 12, 8))
@@ -656,6 +657,130 @@ class 主窗口(tk.Tk):
 
         self.书.add(self.行军页, text="  行军与补给  ")
         self._刷新行军显示(None)
+
+    def _建民生页(self):
+        """M4-B 治国与民生标签页：展示各治区人口/农桑/归顺度/太守/税粮，支持任命太守与颁布政令。"""
+        self.民生页 = ttk.Frame(self.书, padding=(6, 4, 6, 4))
+        self.民生页.columnconfigure(0, weight=1)
+        self.民生页.rowconfigure(1, weight=1)
+
+        顶条 = ttk.Frame(self.民生页)
+        顶条.grid(row=0, column=0, sticky="ew", pady=(0, 4))
+        self.民生概览标签 = ttk.Label(顶条, text="治国与民生：就绪", style="次.TLabel")
+        self.民生概览标签.pack(side="left")
+
+        操作区 = ttk.Frame(顶条)
+        操作区.pack(side="right")
+        ttk.Label(操作区, text="太守：", style="次.TLabel").pack(side="left")
+        self.太守人选变量 = tk.StringVar(value="")
+        self.太守人选控件 = ttk.Combobox(
+            操作区, textvariable=self.太守人选变量, values=(), state="readonly", width=9,
+        )
+        self.太守人选控件.pack(side="left", padx=(0, 4))
+        self.任命太守钮 = ttk.Button(操作区, text="任命太守", width=9, command=self._点击任命太守)
+        self.任命太守钮.pack(side="left", padx=(0, 8))
+        self.兴农钮 = ttk.Button(操作区, text="兴修农桑", width=9, command=lambda: self._点击颁布政令("兴修农桑"))
+        self.兴农钮.pack(side="left", padx=(0, 4))
+        self.安抚钮 = ttk.Button(操作区, text="安抚归顺", width=9, command=lambda: self._点击颁布政令("安抚归顺"))
+        self.安抚钮.pack(side="left", padx=(0, 4))
+        self.减税钮 = ttk.Button(操作区, text="轻徭薄赋", width=9, command=lambda: self._点击颁布政令("轻徭薄赋"))
+        self.减税钮.pack(side="left")
+
+        表框 = ttk.Frame(self.民生页)
+        表框.grid(row=1, column=0, sticky="nsew")
+        表框.rowconfigure(0, weight=1)
+        表框.columnconfigure(0, weight=1)
+        列 = ("治区", "类型", "人口", "农桑", "归顺度", "太守", "每回合税粮")
+        宽 = (76, 68, 76, 52, 58, 66, 78)
+        self.民生表 = ttk.Treeview(表框, columns=列, show="headings", height=6)
+        for 名, w in zip(列, 宽):
+            self.民生表.heading(名, text=名)
+            self.民生表.column(名, width=w, anchor="center")
+        self.民生表.tag_configure("偶", background=资产.颜色("行底斑马"))
+        self.民生表.grid(row=0, column=0, sticky="nsew")
+        滚 = ttk.Scrollbar(表框, orient="vertical", command=self.民生表.yview)
+        滚.grid(row=0, column=1, sticky="ns")
+        self.民生表.configure(yscrollcommand=滚.set)
+
+        self.书.add(self.民生页, text="  治国与民生  ")
+
+    def _当前选中治区名(self):
+        选中 = self.民生表.selection()
+        if 选中:
+            值 = self.民生表.item(选中[0], "values")
+            if 值:
+                return str(值[0])
+        全部 = self.民生表.get_children()
+        if 全部:
+            值 = self.民生表.item(全部[0], "values")
+            if 值:
+                return str(值[0])
+        return None
+
+    def _点击任命太守(self):
+        if self.自动演示中:
+            return
+        治区名 = self._当前选中治区名()
+        if not 治区名:
+            self._设状态("请先在治国与民生表中选择一处治区")
+            return
+        人选 = self.太守人选变量.get()
+        将领名 = None if (not 人选 or 人选 == "（免任）") else 人选
+        成功, 说明 = self.会话.任命太守(治区名, 将领名)
+        self.刷新()
+        self._设状态(说明)
+
+    def _点击颁布政令(self, 政令名):
+        if self.自动演示中:
+            return
+        治区名 = self._当前选中治区名() if 政令名 != "轻徭薄赋" else None
+        成功, 说明 = self.会话.颁布政令(政令名, 治区名)
+        self.刷新()
+        self._设状态(说明 if 成功 else f"施政未成：{说明}")
+
+    def _刷新民生页(self, 局面):
+        民生 = 局面.get("民生") or {}
+        列表 = 民生.get("治区列表") or []
+        原选 = self._当前选中治区名()
+        for 项 in self.民生表.get_children():
+            self.民生表.delete(项)
+        新选行 = None
+        for 序, 条 in enumerate(列表):
+            行号 = self.民生表.insert(
+                "", "end",
+                values=(
+                    条["名称"], 条["类型"], f"{条['人口']:,}",
+                    str(条["农桑"]), f"{条['归顺度']}%", 条["太守"],
+                    (f"+{条['每回合税粮']} 粮" if 条["每回合税粮"] > 0 else "—"),
+                ),
+                tags=("偶",) if 序 % 2 == 1 else (),
+            )
+            if 条["名称"] == 原选:
+                新选行 = 行号
+        if 新选行 is not None:
+            self.民生表.selection_set(新选行)
+        elif self.民生表.get_children():
+            self.民生表.selection_set(self.民生表.get_children()[0])
+
+        已施政 = bool(民生.get("本回合已施政"))
+        self.民生概览标签.configure(
+            text=(
+                f"治区 {len(列表)} 处 · 总人口 {民生.get('总人口', 0):,} · "
+                f"均农桑 {民生.get('平均农桑', 0):.1f} · 均归顺 {民生.get('平均归顺', 0):.1f}% · "
+                f"施政：{'已颁布' if 已施政 else '可用'}"
+            )
+        )
+        可用将 = [将["姓名"] for 将 in (局面.get("将领们") or []) if 将.get("状态") == "正常"]
+        候选 = 可用将 + ["（免任）"]
+        self.太守人选控件.configure(values=候选)
+        if self.太守人选变量.get() not in 候选 and 候选:
+            self.太守人选变量.set(候选[0])
+
+        可操作 = (not 局面.get("结局")) and (not self.自动演示中)
+        self.任命太守钮.configure(state=("normal" if 可操作 and bool(列表) else "disabled"))
+        政令态 = "normal" if (可操作 and not 已施政 and bool(列表)) else "disabled"
+        for 钮 in (self.兴农钮, self.安抚钮, self.减税钮):
+            钮.configure(state=政令态)
 
     def _登记行军县选项(self, 详情):
         标签 = f"{详情['县']}（{详情.get('郡', '')}）"
@@ -1024,6 +1149,7 @@ class 主窗口(tk.Tk):
             for 城 in 局面["敌方城池"]])
         self._填表(self.蜀城表, [(城["城池"], f"{城['兵力']:,}", 城["将领"], "")
                               for 城 in 局面["蜀汉城池"]])
+        self._刷新民生页(局面)
 
         self.态势文本.configure(state="normal")
         self.态势文本.delete("1.0", "end")
@@ -1555,6 +1681,17 @@ def 自检():
                 洛关 = 局.游戏.计算大城实战参数("洛阳", 10000)
                 记(f"M4-A3 雄关实体化与版本升级：{局.游戏.游戏版本} · 6 座核心雄关 · 洛阳敌关阻扼={洛关['敌关阻扼']}",
                   局.游戏.游戏版本 == "v0.4.0" and len(雄关) == 6 and "虎牢关" in 洛关["敌关阻扼"] and "函谷关" in 洛关["敌关阻扼"])
+                # —— M4-B 治国与民生系统（太守任命、新占区归顺与施政）自检 ——
+                民前 = 局.局面().get("民生") or {}
+                有西城治区 = any(x["名称"] == "西城" for x in (民前.get("治区列表") or []))
+                任成, _ = 局.任命太守("成都", "诸葛亮")
+                政成, _ = 局.颁布政令("兴修农桑", "成都")
+                窗口.刷新()
+                窗口.update()
+                民后 = 局.局面().get("民生") or {}
+                成都条 = next((x for x in (民后.get("治区列表") or []) if x["名称"] == "成都"), {})
+                记(f"M4-B 治国与民生：西城入治={有西城治区} · 成都太守={成都条.get('太守')} · 农桑={成都条.get('农桑')} · 税粮=+{成都条.get('每回合税粮', 0)}",
+                  有西城治区 and 任成 and 政成 and 成都条.get("太守") == "诸葛亮" and 成都条.get("农桑", 0) > 78 and 成都条.get("每回合税粮", 0) > 0)
         else:
             记("十三州共边地图运行包未载入：" + "；".join(窗口.共边问题[:1]), False)
 
