@@ -109,6 +109,8 @@
   <main id="map-viewport" aria-label="十三州 195 县战略沙盘">
     <div id="map-stage">
       <img id="map-img" src="/static/map_195_relief.png" alt="九州经略 195 县立体山川舆图" draggable="false" />
+      <svg id="map-tactical-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div id="pass-layer" aria-label="战区六大雄关"></div>
       <div id="city-layer"></div>
     </div>
   </main>
@@ -169,6 +171,7 @@
     <button id="btn-frontier" type="button" class="chip-btn green">前沿偏师 (<span id="hud-frontier-n">0</span>)</button>
     <button id="btn-open-launcher" type="button" class="chip-btn">择主重开</button>
     <button id="btn-menu" type="button" class="chip-btn muted">存档</button>
+    <button id="btn-audio" type="button" class="chip-btn muted" aria-pressed="true" title="开关古风交互微音效">音效 开</button>
   </section>
 
   <!-- 左下：缩放复位轻标 -->
@@ -661,7 +664,135 @@
     </div>
   </dialog>
 
-  <!-- ══ DIALOG 6：综合黑金系统抽屉（民生 / 朝议 / 前沿偏师 / 菜单） ══ -->
+  <!-- ══ DIALOG 6：Screen 07 治国与民生 · 郡县太守与政令（黑金双线金框 + 农桑水墨横幅 + 郡县卡片） ══ -->
+  <dialog id="dlg-governance" closedby="any" aria-labelledby="governance-title">
+    <div class="hud-island governance-shell">
+      <svg class="orn-corner tl" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#E8CA80" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#E8CA80" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#E8CA80" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#E8CA80" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#B83728" stroke="#E8CA80" stroke-width=".8"/></svg>
+      <svg class="orn-corner tr" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#E8CA80" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#E8CA80" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#E8CA80" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#E8CA80" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#B83728" stroke="#E8CA80" stroke-width=".8"/></svg>
+      <svg class="orn-corner bl" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#E8CA80" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#E8CA80" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#E8CA80" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#E8CA80" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#B83728" stroke="#E8CA80" stroke-width=".8"/></svg>
+      <svg class="orn-corner br" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#E8CA80" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#E8CA80" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#E8CA80" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#E8CA80" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#B83728" stroke="#E8CA80" stroke-width=".8"/></svg>
+
+      <div class="governance-inner">
+        <header class="treasury-head">
+          <div class="treasury-title-group">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 20V4M12 8C9.2 8 7 6.3 7 4.2C9.4 4.2 11.4 5.7 12 8ZM12 12C14.8 12 17 10.3 17 8.2C14.6 8.2 12.6 9.7 12 12ZM12 15.8C9.2 15.8 7 14.1 7 12C9.4 12 11.4 13.5 12 15.8Z" stroke="#E8CA80" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <h1 id="governance-title" class="treasury-title">治国与民生 · 郡县太守与政令</h1>
+            <span id="gov-faction-pill" class="treasury-faction-pill">蜀汉</span>
+          </div>
+          <div class="treasury-head-right">
+            <span id="gov-turn-badge" class="treasury-turn-badge">本回合可颁政令</span>
+            <button id="btn-governance-close" type="button" class="icon-close" aria-label="关闭治国与民生" autofocus>×</button>
+          </div>
+        </header>
+
+        <svg class="han-divider" viewBox="0 0 1040 14" preserveAspectRatio="none" fill="none">
+          <line x1="0" y1="7" x2="492" y2="7" stroke="#C9A24D" stroke-width="1" opacity=".45"/>
+          <line x1="548" y1="7" x2="1040" y2="7" stroke="#C9A24D" stroke-width="1" opacity=".45"/>
+          <path d="M496 7C501 3.5 505 3.5 509 7C505 10.5 501 10.5 496 7Z" stroke="#C9A24D" stroke-width="1.1"/>
+          <path d="M544 7C539 3.5 535 3.5 531 7C535 10.5 539 10.5 544 7Z" stroke="#C9A24D" stroke-width="1.1"/>
+          <path d="M520 1.5L526.5 7L520 12.5L513.5 7Z" fill="#E8CA80" stroke="#C9A24D" stroke-width="1.3"/>
+        </svg>
+
+        <!-- 顶部农桑水墨总览横幅 + 全境「轻徭薄赋」政令 -->
+        <section class="court-banner gov-hero-banner" aria-label="全境民生总览与轻徭薄赋">
+          <img class="court-banner-bg" src="/static/governance_banner.jpg" alt="" aria-hidden="true" />
+          <div class="court-banner-scrim" aria-hidden="true"></div>
+          <div id="gov-kpi-row" class="banner-kpi-grid"></div>
+          <div class="banner-cta-box">
+            <div class="bcta-kicker">全境大政（每回合限颁 1 项政令）</div>
+            <div class="bcta-desc">全境归顺 +6 · 人口 +1% · 民心 +5 · 耗粮 6</div>
+            <button id="btn-gov-tax-relief" type="button" class="btn-seal">颁布 · 轻徭薄赋</button>
+          </div>
+        </section>
+
+        <!-- 郡县治区卡片网格 -->
+        <section aria-label="郡县治区一览">
+          <div class="sec-head-row" style="margin-bottom:10px;">
+            <span class="sec-kicker">实控郡县治区</span>
+            <span class="matrix-sub">委任太守（内政 ≥6 自动兴农 · 所在派系向心 +6），或对单治区施政</span>
+          </div>
+          <div id="gov-cards-grid" class="gov-cards-grid"></div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ══ DIALOG 7：Screen 08 朝堂议政 · 三派向心与论功晋爵（黑金双线金框 + 汉宫朝堂横幅 + 三派支柱） ══ -->
+  <dialog id="dlg-politics" closedby="any" aria-labelledby="politics-title">
+    <div class="hud-island politics-shell">
+      <svg class="orn-corner tl" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#E8CA80" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#E8CA80" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#E8CA80" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#E8CA80" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#B83728" stroke="#E8CA80" stroke-width=".8"/></svg>
+      <svg class="orn-corner tr" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#E8CA80" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#E8CA80" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#E8CA80" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#E8CA80" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#B83728" stroke="#E8CA80" stroke-width=".8"/></svg>
+      <svg class="orn-corner bl" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#E8CA80" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#E8CA80" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#E8CA80" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#E8CA80" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#B83728" stroke="#E8CA80" stroke-width=".8"/></svg>
+      <svg class="orn-corner br" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#E8CA80" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#E8CA80" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#E8CA80" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#E8CA80" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#B83728" stroke="#E8CA80" stroke-width=".8"/></svg>
+
+      <div class="politics-inner">
+        <header class="treasury-head">
+          <div class="treasury-title-group">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 10H19L17.5 17H6.5L5 10Z" stroke="#E8CA80" stroke-width="1.6" fill="rgba(42,34,24,0.8)"/>
+              <path d="M7 10V7.5C7 6.4 7.9 5.5 9 5.5H15C16.1 5.5 17 6.4 17 7.5V10M8 17L7 20.5M16 17L17 20.5M12 17V20.5" stroke="#E8CA80" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <h1 id="politics-title" class="treasury-title">朝堂议政 · 三派向心与论功晋爵</h1>
+            <span id="pol-faction-pill" class="treasury-faction-pill">蜀汉</span>
+          </div>
+          <div class="treasury-head-right">
+            <span id="pol-climate-badge" class="armory-cur-pill">朝议态势：大体平稳</span>
+            <span id="pol-turn-badge" class="treasury-turn-badge">本回合可朝议</span>
+            <button id="btn-politics-close" type="button" class="icon-close" aria-label="关闭朝堂议政" autofocus>×</button>
+          </div>
+        </header>
+
+        <svg class="han-divider" viewBox="0 0 1040 14" preserveAspectRatio="none" fill="none">
+          <line x1="0" y1="7" x2="492" y2="7" stroke="#C9A24D" stroke-width="1" opacity=".45"/>
+          <line x1="548" y1="7" x2="1040" y2="7" stroke="#C9A24D" stroke-width="1" opacity=".45"/>
+          <path d="M496 7C501 3.5 505 3.5 509 7C505 10.5 501 10.5 496 7Z" stroke="#C9A24D" stroke-width="1.1"/>
+          <path d="M544 7C539 3.5 535 3.5 531 7C535 10.5 539 10.5 544 7Z" stroke="#C9A24D" stroke-width="1.1"/>
+          <path d="M520 1.5L526.5 7L520 12.5L513.5 7Z" fill="#E8CA80" stroke="#C9A24D" stroke-width="1.3"/>
+        </svg>
+
+        <!-- 顶部汉宫朝堂氛围横幅 + 「朝议调和」行动 -->
+        <section class="court-banner pol-hero-banner" aria-label="朝堂大局与朝议调和">
+          <img class="court-banner-bg" src="/static/politics_court_bg.jpg" alt="" aria-hidden="true" />
+          <div class="court-banner-scrim" aria-hidden="true"></div>
+          <div class="pol-banner-left">
+            <div class="pol-avg-row">
+              <span class="bcta-kicker">三派平均向心力</span>
+              <span id="pol-avg-score" class="pol-avg-val">70.0</span>
+              <span id="pol-climate-note" class="pol-climate-note">朝野大致和睦，政令通行无碍</span>
+            </div>
+            <div class="bcta-desc">联动机制：任命太守该派 +6 · 兴农/安抚/薄赋定向回馈 · 论功晋爵同派 +5</div>
+          </div>
+          <div class="banner-cta-box">
+            <div class="bcta-kicker">每回合限举行 1 次朝议</div>
+            <div id="pol-reconcile-hint" class="bcta-desc">耗粮 8 · 安抚最低派系向心 +12</div>
+            <button id="btn-pol-reconcile" type="button" class="btn-seal">举行 · 朝议调和</button>
+          </div>
+        </section>
+
+        <!-- 三派政治集团向心力支柱 -->
+        <section aria-label="三派政治集团向心力">
+          <div class="sec-head-row" style="margin-bottom:8px;">
+            <span class="sec-kicker">三派政治集团向心天平</span>
+            <span class="matrix-sub">含各派代表重臣 · 向心低于 55 须及时安抚</span>
+          </div>
+          <div id="pol-pillars-grid" class="pol-pillars-grid"></div>
+        </section>
+
+        <!-- 群臣功勋与论功行赏 -->
+        <section aria-label="群臣功勋与论功晋爵">
+          <div class="sec-head-row" style="margin-bottom:8px;">
+            <span class="sec-kicker">群臣功勋与论功晋爵</span>
+            <span class="matrix-sub">每积满 20 可用功勋 + 6 军粮可晋爵（统御或内政 +1，上限 10）</span>
+          </div>
+          <div id="pol-merit-grid" class="pol-merit-grid"></div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ══ DIALOG 8：轻量黑金抽屉（前沿偏师 / 存档菜单） ══ -->
   <dialog id="dlg-drawer" closedby="any" aria-labelledby="drawer-title">
     <div class="hud-island drawer-shell">
       <div class="drawer-inner">
@@ -674,6 +805,7 @@
     </div>
   </dialog>
 
+  <div id="ceremony-banner" aria-live="polite" aria-atomic="true"></div>
   <div id="toast" role="status" aria-live="polite"></div>
 
   <script src="/static/app.js"></script>
