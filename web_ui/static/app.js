@@ -7,6 +7,8 @@
   let selectedEra = "208-09";
   let selectedScenarioId = "shuhan_208_09";
   let selectedGeneralName = null;
+  let activeChartMetric = "troops";
+  let activeLedgerTab = "chronicle";
 
   // ── 1. 原生 <dialog closedby="any"> 跨浏览器轻量点击背景关闭回退（Modern Web Guidance）──
   if (!("closedBy" in HTMLDialogElement.prototype)) {
@@ -387,6 +389,7 @@
     if (!SNAP) return;
     if (dlgDrawer.open) dlgDrawer.close();
     if (dlgGenerals.open) dlgGenerals.close();
+    if (dlgChronicle.open) dlgChronicle.close();
     for (const b of document.querySelectorAll(".dock-btn")) {
       b.classList.toggle("active", b.dataset.drawer === "economy");
     }
@@ -595,6 +598,7 @@
     if (!SNAP) return;
     if (dlgDrawer.open) dlgDrawer.close();
     if (dlgTreasury.open) dlgTreasury.close();
+    if (dlgChronicle.open) dlgChronicle.close();
     for (const b of document.querySelectorAll(".dock-btn")) {
       b.classList.toggle("active", b.dataset.drawer === "generals");
     }
@@ -819,6 +823,364 @@
     if (selectedGeneralName) apiPost("/api/action/politics", { op: "promote", general: selectedGeneralName, attr: "内政" });
   });
 
+  // ── 7C. Modal 5: Screen 06 史册 · 战局复盘与编年史（紫檀木轴宣纸长卷） ──
+  const dlgChronicle = document.getElementById("dlg-chronicle");
+
+  function openChronicleModal() {
+    if (!SNAP) return;
+    if (dlgDrawer.open) dlgDrawer.close();
+    if (dlgTreasury.open) dlgTreasury.close();
+    if (dlgGenerals.open) dlgGenerals.close();
+    for (const b of document.querySelectorAll(".dock-btn")) {
+      b.classList.toggle("active", b.dataset.drawer === "chronicle");
+    }
+    renderChronicleModal();
+    if (!dlgChronicle.open) dlgChronicle.showModal();
+  }
+
+  dlgChronicle.addEventListener("close", () => {
+    for (const b of document.querySelectorAll(".dock-btn")) {
+      if (b.dataset.drawer === "chronicle") b.classList.remove("active");
+    }
+  });
+  document.getElementById("btn-chronicle-close").addEventListener("click", () => dlgChronicle.close());
+  document.getElementById("btn-chronicle-restart").addEventListener("click", () => {
+    dlgChronicle.close();
+    openLauncher();
+  });
+
+  function wireAccessibleTablist(tablistEl, onSelect) {
+    const tabs = Array.from(tablistEl.querySelectorAll('[role="tab"]'));
+    function activate(tab, moveFocus) {
+      for (const t of tabs) {
+        const sel = t === tab;
+        t.setAttribute("aria-selected", sel ? "true" : "false");
+        t.tabIndex = sel ? 0 : -1;
+      }
+      if (moveFocus) tab.focus();
+      onSelect(tab);
+    }
+    for (const t of tabs) {
+      t.addEventListener("click", () => activate(t, false));
+      t.addEventListener("keydown", (e) => {
+        const idx = tabs.indexOf(t);
+        let next = -1;
+        if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = tabs.length - 1;
+        if (next >= 0) {
+          e.preventDefault();
+          activate(tabs[next], true);
+        }
+      });
+    }
+    return activate;
+  }
+
+  wireAccessibleTablist(document.getElementById("chart-tablist"), (tab) => {
+    activeChartMetric = tab.dataset.metric || "troops";
+    renderChronicleChart();
+  });
+
+  const activateLedgerTab = wireAccessibleTablist(document.getElementById("ledger-tablist"), (tab) => {
+    activeLedgerTab = tab.dataset.ledger || "chronicle";
+    syncLedgerPanels();
+  });
+
+  function syncLedgerPanels() {
+    const map = {
+      chronicle: "panel-ledger-chronicle",
+      merit: "panel-ledger-merit",
+      logs: "panel-ledger-logs",
+    };
+    for (const [k, pid] of Object.entries(map)) {
+      const panel = document.getElementById(pid);
+      if (!panel) continue;
+      if (k === activeLedgerTab) {
+        panel.removeAttribute("hidden");
+        panel.tabIndex = 0;
+      } else {
+        panel.setAttribute("hidden", "until-found");
+        panel.removeAttribute("tabindex");
+      }
+    }
+    updateLedgerCountBadge();
+  }
+
+  for (const [k, pid, tid] of [
+    ["chronicle", "panel-ledger-chronicle", "tab-ledger-chronicle"],
+    ["merit", "panel-ledger-merit", "tab-ledger-merit"],
+    ["logs", "panel-ledger-logs", "tab-ledger-logs"],
+  ]) {
+    document.getElementById(pid)?.addEventListener("beforematch", () => {
+      activeLedgerTab = k;
+      activateLedgerTab(document.getElementById(tid), false);
+    });
+  }
+
+  function updateLedgerCountBadge() {
+    if (!SNAP) return;
+    const st = SNAP.state;
+    const badge = document.getElementById("chronicle-ledger-count");
+    if (activeLedgerTab === "chronicle") {
+      const n = ((st["事件"] || {})["编年史"] || []).length;
+      badge.textContent = `${n} 记`;
+    } else if (activeLedgerTab === "merit") {
+      badge.textContent = `${(st["将领们"] || []).length} 将`;
+    } else {
+      badge.textContent = `${(SNAP.logs || []).length} 条`;
+    }
+  }
+
+  function renderChronicleChart() {
+    if (!SNAP) return;
+    const hist = SNAP.state["国势历史"] || [];
+    const svg = document.getElementById("chronicle-chart-svg");
+    const leg = document.getElementById("chronicle-chart-legend");
+
+    const W = 540, H = 206;
+    const padL = 50, padR = 24, padT = 22, padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const specs = {
+      troops: [
+        { key: "兵力", label: "总兵力", color: "#266047", fill: "rgba(38, 96, 71, 0.16)", fmt: (v) => Number(v).toLocaleString() },
+      ],
+      supply: [
+        { key: "粮草", label: "军粮储量", color: "#a67622", fill: "rgba(166, 118, 34, 0.14)", fmt: (v) => String(v) },
+        { key: "民心", label: "民心(%)", color: "#8e2418", fill: "rgba(142, 36, 24, 0.10)", fmt: (v) => `${v}%` },
+      ],
+      land: [
+        { key: "控制县数", label: "控制县数", color: "#266047", fill: "rgba(38, 96, 71, 0.15)", fmt: (v) => `${v}县` },
+        { key: "总人口", label: "总人口(万)", color: "#4a3f32", fill: "rgba(74, 63, 50, 0.10)", scale: 1 / 10000, fmt: (v) => `${(v / 10000).toFixed(1)}万` },
+      ],
+    };
+    const series = specs[activeChartMetric] || specs.troops;
+
+    const first = hist[0] || {};
+    const last = hist[hist.length - 1] || {};
+    leg.innerHTML = `
+      <div class="legend-items">
+        ${series.map((s) => {
+          const curVal = Number(last[s.key] || 0);
+          const initVal = Number(first[s.key] || 0);
+          const diff = curVal - initVal;
+          const diffTxt = hist.length > 1 ? ` (${diff >= 0 ? "+" : ""}${s.scale ? (diff * s.scale).toFixed(1) : diff.toLocaleString()})` : "";
+          return `<span><span class="leg-dot" style="background:${s.color}"></span><strong>${s.label}</strong> ${s.fmt(curVal)}${diffTxt}</span>`;
+        }).join("")}
+      </div>
+      <span>共记录 ${hist.length} 回合</span>
+    `;
+
+    if (!hist.length) {
+      svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="#7a6445" font-size="13">尚无回合走势记录</text>`;
+      return;
+    }
+
+    const scaledVal = (row, s) => Number(row[s.key] || 0) * (s.scale || 1);
+    const allVals = [];
+    for (const s of series) {
+      for (const row of hist) allVals.push(scaledVal(row, s));
+    }
+    const rawMin = Math.min(...allVals);
+    const rawMax = Math.max(...allVals);
+    const span = rawMax - rawMin;
+    const minY = Math.max(0, Math.floor(rawMin - (span > 0 ? span * 0.18 : Math.max(5, rawMax * 0.25))));
+    const maxY = Math.ceil(rawMax + (span > 0 ? span * 0.22 : Math.max(5, rawMax * 0.25)));
+    const denomY = Math.max(1, maxY - minY);
+
+    const xOf = (i) => hist.length === 1 ? (padL + plotW * 0.5) : (padL + (i / (hist.length - 1)) * plotW);
+    const yOf = (val) => padT + plotH - ((val - minY) / denomY) * plotH;
+
+    // 4 horizontal vermilion-sepia ledger lines
+    let gridHtml = "";
+    for (let g = 0; g <= 3; g++) {
+      const frac = g / 3;
+      const y = (padT + plotH - frac * plotH).toFixed(1);
+      const tickVal = Math.round(minY + frac * denomY);
+      const tickStr = tickVal >= 10000 ? `${(tickVal / 1000).toFixed(0)}k` : String(tickVal);
+      gridHtml += `
+        <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(154,119,54,${g === 0 ? 0.52 : 0.25})" stroke-dasharray="${g === 0 ? "" : "3,3"}" stroke-width="1"/>
+        <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#7a6445" font-family="JetBrains Mono, monospace" font-size="10">${tickStr}</text>
+      `;
+    }
+
+    // X-axis turn labels (at most 6 evenly spaced labels)
+    let xTicksHtml = "";
+    const step = Math.max(1, Math.ceil(hist.length / 6));
+    for (let i = 0; i < hist.length; i++) {
+      if (i !== 0 && i !== hist.length - 1 && i % step !== 0) continue;
+      const x = xOf(i).toFixed(1);
+      xTicksHtml += `<text x="${x}" y="${H - 10}" text-anchor="middle" fill="#6b563a" font-family="JetBrains Mono, monospace" font-size="10">第${hist[i]["回合"]}回</text>`;
+    }
+
+    let curvesHtml = "";
+    for (const s of series) {
+      const pts = hist.map((row, i) => ({ x: xOf(i), y: yOf(scaledVal(row, s)), raw: row[s.key] }));
+      if (pts.length === 1) {
+        const p = pts[0];
+        curvesHtml += `
+          <line x1="${padL}" y1="${p.y.toFixed(1)}" x2="${W - padR}" y2="${p.y.toFixed(1)}" stroke="${s.color}" stroke-dasharray="4,4" stroke-width="1.4" opacity="0.65"/>
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#fbf6ea" stroke="${s.color}" stroke-width="2.4"/>
+          <text x="${p.x.toFixed(1)}" y="${(p.y - 11).toFixed(1)}" text-anchor="middle" fill="${s.color}" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11">${s.fmt(p.raw)}</text>
+        `;
+      } else {
+        const linePts = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+        const areaPts = `${padL},${padT + plotH} ${linePts} ${(W - padR).toFixed(1)},${padT + plotH}`;
+        const dots = pts.map((p, idx) => {
+          const isLast = idx === pts.length - 1;
+          return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLast ? 4.4 : 2.8}" fill="${isLast ? "#fbf6ea" : s.color}" stroke="${s.color}" stroke-width="${isLast ? 2.2 : 1.2}"/>`;
+        }).join("");
+        const lastP = pts[pts.length - 1];
+        curvesHtml += `
+          <polygon points="${areaPts}" fill="${s.fill}"/>
+          <polyline points="${linePts}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+          ${dots}
+          <text x="${(lastP.x - 4).toFixed(1)}" y="${(lastP.y - 9).toFixed(1)}" text-anchor="end" fill="${s.color}" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11">${s.fmt(lastP.raw)}</text>
+        `;
+      }
+    }
+
+    const hintTxt = hist.length === 1
+      ? `<text x="${W - padR}" y="${padT + 12}" text-anchor="end" fill="#8b7352" font-size="10">首回立基 · 推进回合后自动绘出走势曲线</text>`
+      : "";
+
+    svg.innerHTML = `${gridHtml}${xTicksHtml}${curvesHtml}${hintTxt}`;
+  }
+
+  function renderChronicleModal() {
+    if (!SNAP) return;
+    const st = SNAP.state;
+    const faction = st["玩家势力"] || "蜀汉";
+    const shu = st["蜀汉"] || {};
+    const eco = st["经济"] || {};
+    const hist = st["国势历史"] || [];
+    const last = hist[hist.length - 1] || {};
+    const ending = st["结局"];
+
+    document.getElementById("chronicle-subdate").textContent =
+      `${st["剧本名称"] || faction} · ${st["日期"] || ""} · 第 ${st["回合"]}/${st["总回合"]} 回合`;
+
+    const sealEl = document.getElementById("chronicle-seal-stamp");
+    const endBar = document.getElementById("chronicle-ending-bar");
+    if (ending) {
+      sealEl.textContent = ending.length <= 4 ? ending : "青史";
+      document.getElementById("chronicle-ending-text").textContent = ending;
+      endBar.hidden = false;
+    } else {
+      sealEl.textContent = "史册";
+      endBar.hidden = true;
+    }
+
+    // 4 格国势总览印签
+    const popVal = Number(last["总人口"] || (st["民生"] || {})["总人口"] || 0);
+    const ctrlCities = last["控制城池"] ?? st["控制城池"] ?? 0;
+    const ctrlCounties = last["控制县数"] ?? 0;
+    const wuStance = (st["全局"] || {})["东吴外交倾向"] || "观望";
+    document.getElementById("chronicle-kpi-strip").innerHTML = `
+      <div class="c-kpi-box">
+        <div class="c-kpi-k">实控疆域</div>
+        <div class="c-kpi-v jade">${ctrlCities} 城 · ${ctrlCounties} 县</div>
+        <div class="c-kpi-sub">主攻目标：${esc(st["主目标城池"] || "洛阳")}</div>
+      </div>
+      <div class="c-kpi-box">
+        <div class="c-kpi-k">总兵力与民心</div>
+        <div class="c-kpi-v">${Number(shu["兵力"] || 0).toLocaleString()}</div>
+        <div class="c-kpi-sub">民心 ${shu["民心"] ?? 100}% · 精锐 ${shu["精锐比例"] || 0}%</div>
+      </div>
+      <div class="c-kpi-box">
+        <div class="c-kpi-k">生齿与府库</div>
+        <div class="c-kpi-v">${(popVal / 10000).toFixed(1)} 万</div>
+        <div class="c-kpi-sub">钱帛 ${Number(eco["钱帛"] || 0).toLocaleString()} 贯 · 军粮 ${shu["粮草"] || 0}</div>
+      </div>
+      <div class="c-kpi-box">
+        <div class="c-kpi-k">外势与邦交</div>
+        <div class="c-kpi-v seal">敌压 ${shu["魏国压力"] ?? 0}</div>
+        <div class="c-kpi-sub">东吴：${esc(wuStance)}${st["已结盟"] ? "（已结盟）" : ""}</div>
+      </div>
+    `;
+
+    renderChronicleChart();
+
+    // 六大雄关图印
+    const gates = st["核心雄关"] || [];
+    const ownedCount = gates.filter((g) => g["归属"] === faction).length;
+    document.getElementById("chronicle-pass-summary").textContent = `我方据守 ${ownedCount} / ${gates.length} 关`;
+    document.getElementById("chronicle-pass-grid").innerHTML = gates.map((g) => {
+      const owner = g["归属"] || "群雄";
+      const cls = owner === faction ? "own" : (owner === "群雄" ? "" : "enemy");
+      const shortName = (g["名称"] || "").split("·")[0];
+      return `
+        <div class="pass-seal ${cls}">
+          <div class="ps-top">
+            <span class="ps-name">${esc(shortName)}</span>
+            <span class="ps-owner">${esc(owner)}</span>
+          </div>
+          <div class="ps-loc">${esc(g["所在县名"] || "")} · ${(g["守御战区"] || []).slice(0, 2).map(esc).join("/")}</div>
+        </div>
+      `;
+    }).join("");
+
+    // 右栏 1：本局编年史
+    const chron = ((st["事件"] || {})["编年史"] || []).slice().reverse();
+    const timelineItems = chron.length ? chron : [{
+      "日期": st["日期"] || "建安十三年九月",
+      "标题": `${faction}执印开局`,
+      "摘要": `开启《${st["剧本名称"] || "九州经略"}》，现控 ${ctrlCities} 城 ${ctrlCounties} 县、据守雄关 ${ownedCount} 座。后续裁决奏折与大事纪要将逐一载入史册。`,
+    }];
+    document.getElementById("chronicle-timeline-list").innerHTML = timelineItems.map((c) => {
+      const cat = c["类别"] ? ` · ${c["类别"]}` : "";
+      const body = c["内容"] || c["摘要"] || "";
+      return `
+        <li class="ct-item">
+          <div class="ct-date">${esc((c["日期"] || "") + cat)}</div>
+          <div class="ct-title">${esc(c["标题"] || "军国纪事")}</div>
+          ${body ? `<div class="ct-summary">${esc(body)}</div>` : ""}
+        </li>
+      `;
+    }).join("");
+
+    // 右栏 2：名将功勋榜
+    const polMap = {};
+    for (const p of ((st["政治"] || {})["人物列表"] || [])) {
+      if (p["姓名"]) polMap[p["姓名"]] = p;
+    }
+    const ranked = (st["将领们"] || []).slice().sort((a, b) => {
+      const ma = Number((polMap[a["姓名"]] || {})["功勋"] || 0);
+      const mb = Number((polMap[b["姓名"]] || {})["功勋"] || 0);
+      if (mb !== ma) return mb - ma;
+      return Number(b["统御"] || 0) - Number(a["统御"] || 0);
+    });
+    document.getElementById("chronicle-merit-list").innerHTML = ranked.map((g) => {
+      const p = polMap[g["姓名"]] || {};
+      return `
+        <li class="merit-row">
+          <div class="mr-left">
+            <span class="mr-seal" aria-hidden="true">${esc((g["姓名"] || "将")[0])}</span>
+            <div>
+              <div class="mr-name">${esc(g["姓名"])} · ${esc(p["品阶"] || "偏将")}</div>
+              <div class="mr-meta">${esc(p["派系"] || faction)} · ${esc(g["位置"])} · ${esc(g["任务"])}</div>
+            </div>
+          </div>
+          <div class="mr-right">
+            <div class="mr-merit">功勋 ${Number(p["功勋"] || 0)}</div>
+            <div class="mr-stats">统${g["统御"]} 智${g["智谋"]} 政${g["内政"]}</div>
+          </div>
+        </li>
+      `;
+    }).join("");
+
+    // 右栏 3：军机战报录
+    const logs = (SNAP.logs || []).slice().reverse();
+    document.getElementById("chronicle-dispatch-list").innerHTML = logs.length
+      ? logs.map((l) => `<li>${esc(l)}</li>`).join("")
+      : "<li>尚无军机战报，请先于沙盘行令或推进回合。</li>";
+
+    syncLedgerPanels();
+  }
+
   // ── 7. Modal 3: 底部 5 格 Dock 系统抽屉 + 前沿偏师 + 剧本/存档菜单 ──
   const dlgDrawer = document.getElementById("dlg-drawer");
   const drawerTitle = document.getElementById("drawer-title");
@@ -833,8 +1195,13 @@
       openGeneralsModal();
       return;
     }
+    if (kind === "chronicle") {
+      openChronicleModal();
+      return;
+    }
     if (dlgTreasury.open) dlgTreasury.close();
     if (dlgGenerals.open) dlgGenerals.close();
+    if (dlgChronicle.open) dlgChronicle.close();
     activeDrawer = kind;
     for (const b of document.querySelectorAll(".dock-btn")) {
       b.classList.toggle("active", b.dataset.drawer === kind);
@@ -1225,6 +1592,7 @@
     const res = await apiPost("/api/action/end_turn", {});
     if (res.ended && res.ending) {
       showToast(`【结局】${res.ending}`, false);
+      openChronicleModal();
     }
   });
 
@@ -1235,6 +1603,7 @@
     if (!launcherEl.classList.contains("hidden")) renderLauncher();
     if (dlgTreasury.open) renderTreasuryModal();
     if (dlgGenerals.open) renderGeneralsModal();
+    if (dlgChronicle.open) renderChronicleModal();
     if (dlgDrawer.open && activeDrawer) renderDrawerContent();
   }
 

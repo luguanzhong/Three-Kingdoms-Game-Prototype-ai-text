@@ -184,7 +184,7 @@
     <button type="button" class="dock-btn" data-drawer="governance">民生</button>
     <button type="button" class="dock-btn" data-drawer="economy">府库</button>
     <button type="button" class="dock-btn" data-drawer="politics">朝议</button>
-    <button type="button" class="dock-btn" data-drawer="chronicle">走势</button>
+    <button type="button" class="dock-btn" data-drawer="chronicle">史册</button>
   </nav>
 
   <!-- 右下角：出征 + 结束回合主行动钮 -->
@@ -554,7 +554,114 @@
     </div>
   </dialog>
 
-  <!-- ══ DIALOG 5：综合黑金系统抽屉（民生 / 朝议 / 走势 / 前沿偏师 / 菜单） ══ -->
+  <!-- ══ DIALOG 5：Screen 06 史册 · 战局复盘与编年史（紫檀滚轴宣纸长卷 + 国势折线图 + 六大雄关 + 朱丝栏编年史） ══ -->
+  <dialog id="dlg-chronicle" closedby="any" aria-labelledby="chronicle-title">
+    <div class="scroll-wrap chronicle-wrap">
+      <div class="scroll-roller left"><div class="brass-cap"></div><div class="brass-cap"></div></div>
+      <div class="scroll-roller right"><div class="brass-cap"></div><div class="brass-cap"></div></div>
+
+      <div class="scroll-shell chronicle-shell">
+        <svg class="orn-corner tl" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#9A7736" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#9A7736" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#9A7736" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#9A7736" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#8E2418" stroke="#9A7736" stroke-width=".8"/></svg>
+        <svg class="orn-corner tr" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#9A7736" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#9A7736" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#9A7736" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#9A7736" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#8E2418" stroke="#9A7736" stroke-width=".8"/></svg>
+        <svg class="orn-corner bl" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#9A7736" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#9A7736" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#9A7736" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#9A7736" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#8E2418" stroke="#9A7736" stroke-width=".8"/></svg>
+        <svg class="orn-corner br" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#9A7736" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#9A7736" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#9A7736" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#9A7736" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#8E2418" stroke="#9A7736" stroke-width=".8"/></svg>
+
+        <div class="scroll-inner chronicle-inner">
+          <header class="chronicle-banner-head">
+            <img class="chronicle-banner-bg" src="/static/chronicle_shanshui.jpg" alt="" aria-hidden="true" />
+            <div class="chronicle-banner-scrim" aria-hidden="true"></div>
+            <div class="chronicle-head-left">
+              <div id="chronicle-subdate" class="scroll-date">蜀汉 · 建安十三年九月 · 第 1/20 回合</div>
+              <h1 id="chronicle-title" class="scroll-title chronicle-title">九州史册 · 战局复盘与编年史</h1>
+            </div>
+            <div class="chronicle-head-right">
+              <span id="chronicle-seal-stamp" class="scroll-stamp">经略</span>
+              <button id="btn-chronicle-close" type="button" class="parchment-close" aria-label="合卷关闭" autofocus>×</button>
+            </div>
+          </header>
+
+          <section id="chronicle-ending-bar" class="chronicle-ending-bar" hidden aria-live="polite">
+            <div>
+              <div class="ending-kicker">青史定评 · 本局已终</div>
+              <div id="chronicle-ending-text" class="ending-text"></div>
+            </div>
+            <button id="btn-chronicle-restart" type="button" class="btn-seal">择主再开一局</button>
+          </section>
+
+          <svg class="han-divider" viewBox="0 0 1020 14" preserveAspectRatio="none" fill="none">
+            <line x1="0" y1="7" x2="482" y2="7" stroke="#9A7736" stroke-width="1" opacity=".45"/>
+            <line x1="538" y1="7" x2="1020" y2="7" stroke="#9A7736" stroke-width="1" opacity=".45"/>
+            <path d="M486 7C491 3.5 495 3.5 499 7C495 10.5 491 10.5 486 7Z" stroke="#9A7736" stroke-width="1.1"/>
+            <path d="M534 7C529 3.5 525 3.5 521 7C525 10.5 529 10.5 534 7Z" stroke="#9A7736" stroke-width="1.1"/>
+            <path d="M510 1.5L516.5 7L510 12.5L503.5 7Z" fill="#8E2418" stroke="#9A7736" stroke-width="1.3"/>
+          </svg>
+
+          <!-- 四项国势总览印签 -->
+          <div id="chronicle-kpi-strip" class="chronicle-kpi-strip"></div>
+
+          <div class="chronicle-grid">
+            <!-- 左栏：国势走势 SVG 折线图 + 六大雄关图印 -->
+            <div class="chronicle-left-stack">
+              <section class="parchment-card chart-card" aria-label="国势走势图谱">
+                <div class="pc-head">
+                  <h2 class="pc-title">国势走势图谱</h2>
+                  <div id="chart-tablist" class="parchment-tablist" role="tablist" aria-label="切换国势走势维度">
+                    <button type="button" role="tab" id="tab-metric-troops" class="p-tab" data-metric="troops" aria-selected="true" tabindex="0">兵力走势</button>
+                    <button type="button" role="tab" id="tab-metric-supply" class="p-tab" data-metric="supply" aria-selected="false" tabindex="-1">粮草民心</button>
+                    <button type="button" role="tab" id="tab-metric-land" class="p-tab" data-metric="land" aria-selected="false" tabindex="-1">疆域人口</button>
+                  </div>
+                </div>
+                <div id="chronicle-chart-legend" class="chart-legend"></div>
+                <div class="chart-canvas-box">
+                  <svg id="chronicle-chart-svg" class="chronicle-chart-svg" viewBox="0 0 540 206" role="img" aria-label="按回合记录的国势折线图"></svg>
+                </div>
+              </section>
+
+              <section class="parchment-card passes-card" aria-label="战区六大雄关">
+                <div class="pc-head">
+                  <h2 class="pc-title">战区六大雄关图印</h2>
+                  <span id="chronicle-pass-summary" class="pc-sub">我方据守 3 / 6 关</span>
+                </div>
+                <div id="chronicle-pass-grid" class="pass-seal-grid"></div>
+              </section>
+            </div>
+
+            <!-- 右栏：朱丝栏编年史 / 名将功勋榜 / 军机战报录 -->
+            <section class="parchment-card ledger-card" aria-label="编年史与功勋录">
+              <div class="pc-head">
+                <div id="ledger-tablist" class="parchment-tablist" role="tablist" aria-label="切换史册档案页">
+                  <button type="button" role="tab" id="tab-ledger-chronicle" class="p-tab" data-ledger="chronicle" aria-selected="true" tabindex="0">本局编年史</button>
+                  <button type="button" role="tab" id="tab-ledger-merit" class="p-tab" data-ledger="merit" aria-selected="false" tabindex="-1">名将功勋榜</button>
+                  <button type="button" role="tab" id="tab-ledger-logs" class="p-tab" data-ledger="logs" aria-selected="false" tabindex="-1">军机战报录</button>
+                </div>
+                <span id="chronicle-ledger-count" class="pc-sub">0 记</span>
+              </div>
+
+              <div class="ledger-panels-stack">
+                <div id="panel-ledger-chronicle" role="tabpanel" aria-labelledby="tab-ledger-chronicle" tabindex="0">
+                  <div class="ledger-scroll-inner">
+                    <ol id="chronicle-timeline-list" class="chronicle-timeline"></ol>
+                  </div>
+                </div>
+                <div id="panel-ledger-merit" role="tabpanel" aria-labelledby="tab-ledger-merit" hidden="until-found">
+                  <div class="ledger-scroll-inner">
+                    <ol id="chronicle-merit-list" class="merit-roll-list"></ol>
+                  </div>
+                </div>
+                <div id="panel-ledger-logs" role="tabpanel" aria-labelledby="tab-ledger-logs" hidden="until-found">
+                  <div class="ledger-scroll-inner">
+                    <ul id="chronicle-dispatch-list" class="dispatch-list"></ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ══ DIALOG 6：综合黑金系统抽屉（民生 / 朝议 / 前沿偏师 / 菜单） ══ -->
   <dialog id="dlg-drawer" closedby="any" aria-labelledby="drawer-title">
     <div class="hud-island drawer-shell">
       <div class="drawer-inner">

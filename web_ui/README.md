@@ -16,3 +16,4 @@ E:\Python\python.exe web_ui\启动新界面.py
 - `static/banner_jianmen.jpg`：本项目定制生成的《建安山河·剑阁雄关》暗金水墨横幅过渡题图（供 Screen 00 开局选剧本页使用）。
 - `static/unit_wudang.jpg`、`static/unit_hubao.jpg`、`static/unit_louchuan.jpg`：本项目定制生成的三阵营特色兵种（蜀汉无当飞军 / 曹魏虎豹骑 / 东吴楼船水师）黑金工笔水墨过渡插画（供 Screen 04 府库与兵种演武界面使用）。
 - `static/generals_command_bg.jpg`：本项目定制生成的《点将台·中军帅帐》暗金水墨氛围底图（供 Screen 05 名将谱详录卡使用）。
+- `static/chronicle_shanshui.jpg`：本项目定制生成的《宣纸浅绛山水长卷》暖宣纸水墨题头画（供 Screen 06 九州史册卷轴头图使用）。
