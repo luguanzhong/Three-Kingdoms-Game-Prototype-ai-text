@@ -144,6 +144,50 @@ class 游戏网桥:
             for 城 in 局面.get("蜀汉城池") or []:
                 城["坐标"] = 城池画布坐标.get(城["城池"])
             经济配 = economy.载入经济配置()
+            计谋目录 = {}
+            if 游戏 is not None:
+                计配 = 游戏.配置.get("计谋") or {}
+                劝配 = 计配.get("劝降") or {}
+                险关们 = list(getattr(游戏, "险关位置", ()))
+                据险任 = (计配.get("据险而守") or {}).get("前置任务", "驻守险关")
+                忠限 = int(劝配.get("守将忠诚上限", 5))
+                智限 = int(劝配.get("使臣智谋下限", 8))
+                可劝目标们 = []
+                for 城名 in 游戏.计谋可劝目标():
+                    城数 = 游戏.敌方城池.get(城名) or {}
+                    守将 = 城数.get("守将")
+                    守名 = 守将.get("姓名") if isinstance(守将, dict) else "无"
+                    守忠 = int(守将.get("忠诚", 99)) if isinstance(守将, dict) else 99
+                    可劝目标们.append({
+                        "城池": 城名,
+                        "守将": 守名,
+                        "守将忠诚": 守忠,
+                        "可劝": bool(isinstance(守将, dict) and 守忠 < 忠限),
+                    })
+                据险候选 = []
+                for 将 in 游戏.将领们:
+                    if 将.get("状态") != "正常":
+                        continue
+                    据险候选.append({
+                        "姓名": 将["姓名"],
+                        "位置": 将["位置"],
+                        "任务": 将["任务"],
+                        "据险": bool(将.get("据险", False)),
+                        "可据险": bool(将["位置"] in 险关们 and 将["任务"] == 据险任 and not 将.get("据险", False)),
+                    })
+                计谋目录 = {
+                    "scout_cost": int((计配.get("侦查") or {}).get("粮草消耗", 10)),
+                    "raid_drop_pct": int(round((1.0 - float((计配.get("劫粮道") or {}).get("曹魏兵力系数", 0.7))) * 100)),
+                    "fire_drop_pct": int(round((1.0 - float((计配.get("火攻") or {}).get("曹魏兵力系数", 0.75))) * 100)),
+                    "fire_grain_drop": int((计配.get("火攻") or {}).get("曹魏粮草减少", 30)),
+                    "pass_locations": 险关们,
+                    "hold_pass_task": 据险任,
+                    "hold_pass_candidates": 据险候选,
+                    "persuade_min_int": 智限,
+                    "persuade_max_loy": 忠限,
+                    "persuade_targets": 可劝目标们,
+                    "captured_generals": [将["姓名"] for 将 in 游戏.将领们 if 将.get("状态") == "被俘"],
+                }
             return {
                 "ok": True,
                 "state": 局面,
@@ -157,6 +201,7 @@ class 游戏网桥:
                     "directives": list(合法守城指令),
                     "city_coords": 城池画布坐标,
                     "pass_coords": 雄关画布坐标,
+                    "strategy_catalog": 计谋目录,
                     "economy_catalog": {
                         "armory_tiers": 经济配.get("甲械等级") or [],
                         "special_units": 经济配.get("特色兵种") or {},
@@ -244,6 +289,9 @@ class 游戏网桥:
                     "verdict_tone": 判决级别,
                     "can_assault": bool(必胜),
                     "can_siege": 允许围攻,
+                    "can_raid": bool(必败),
+                    "raid_cfg": dict((游戏.配置.get("战斗") or {}).get("死士突袭") or {}),
+                    "active_siege": (dict(游戏.全局["围攻状态"]) if 游戏.全局.get("围攻状态") else None),
                     "siege_turns": int(围攻规则["回合数"]),
                     "attacker_power": 出征,
                     "base_attacker_power": 基础出征,
@@ -268,7 +316,7 @@ class 游戏网桥:
                 },
             }
 
-    def 执行攻城(self, 目标城, 将领名):
+    def 执行攻城(self, 目标城, 将领名, 突袭选项="A"):
         with self.锁:
             目标序 = self.会话.序号_军事目标(目标城)
             if not 目标序:
@@ -276,15 +324,114 @@ class 游戏网桥:
             将领序 = self.会话.序号_可行动将领(将领名)
             if not 将领序:
                 return {"ok": False, "message": f"所选将领「{将领名}」当前无法出征。"}
+            游戏 = self.会话.游戏
+            基础出征 = int(游戏.有效兵力计算() * 游戏.配置["战斗"]["出征"]["兵力比例"])
+            实战 = 游戏.计算大城实战参数(目标城, 基础出征)
+            必败, _ = 游戏.计算必败判定(int(实战["实战出征兵力"]), int(实战["实战守军"]))
+            突选 = str(突袭选项 or "A").strip().upper()
+            if 突选 not in ("A", "B"):
+                突选 = "A"
+            预设 = [目标序, 将领序, 突选] if 必败 else [目标序, 将领序, "1", "A"]
             前日志长 = len(self.战报日志)
-            成功, 提示 = self.会话.执行行动("军事行动", 预设答案=[目标序, 将领序, "1", "A"])
+            成功, 提示 = self.会话.执行行动("军事行动", 预设答案=预设)
             新增 = self.战报日志[前日志长:]
             摘要 = 新增[-1] if 新增 else (提示 or "军事行动已处理")
             return {"ok": bool(成功), "message": 摘要, "new_logs": 新增}
 
+    def 执行计谋(self, 载荷):
+        with self.锁:
+            游戏 = self.会话.游戏
+            if 游戏 is None:
+                return {"ok": False, "message": "尚未开局"}
+            op = 载荷.get("op", "")
+            简单映射 = {
+                "scout_grain": ["1", "0"],
+                "raid_grain": ["2", "0"],
+                "scout_wind": ["3", "0"],
+                "fire_attack": ["4", "0"],
+            }
+            if op in 简单映射:
+                预设 = 简单映射[op]
+            elif op == "hold_pass":
+                将序 = self.会话.序号_可行动将领(载荷.get("general", ""))
+                if not 将序:
+                    return {"ok": False, "message": "请选择一名正常在阵将领。"}
+                预设 = ["5", 将序, "0"]
+            elif op == "persuade":
+                城序 = self.会话.序号_可劝降目标(载荷.get("target", ""))
+                if not 城序:
+                    return {"ok": False, "message": "所选城池当前不在可劝降列表中。"}
+                使序 = self.会话.序号_可行动将领(载荷.get("general", ""))
+                if not 使序:
+                    return {"ok": False, "message": "请选择一名正常在阵使臣。"}
+                预设 = ["6", 城序, 使序, "0"]
+            else:
+                return {"ok": False, "message": f"未知计谋操作：{op}"}
+
+            前大事 = bool(self.会话.大事已用)
+            前日志长 = len(self.战报日志)
+            调用成, 提示 = self.会话.执行行动("计谋", 预设答案=预设)
+            新增 = self.战报日志[前日志长:]
+            有效行 = [
+                x for x in 新增
+                if x
+                and not x.startswith("【计谋】")
+                and not x.startswith("【劝降目标】")
+                and not x.startswith("（本回合大事名额已用")
+                and not x.startswith("0.")
+                and not (x[0].isdigit() and "." in x[:4])
+            ]
+            实际生效 = bool(调用成 and self.会话.大事已用 and not 前大事)
+            摘要 = 有效行[-1] if 有效行 else (提示 or ("计谋已施展" if 实际生效 else "前置条件未达成"))
+            return {"ok": 实际生效, "message": 摘要, "new_logs": 新增}
+
+    def 执行外交(self, 载荷):
+        with self.锁:
+            游戏 = self.会话.游戏
+            if 游戏 is None:
+                return {"ok": False, "message": "尚未开局"}
+            op = 载荷.get("op", "")
+            前被俘数 = sum(1 for 将 in 游戏.将领们 if 将.get("状态") == "被俘")
+            if op == "cede_land":
+                预设 = ["1", "0"]
+            elif op == "ally_wu":
+                预设 = ["3", "0"]
+            elif op == "ransom":
+                被俘们 = [将["姓名"] for 将 in 游戏.将领们 if 将.get("状态") == "被俘"]
+                目标名 = 载荷.get("general", "")
+                if 目标名 not in 被俘们:
+                    return {"ok": False, "message": "当前没有该被俘将领可赎回。"}
+                预设 = ["2", str(被俘们.index(目标名) + 1), "0"]
+            else:
+                return {"ok": False, "message": f"未知外交操作：{op}"}
+
+            前大事 = bool(self.会话.大事已用)
+            前日志长 = len(self.战报日志)
+            调用成, 提示 = self.会话.执行行动("外交", 预设答案=预设)
+            新增 = self.战报日志[前日志长:]
+            有效行 = [
+                x for x in 新增
+                if x
+                and not x.startswith("【外交】")
+                and not x.startswith("（本回合大事名额已用")
+                and not x.startswith("0.")
+                and not (x[0].isdigit() and "." in x[:4])
+            ]
+            后被俘数 = sum(1 for 将 in 游戏.将领们 if 将.get("状态") == "被俘")
+            if op == "ransom":
+                实际生效 = bool(调用成 and 后被俘数 < 前被俘数)
+            else:
+                实际生效 = bool(调用成 and self.会话.大事已用 and not 前大事)
+            摘要 = 有效行[-1] if 有效行 else (提示 or ("外交行动已完成" if 实际生效 else "前置条件未达成"))
+            return {"ok": 实际生效, "message": 摘要, "new_logs": 新增}
+
     def 调度操作(self, 动作, 载荷):
         if 动作 == "attack":
-            return self.执行攻城(载荷.get("target", ""), 载荷.get("general", ""))
+            return self.执行攻城(载荷.get("target", ""), 载荷.get("general", ""), 载荷.get("raid_choice", "A"))
+        if 动作 == "scheme":
+            return self.执行计谋(载荷)
+        if 动作 == "diplomacy":
+            return self.执行外交(载荷)
 
         with self.锁:
             if 动作 == "end_turn":

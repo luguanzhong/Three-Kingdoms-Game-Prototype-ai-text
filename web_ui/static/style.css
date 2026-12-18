@@ -2585,6 +2585,12 @@ body.in-launcher #city-layer {
 .ledger-panels-stack > [role="tabpanel"] {
   grid-area: 1 / 1;
   min-height: 0;
+  position: relative;
+  z-index: 1;
+}
+.ledger-panels-stack > [role="tabpanel"][hidden] {
+  pointer-events: none;
+  z-index: -1;
 }
 .ledger-scroll-inner {
   max-height: 368px;
@@ -3220,4 +3226,222 @@ body.in-launcher #city-layer {
 #btn-audio.is-muted {
   opacity: 0.62;
   border-color: rgba(117, 131, 153, 0.35);
+}
+
+/* ── 顶部实时围攻进度悬浮岛 + 右下角谋略按钮 ── */
+.hud-siege-pill {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 22;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(66, 20, 16, 0.94), rgba(38, 16, 15, 0.94));
+  border: 1.2px solid rgba(232, 202, 128, 0.78);
+  color: #faeaac;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+}
+.hud-siege-pill[hidden] { display: none; }
+.siege-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e85a48;
+  box-shadow: 0 0 8px #e85a48;
+}
+.strategy-hud-btn {
+  padding: 10px 16px;
+  font-size: 14px;
+  white-space: nowrap;
+  border-color: rgba(201, 162, 77, 0.65);
+  color: #faeaac;
+}
+.raid-b-btn {
+  border-color: rgba(217, 86, 69, 0.75);
+  color: #f8b4a8;
+}
+.raid-b-btn[hidden] { display: none; }
+
+/* ── Modal 9: Screen 09 谋略与邦交（六大确定性计谋 + 三大外交行动） ── */
+.strategy-shell {
+  position: relative;
+  width: min(95vw, 1120px);
+  padding: 7px;
+  border-radius: 12px;
+}
+.strategy-inner {
+  border: 1px solid rgba(201, 162, 77, 0.32);
+  border-radius: 8px;
+  padding: 22px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-height: 86vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* 黑金可访问 Tablist（遵循 Modern Web Guidance [aria-selected="true"] + 底部边框指示） */
+.obsidian-tablist {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(12, 15, 20, 0.84);
+  border: 1px solid rgba(201, 162, 77, 0.36);
+}
+.o-tab {
+  position: relative;
+  flex: none;
+  padding: 6px 12px 8px;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--hud-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.o-tab:hover { color: #f4ebd6; }
+.o-tab[aria-selected="true"] { color: #faeaac; }
+.o-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 6px 1px;
+  border-block-end: 2.5px solid #e8ca80;
+}
+.o-tab:focus-visible {
+  outline: 2px solid #faeaac;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.strat-panels-stack {
+  display: grid;
+}
+.strat-panels-stack > [role="tabpanel"] {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+}
+.strat-panels-stack > [role="tabpanel"][hidden] {
+  pointer-events: none;
+  z-index: -1;
+}
+.strat-panel-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.strat-status-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.st-stat-card {
+  padding: 10px 14px;
+  border-radius: 7px;
+  background: rgba(13, 16, 22, 0.9);
+  border: 1px solid rgba(201, 162, 77, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.st-stat-k { font-size: 11px; color: var(--hud-text-secondary); }
+.st-stat-v {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: #faeaac;
+}
+.st-stat-v.good { color: var(--status-victory); }
+.st-stat-v.warn { color: var(--status-warning); }
+
+.scheme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.scheme-card {
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(22, 26, 33, 0.94), rgba(14, 17, 22, 0.96));
+  border: 1.2px solid rgba(201, 162, 77, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.scheme-card.ready {
+  border-color: rgba(104, 211, 145, 0.65);
+  box-shadow: inset 0 1px 0 rgba(167, 227, 198, 0.14);
+}
+.sc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sc-title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: #faeaac;
+}
+.sc-desc {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #cfc3ab;
+}
+.sc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.sc-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid rgba(201, 162, 77, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sc-cost {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--hud-text-secondary);
+}
+
+.diplo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.diplo-card {
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(22, 26, 33, 0.94), rgba(14, 17, 22, 0.96));
+  border: 1.2px solid rgba(201, 162, 77, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.diplo-card.ready {
+  border-color: rgba(104, 211, 145, 0.72);
+}
+
+@media (max-width: 960px) {
+  .strat-status-strip { grid-template-columns: repeat(2, 1fr); }
+  .scheme-grid,
+  .diplo-grid { grid-template-columns: 1fr; }
 }

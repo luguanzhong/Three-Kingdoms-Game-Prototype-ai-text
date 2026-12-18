@@ -166,6 +166,12 @@
     </div>
   </section>
 
+  <!-- 顶部居中下方：实时围攻进度悬浮岛（围城进行中自动显现） -->
+  <div id="hud-siege-pill" class="hud-siege-pill" hidden role="status" aria-live="polite">
+    <span class="siege-dot" aria-hidden="true"></span>
+    <span id="hud-siege-text">围攻中 · 襄阳</span>
+  </div>
+
   <!-- 顶部右侧：精简功能芯片 -->
   <section class="hud-top-right" aria-label="战区与菜单控制">
     <button id="btn-frontier" type="button" class="chip-btn green">前沿偏师 (<span id="hud-frontier-n">0</span>)</button>
@@ -190,8 +196,9 @@
     <button type="button" class="dock-btn" data-drawer="chronicle">史册</button>
   </nav>
 
-  <!-- 右下角：出征 + 结束回合主行动钮 -->
+  <!-- 右下角：谋略外交 + 出征推演 + 结束回合主行动钮 -->
   <section class="hud-bottom-right" aria-label="回合行动">
+    <button id="btn-strategy" type="button" class="btn-ghost strategy-hud-btn">谋略 · 外交</button>
     <button id="btn-campaign" type="button" class="btn-gold">出征 · 推演</button>
     <button id="btn-end-turn" type="button" class="btn-seal">结束回合 →</button>
   </section>
@@ -258,6 +265,7 @@
           </div>
           <div class="btn-group">
             <button id="btn-battle-cancel" type="button" class="btn-ghost" autofocus>暂缓</button>
+            <button id="btn-battle-raid-b" type="button" class="btn-ghost raid-b-btn" hidden>死士突袭 · 殉将 (B)</button>
             <button id="btn-battle-go" type="button" class="btn-seal">发兵强攻</button>
           </div>
         </div>
@@ -792,7 +800,64 @@
     </div>
   </dialog>
 
-  <!-- ══ DIALOG 8：轻量黑金抽屉（前沿偏师 / 存档菜单） ══ -->
+  <!-- ══ DIALOG 8：Screen 09 谋略与邦交 · 六大确定性计谋与三大外交行动 ══ -->
+  <dialog id="dlg-strategy" closedby="any" aria-labelledby="strategy-title">
+    <div class="hud-island strategy-shell">
+      <svg class="orn-corner tl" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#E8CA80" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#E8CA80" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#E8CA80" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#E8CA80" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#B83728" stroke="#E8CA80" stroke-width=".8"/></svg>
+      <svg class="orn-corner tr" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#E8CA80" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#E8CA80" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#E8CA80" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#E8CA80" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#B83728" stroke="#E8CA80" stroke-width=".8"/></svg>
+      <svg class="orn-corner bl" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#E8CA80" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#E8CA80" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#E8CA80" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#E8CA80" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#B83728" stroke="#E8CA80" stroke-width=".8"/></svg>
+      <svg class="orn-corner br" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#E8CA80" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#E8CA80" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#E8CA80" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#E8CA80" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#B83728" stroke="#E8CA80" stroke-width=".8"/></svg>
+
+      <div class="strategy-inner">
+        <header class="treasury-head">
+          <div class="treasury-title-group">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 19C7 14 11 9 19.5 4.5C18 11.5 14.5 15.5 9.5 17.5L4 19Z" stroke="#E8CA80" stroke-width="1.6" fill="rgba(42,34,24,0.8)" stroke-linejoin="round"/>
+              <path d="M8.5 14.5L14 9" stroke="#C9A24D" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <h1 id="strategy-title" class="treasury-title">谋略与邦交 · 零随机计谋与外交</h1>
+            <span id="strat-faction-pill" class="treasury-faction-pill">蜀汉</span>
+          </div>
+          <div class="treasury-head-right">
+            <div id="strategy-tablist" class="obsidian-tablist" role="tablist" aria-label="切换计谋与外交页">
+              <button type="button" role="tab" id="tab-strat-schemes" class="o-tab" data-stab="schemes" aria-selected="true" tabindex="0">六大确定性计谋</button>
+              <button type="button" role="tab" id="tab-strat-diplomacy" class="o-tab" data-stab="diplomacy" aria-selected="false" tabindex="-1">外交与邦交</button>
+            </div>
+            <span id="strat-major-badge" class="treasury-turn-badge">本回合大事可用</span>
+            <button id="btn-strategy-close" type="button" class="icon-close" aria-label="关闭谋略与邦交" autofocus>×</button>
+          </div>
+        </header>
+
+        <svg class="han-divider" viewBox="0 0 1040 14" preserveAspectRatio="none" fill="none">
+          <line x1="0" y1="7" x2="492" y2="7" stroke="#C9A24D" stroke-width="1" opacity=".45"/>
+          <line x1="548" y1="7" x2="1040" y2="7" stroke="#C9A24D" stroke-width="1" opacity=".45"/>
+          <path d="M496 7C501 3.5 505 3.5 509 7C505 10.5 501 10.5 496 7Z" stroke="#C9A24D" stroke-width="1.1"/>
+          <path d="M544 7C539 3.5 535 3.5 531 7C535 10.5 539 10.5 544 7Z" stroke="#C9A24D" stroke-width="1.1"/>
+          <path d="M520 1.5L526.5 7L520 12.5L513.5 7Z" fill="#E8CA80" stroke="#C9A24D" stroke-width="1.3"/>
+        </svg>
+
+        <div class="strat-panels-stack">
+          <!-- Tab 1: 六大确定性计谋 -->
+          <div id="panel-strat-schemes" role="tabpanel" aria-labelledby="tab-strat-schemes" tabindex="0">
+            <div class="strat-panel-inner">
+              <div id="strat-intel-strip" class="strat-status-strip"></div>
+              <div id="strat-scheme-grid" class="scheme-grid"></div>
+            </div>
+          </div>
+
+          <!-- Tab 2: 外交与邦交 -->
+          <div id="panel-strat-diplomacy" role="tabpanel" aria-labelledby="tab-strat-diplomacy" hidden="until-found">
+            <div class="strat-panel-inner">
+              <div id="strat-diplo-strip" class="strat-status-strip"></div>
+              <div id="strat-diplo-grid" class="diplo-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ══ DIALOG 9：轻量黑金抽屉（前沿偏师 / 存档菜单） ══ -->
   <dialog id="dlg-drawer" closedby="any" aria-labelledby="drawer-title">
     <div class="hud-island drawer-shell">
       <div class="drawer-inner">

@@ -9,6 +9,7 @@
   let selectedGeneralName = null;
   let activeChartMetric = "troops";
   let activeLedgerTab = "chronicle";
+  let activeStrategyTab = "schemes";
 
   // ── 1. 原生 <dialog closedby="any"> 跨浏览器轻量点击背景关闭回退（Modern Web Guidance）──
   if (!("closedBy" in HTMLDialogElement.prototype)) {
@@ -272,6 +273,23 @@
     const campBtn = document.getElementById("btn-campaign");
     campBtn.disabled = Boolean(st["结局"]) || Boolean(st["大事已用"]);
     campBtn.textContent = st["大事已用"] ? "大事已行" : "出征 · 推演";
+
+    const stratBtn = document.getElementById("btn-strategy");
+    if (stratBtn) {
+      stratBtn.disabled = Boolean(st["结局"]);
+    }
+
+    const siegePill = document.getElementById("hud-siege-pill");
+    const siege = st["围攻"];
+    if (siegePill) {
+      if (siege && siege["目标"]) {
+        siegePill.hidden = false;
+        document.getElementById("hud-siege-text").textContent =
+          `围城进行中：${siege["领将"] || "我军"} 围攻「${siege["目标"]}」 · 剩 ${siege["剩余"]} 旬破城`;
+      } else {
+        siegePill.hidden = true;
+      }
+    }
   }
 
   function renderCities() {
@@ -512,14 +530,44 @@
     document.getElementById("battle-grain").textContent = String(p.extra_grain);
 
     const goBtn = document.getElementById("btn-battle-go");
-    const playable = p.can_attack_now && (p.can_assault || p.can_siege) && Boolean(p.selected_general);
+    const raidBBtn = document.getElementById("btn-battle-raid-b");
+    const playable = p.can_attack_now && (p.can_assault || p.can_siege || p.can_raid) && Boolean(p.selected_general);
     goBtn.disabled = !playable;
-    if (p.can_assault) {
+    raidBBtn.hidden = true;
+    raidBBtn.disabled = true;
+
+    if (p.siege_busy && p.active_siege) {
+      goBtn.textContent = `已有围攻（${p.active_siege["目标"]}剩${p.active_siege["剩余"]}旬）`;
+    } else if (p.can_assault) {
       goBtn.textContent = p.major_used ? "本回合大事已用" : `发兵强攻${p.target}`;
     } else if (p.can_siege) {
-      goBtn.textContent = p.major_used ? "本回合大事已用" : `围攻${p.target} (${p.siege_turns}旬)`;
+      goBtn.textContent = p.major_used ? "本回合大事已用" : `开始围攻${p.target} (${p.siege_turns}旬)`;
+    } else if (p.can_raid && p.in_target_list) {
+      goBtn.textContent = p.major_used ? "本回合大事已用" : "死士突袭 · 弃卒保将 (A)";
+      raidBBtn.hidden = false;
+      raidBBtn.disabled = !playable;
+      raidBBtn.textContent = "死士突袭 · 主将殉国 (B)";
     } else {
       goBtn.textContent = p.verdict;
+    }
+  }
+
+  async function executeBattleAction(raidChoice = "A") {
+    const gen = document.getElementById("battle-general-select").value;
+    const targetName = currentBattleTarget;
+    AncientAudio.play("drum");
+    clearMarchRoute();
+    const res = await apiPost("/api/action/attack", { target: targetName, general: gen, raid_choice: raidChoice });
+    if (res.ok) {
+      dlgBattle.close();
+      const player = SNAP?.state?.["玩家势力"] || "蜀汉";
+      const captured = (SNAP?.state?.["敌方城池"] || []).some((c) => c["城池"] === targetName && c["归属"] === player);
+      const siege = SNAP?.state?.["围攻"];
+      if (captured) {
+        showCeremony(`大捷 · 克复${targetName}`, `${gen || "三军"}用命，旌旗易帜`, "victory");
+      } else if (siege && siege["目标"] === targetName) {
+        showCeremony(`合围 · 围攻${targetName}`, `${gen || "我军"}筑垒围城，${siege["剩余"]} 旬后破城`, "turn");
+      }
     }
   }
 
@@ -530,21 +578,8 @@
     openBattleModal(currentBattleTarget, e.target.value);
   });
   document.getElementById("btn-battle-cancel").addEventListener("click", () => dlgBattle.close());
-  document.getElementById("btn-battle-go").addEventListener("click", async () => {
-    const gen = document.getElementById("battle-general-select").value;
-    const targetName = currentBattleTarget;
-    AncientAudio.play("drum");
-    clearMarchRoute();
-    const res = await apiPost("/api/action/attack", { target: targetName, general: gen });
-    if (res.ok) {
-      dlgBattle.close();
-      const player = SNAP?.state?.["玩家势力"] || "蜀汉";
-      const captured = (SNAP?.state?.["敌方城池"] || []).some((c) => c["城池"] === targetName && c["归属"] === player);
-      if (captured) {
-        showCeremony(`大捷 · 克复${targetName}`, `${gen || "三军"}用命，旌旗易帜`, "victory");
-      }
-    }
-  });
+  document.getElementById("btn-battle-go").addEventListener("click", () => executeBattleAction("A"));
+  document.getElementById("btn-battle-raid-b").addEventListener("click", () => executeBattleAction("B"));
 
   // ── 6. Modal 2: 宣纸历史事件奏折弹窗 ──
   const dlgMemorial = document.getElementById("dlg-memorial");
@@ -631,6 +666,7 @@
     if (dlgChronicle.open) dlgChronicle.close();
     if (dlgGovernance.open) dlgGovernance.close();
     if (dlgPolitics.open) dlgPolitics.close();
+    if (dlgStrategy.open) dlgStrategy.close();
     for (const b of document.querySelectorAll(".dock-btn")) {
       b.classList.toggle("active", b.dataset.drawer === "economy");
     }
@@ -854,6 +890,7 @@
     if (dlgChronicle.open) dlgChronicle.close();
     if (dlgGovernance.open) dlgGovernance.close();
     if (dlgPolitics.open) dlgPolitics.close();
+    if (dlgStrategy.open) dlgStrategy.close();
     for (const b of document.querySelectorAll(".dock-btn")) {
       b.classList.toggle("active", b.dataset.drawer === "generals");
     }
@@ -1088,6 +1125,7 @@
     if (dlgGenerals.open) dlgGenerals.close();
     if (dlgGovernance.open) dlgGovernance.close();
     if (dlgPolitics.open) dlgPolitics.close();
+    if (dlgStrategy.open) dlgStrategy.close();
     for (const b of document.querySelectorAll(".dock-btn")) {
       b.classList.toggle("active", b.dataset.drawer === "chronicle");
     }
@@ -1702,6 +1740,324 @@
     apiPost("/api/action/politics", { op: "reconcile" });
   });
 
+  // ── 7F. Modal 8: Screen 09 谋略与邦交（六大确定性计谋 + 三大外交行动） ──
+  const dlgStrategy = document.getElementById("dlg-strategy");
+
+  function openStrategyModal(initialTab = null) {
+    if (!SNAP) return;
+    if (dlgDrawer.open) dlgDrawer.close();
+    if (dlgTreasury.open) dlgTreasury.close();
+    if (dlgGenerals.open) dlgGenerals.close();
+    if (dlgChronicle.open) dlgChronicle.close();
+    if (dlgGovernance.open) dlgGovernance.close();
+    if (dlgPolitics.open) dlgPolitics.close();
+    if (initialTab) {
+      activeStrategyTab = initialTab;
+      const tabBtn = document.querySelector(`#strategy-tablist [data-stab="${initialTab}"]`);
+      if (tabBtn) activateStrategyTab(tabBtn, false);
+    }
+    renderStrategyModal();
+    if (!dlgStrategy.open) dlgStrategy.showModal();
+  }
+
+  document.getElementById("btn-strategy-close").addEventListener("click", () => dlgStrategy.close());
+
+  const activateStrategyTab = wireAccessibleTablist(document.getElementById("strategy-tablist"), (tab) => {
+    activeStrategyTab = tab.dataset.stab || "schemes";
+    syncStrategyPanels();
+  });
+
+  function syncStrategyPanels() {
+    const map = { schemes: "panel-strat-schemes", diplomacy: "panel-strat-diplomacy" };
+    for (const [k, pid] of Object.entries(map)) {
+      const panel = document.getElementById(pid);
+      if (!panel) continue;
+      if (k === activeStrategyTab) {
+        panel.removeAttribute("hidden");
+        panel.tabIndex = 0;
+      } else {
+        panel.setAttribute("hidden", "until-found");
+        panel.removeAttribute("tabindex");
+      }
+    }
+  }
+
+  for (const [k, pid, tid] of [
+    ["schemes", "panel-strat-schemes", "tab-strat-schemes"],
+    ["diplomacy", "panel-strat-diplomacy", "tab-strat-diplomacy"],
+  ]) {
+    document.getElementById(pid)?.addEventListener("beforematch", () => {
+      activeStrategyTab = k;
+      activateStrategyTab(document.getElementById(tid), false);
+    });
+  }
+
+  function renderStrategyModal() {
+    if (!SNAP) return;
+    const st = SNAP.state;
+    const faction = st["玩家势力"] || "蜀汉";
+    const mainEnemy = st["主敌势力"] || "曹魏";
+    const thirdParty = st["第三方势力"] || "东吴";
+    const shu = st["蜀汉"] || {};
+    const wu = st["东吴"] || {};
+    const intel = st["情报"] || {};
+    const cat = (SNAP.meta && SNAP.meta.strategy_catalog) || {};
+    const grain = Number(shu["粮草"] || 0);
+    const majorUsed = Boolean(st["大事已用"]) || Boolean(st["结局"]);
+
+    const fPill = document.getElementById("strat-faction-pill");
+    fPill.textContent = st["日期"] ? `${faction} · ${st["日期"]}` : faction;
+    fPill.dataset.faction = faction;
+
+    const majBadge = document.getElementById("strat-major-badge");
+    majBadge.textContent = st["结局"] ? "战局已终" : (st["大事已用"] ? "本回合大事已用" : "本回合大事可用");
+    majBadge.classList.toggle("used", majorUsed);
+
+    // Tab 1: 情报总览条
+    const hasGrainIntel = Boolean(intel["粮道"] || intel["粮道情报"]);
+    const hasWindIntel = Boolean(intel["风向"] || intel["风向情报"]);
+    const scoutCost = Number(cat.scout_cost || 10);
+    const raidDrop = Number(cat.raid_drop_pct || 30);
+    const fireDrop = Number(cat.fire_drop_pct || 25);
+    const fireGrain = Number(cat.fire_grain_drop || 30);
+
+    document.getElementById("strat-intel-strip").innerHTML = `
+      <div class="st-stat-card">
+        <span class="st-stat-k">粮道情报（劫粮道前置）</span>
+        <span class="st-stat-v ${hasGrainIntel ? "good" : ""}">${hasGrainIntel ? "✓ 已查明" : "未侦查"}</span>
+      </div>
+      <div class="st-stat-card">
+        <span class="st-stat-k">风向情报（火攻前置）</span>
+        <span class="st-stat-v ${hasWindIntel ? "good" : ""}">${hasWindIntel ? "✓ 东南风已明" : "未侦查"}</span>
+      </div>
+      <div class="st-stat-card">
+        <span class="st-stat-k">当前可用军粮</span>
+        <span class="st-stat-v ${grain < scoutCost ? "warn" : ""}">${grain}</span>
+      </div>
+      <div class="st-stat-card">
+        <span class="st-stat-k">零随机法则</span>
+        <span class="st-stat-v good">条件达即 100% 成</span>
+      </div>
+    `;
+
+    // 六大确定性计谋卡片
+    const canScoutGrain = !majorUsed && !hasGrainIntel && grain >= scoutCost;
+    const canRaidGrain = !majorUsed && hasGrainIntel;
+    const canScoutWind = !majorUsed && !hasWindIntel && grain >= scoutCost;
+    const canFire = !majorUsed && hasWindIntel;
+
+    const holdList = cat.hold_pass_candidates || [];
+    const readyHold = holdList.filter((h) => h["可据险"]);
+    const passLocs = (cat.pass_locations || []).join("、") || "汉中、阆中、永安";
+
+    const persuadeTargets = cat.persuade_targets || [];
+    const availGens = (st["将领们"] || []).filter((g) => g["状态"] === "正常");
+    const minInt = Number(cat.persuade_min_int || 8);
+    const maxLoy = Number(cat.persuade_max_loy || 5);
+    const defaultTarget = (persuadeTargets.find((t) => t["可劝"]) || persuadeTargets[0] || {})["城池"] || "";
+    const defaultEnvoy = (availGens.slice().sort((a, b) => Number(b["智谋"] || 0) - Number(a["智谋"] || 0))[0] || {})["姓名"] || "";
+    const anyPersuadeReady = persuadeTargets.some((t) => t["可劝"]) && availGens.some((g) => Number(g["智谋"] || 0) >= minInt);
+
+    const grid = document.getElementById("strat-scheme-grid");
+    grid.innerHTML = `
+      <article class="scheme-card ${canScoutGrain ? "ready" : ""}">
+        <div class="sc-head">
+          <h2 class="sc-title">1. 侦查粮道</h2>
+          <span class="tag-chip ${hasGrainIntel ? "good" : (canScoutGrain ? "gold" : "")}">${hasGrainIntel ? "情报已备" : (canScoutGrain ? "✓ 可立即施展" : "条件未足")}</span>
+        </div>
+        <p class="sc-desc">派遣精锐斥候查明${esc(mainEnemy)}转运粮道，为下回合「劫粮道」奠定确定性情报前提。</p>
+        <div class="sc-foot">
+          <span class="sc-cost">消耗：军粮 -${scoutCost} · 占大事</span>
+          <button type="button" class="btn-gold" data-scheme="scout_grain" ${!canScoutGrain ? "disabled" : ""}>${hasGrainIntel ? "已获情报" : "派出斥候"}</button>
+        </div>
+      </article>
+
+      <article class="scheme-card ${canRaidGrain ? "ready" : ""}">
+        <div class="sc-head">
+          <h2 class="sc-title">2. 劫粮道</h2>
+          <span class="tag-chip ${canRaidGrain ? "good" : "warn"}">${canRaidGrain ? "✓ 100% 必成" : "需先侦查粮道"}</span>
+        </div>
+        <p class="sc-desc">奇袭截断${esc(mainEnemy)}粮道：敌总兵力 -${raidDrop}%，并令前线敌城陷入 <strong>断粮 2 回合（实战守值 -20%）</strong>。</p>
+        <div class="sc-foot">
+          <span class="sc-cost">前置：粮道情报 · 占大事</span>
+          <button type="button" class="btn-seal" data-scheme="raid_grain" ${!canRaidGrain ? "disabled" : ""}>发兵劫粮</button>
+        </div>
+      </article>
+
+      <article class="scheme-card ${canScoutWind ? "ready" : ""}">
+        <div class="sc-head">
+          <h2 class="sc-title">3. 侦查风向</h2>
+          <span class="tag-chip ${hasWindIntel ? "good" : (canScoutWind ? "gold" : "")}">${hasWindIntel ? "风向已明" : (canScoutWind ? "✓ 可立即施展" : "条件未足")}</span>
+        </div>
+        <p class="sc-desc">观星察候预判三日后风向，避免逆风自焚，为「火攻」锁定确定性天时。</p>
+        <div class="sc-foot">
+          <span class="sc-cost">消耗：军粮 -${scoutCost} · 占大事</span>
+          <button type="button" class="btn-gold" data-scheme="scout_wind" ${!canScoutWind ? "disabled" : ""}>观天察风</button>
+        </div>
+      </article>
+
+      <article class="scheme-card ${canFire ? "ready" : ""}">
+        <div class="sc-head">
+          <h2 class="sc-title">4. 火攻连营</h2>
+          <span class="tag-chip ${canFire ? "good" : "warn"}">${canFire ? "✓ 100% 必成" : "需先侦查风向"}</span>
+        </div>
+        <p class="sc-desc">乘东南大风纵火焚营：${esc(mainEnemy)}总兵力 -${fireDrop}%、敌粮 -${fireGrain}，大幅压制敌军攻势。</p>
+        <div class="sc-foot">
+          <span class="sc-cost">前置：风向情报 · 占大事</span>
+          <button type="button" class="btn-seal" data-scheme="fire_attack" ${!canFire ? "disabled" : ""}>纵火破敌</button>
+        </div>
+      </article>
+
+      <article class="scheme-card ${!majorUsed && readyHold.length ? "ready" : ""}">
+        <div class="sc-head">
+          <h2 class="sc-title">5. 据险而守</h2>
+          <span class="tag-chip ${readyHold.length ? "good" : ""}">${readyHold.length ? `✓ ${readyHold.length} 将就绪` : "需设「驻守险关」"}</span>
+        </div>
+        <p class="sc-desc">令驻扎险关（${esc(passLocs)}）且任务为「${esc(cat.hold_pass_task || "驻守险关")}」的将领依山立寨，<strong>防御力翻倍</strong>。</p>
+        <div class="sc-controls">
+          <select id="sel-hold-general" class="general-select" aria-label="选择据险而守将领">
+            ${holdList.map((h) => `<option value="${esc(h["姓名"])}" ${readyHold[0]?.["姓名"] === h["姓名"] ? "selected" : ""}>${esc(h["姓名"])}（${esc(h["位置"])} · ${h["据险"] ? "已据险" : (h["可据险"] ? "✓可据险" : h["任务"])}）</option>`).join("")}
+          </select>
+        </div>
+        <div class="sc-foot">
+          <span class="sc-cost">前置：险关 + 驻守险关 · 占大事</span>
+          <button type="button" class="btn-gold" data-scheme="hold_pass" ${majorUsed || !holdList.length ? "disabled" : ""}>立寨据险</button>
+        </div>
+      </article>
+
+      <article class="scheme-card ${!majorUsed && anyPersuadeReady ? "ready" : ""}">
+        <div class="sc-head">
+          <h2 class="sc-title">6. 劝降敌城守将</h2>
+          <span class="tag-chip ${anyPersuadeReady ? "good" : ""}">${anyPersuadeReady ? "✓ 存在可劝目标" : `需守将忠<${maxLoy} · 使臣智≥${minInt}`}</span>
+        </div>
+        <p class="sc-desc">遣高智使臣（智谋 ≥${minInt}）游说低忠守将（忠诚 &lt;${maxLoy}），<strong>兵不血刃献城归附</strong>并收编守军、使臣获功勋 +10。</p>
+        <div class="sc-controls">
+          <select id="sel-persuade-target" class="general-select" aria-label="选择劝降敌城">
+            ${persuadeTargets.map((t) => `<option value="${esc(t["城池"])}" ${t["城池"] === defaultTarget ? "selected" : ""}>${esc(t["城池"])} · ${esc(t["守将"])}（忠${t["守将忠诚"]}${t["可劝"] ? " ✓可劝" : ""}）</option>`).join("") || '<option value="">无敌城可劝</option>'}
+          </select>
+          <select id="sel-persuade-envoy" class="general-select" aria-label="选择出使使臣">
+            ${availGens.map((g) => `<option value="${esc(g["姓名"])}" ${g["姓名"] === defaultEnvoy ? "selected" : ""}>使臣 ${esc(g["姓名"])}（智${g["智谋"]}${Number(g["智谋"] || 0) >= minInt ? " ✓" : ""}）</option>`).join("")}
+          </select>
+        </div>
+        <div class="sc-foot">
+          <span class="sc-cost">条件达即 100% 归降 · 占大事</span>
+          <button type="button" class="btn-seal" data-scheme="persuade" ${majorUsed || !persuadeTargets.length ? "disabled" : ""}>遣使劝降</button>
+        </div>
+      </article>
+    `;
+
+    for (const b of grid.querySelectorAll("button[data-scheme]")) {
+      b.addEventListener("click", async () => {
+        const op = b.dataset.scheme;
+        const payload = { op };
+        if (op === "hold_pass") payload.general = document.getElementById("sel-hold-general")?.value || "";
+        if (op === "persuade") {
+          payload.target = document.getElementById("sel-persuade-target")?.value || "";
+          payload.general = document.getElementById("sel-persuade-envoy")?.value || "";
+        }
+        AncientAudio.play(op === "raid_grain" || op === "fire_attack" ? "drum" : "seal");
+        const res = await apiPost("/api/action/scheme", payload);
+        if (res.ok) {
+          if (op === "persuade") {
+            dlgStrategy.close();
+            showCeremony(`不战屈兵 · ${payload.target}归附`, res.message, "victory");
+          } else if (op === "raid_grain" || op === "fire_attack") {
+            showCeremony(op === "raid_grain" ? "奇袭劫粮 · 大捷" : "火攻连营 · 大捷", res.message, "victory");
+          }
+        }
+      });
+    }
+
+    // Tab 2: 外交与邦交
+    const wuLike = Number(shu["东吴好感"] ?? 0);
+    const wuWatch = Number(wu["观望态度"] ?? 0);
+    const allied = Boolean(st["已结盟"]);
+    const captured = cat.captured_generals || [];
+
+    document.getElementById("strat-diplo-strip").innerHTML = `
+      <div class="st-stat-card">
+        <span class="st-stat-k">${esc(thirdParty)}好感度（结盟需 ≥70）</span>
+        <span class="st-stat-v ${wuLike >= 70 ? "good" : ""}">${wuLike} / 100</span>
+        <progress class="han-progress ${wuLike >= 70 ? "jade-fill" : ""}" value="${Math.min(100, wuLike)}" max="100"></progress>
+      </div>
+      <div class="st-stat-card">
+        <span class="st-stat-k">${esc(thirdParty)}观望态度</span>
+        <span class="st-stat-v ${wuWatch >= 60 ? "warn" : ""}">${wuWatch}</span>
+      </div>
+      <div class="st-stat-card">
+        <span class="st-stat-k">盟约状态</span>
+        <span class="st-stat-v ${allied ? "good" : ""}">${allied ? "✓ 已结盟（水运优价）" : "未结盟"}</span>
+      </div>
+      <div class="st-stat-card">
+        <span class="st-stat-k">被俘将领</span>
+        <span class="st-stat-v ${captured.length ? "warn" : "good"}">${captured.length ? `${captured.length} 人待赎` : "全军无俘"}</span>
+      </div>
+    `;
+
+    const canAlly = !majorUsed && !allied && wuLike >= 70;
+    const canCede = !majorUsed && grain >= 30;
+    const canRansom = !majorUsed && captured.length > 0 && grain >= 40;
+
+    const dGrid = document.getElementById("strat-diplo-grid");
+    dGrid.innerHTML = `
+      <article class="diplo-card ${canAlly ? "ready" : ""}">
+        <div class="sc-head">
+          <h2 class="sc-title">与${esc(thirdParty)}结盟</h2>
+          <span class="tag-chip ${allied ? "good" : (canAlly ? "good" : "gold")}">${allied ? "✓ 已缔盟" : (canAlly ? "✓ 可立盟约" : `好感 ${wuLike}/70`)}</span>
+        </div>
+        <p class="sc-desc">正式缔结盟约：${esc(thirdParty)}观望 -40、解除侧翼背刺隐忧，且府库「籴粮济军」永久享水运优价（+30 粮）；敌方忌惮压力 +10。</p>
+        <div class="sc-foot">
+          <span class="sc-cost">前置：好感 ≥70 · 占大事</span>
+          <button type="button" class="btn-seal" data-diplo="ally_wu" ${!canAlly ? "disabled" : ""}>${allied ? "已结盟" : "缔结盟约"}</button>
+        </div>
+      </article>
+
+      <article class="diplo-card ${canCede ? "ready" : ""}">
+        <div class="sc-head">
+          <h2 class="sc-title">割地示好</h2>
+          <span class="tag-chip ${canCede ? "gold" : ""}">${canCede ? "可施行" : "需 30 军粮"}</span>
+        </div>
+        <p class="sc-desc">以粮土厚礼安抚${esc(thirdParty)}，立刻降低其观望态度 -20，化解东线异动危机。</p>
+        <div class="sc-foot">
+          <span class="sc-cost">消耗：军粮 -30 · 占大事</span>
+          <button type="button" class="btn-gold" data-diplo="cede_land" ${!canCede ? "disabled" : ""}>遣使示好</button>
+        </div>
+      </article>
+
+      <article class="diplo-card ${canRansom ? "ready" : ""}">
+        <div class="sc-head">
+          <h2 class="sc-title">赎回被俘将领</h2>
+          <span class="tag-chip ${captured.length ? "warn" : "good"}">${captured.length ? `${captured.length} 将待赎` : "无被俘将领"}</span>
+        </div>
+        <p class="sc-desc">轻量外交行动（成功后不占本回合大事名额），斥军粮 40 赎回被俘将领重归帐下。</p>
+        <div class="sc-controls">
+          <select id="sel-ransom-general" class="general-select" aria-label="选择赎回将领" ${!captured.length ? "disabled" : ""}>
+            ${captured.length ? captured.map((gn) => `<option value="${esc(gn)}">${esc(gn)}（被俘）</option>`).join("") : '<option value="">暂无被俘将领</option>'}
+          </select>
+        </div>
+        <div class="sc-foot">
+          <span class="sc-cost">消耗：军粮 -40 · 轻量不占大事</span>
+          <button type="button" class="btn-gold" data-diplo="ransom" ${!canRansom ? "disabled" : ""}>斥粮赎将</button>
+        </div>
+      </article>
+    `;
+
+    for (const b of dGrid.querySelectorAll("button[data-diplo]")) {
+      b.addEventListener("click", async () => {
+        const op = b.dataset.diplo;
+        const payload = { op };
+        if (op === "ransom") payload.general = document.getElementById("sel-ransom-general")?.value || "";
+        AncientAudio.play("seal");
+        const res = await apiPost("/api/action/diplomacy", payload);
+        if (res.ok && op === "ally_wu") {
+          showCeremony(`盟约已立 · 联${thirdParty}抗敌`, "东线无忧，商路水运优价开启", "victory");
+        }
+      });
+    }
+
+    syncStrategyPanels();
+  }
+
   // ── 7. Modal 3: 底部 5 格 Dock 系统抽屉 + 前沿偏师 + 剧本/存档菜单 ──
   const dlgDrawer = document.getElementById("dlg-drawer");
   const drawerTitle = document.getElementById("drawer-title");
@@ -1733,6 +2089,7 @@
     if (dlgChronicle.open) dlgChronicle.close();
     if (dlgGovernance.open) dlgGovernance.close();
     if (dlgPolitics.open) dlgPolitics.close();
+    if (dlgStrategy.open) dlgStrategy.close();
     activeDrawer = kind;
     for (const b of document.querySelectorAll(".dock-btn")) {
       b.classList.toggle("active", b.dataset.drawer === kind);
@@ -2127,6 +2484,7 @@
   }
   document.getElementById("btn-frontier").addEventListener("click", () => { AncientAudio.play("click"); openDrawer("frontier"); });
   document.getElementById("btn-menu").addEventListener("click", () => { AncientAudio.play("click"); openDrawer("menu"); });
+  document.getElementById("btn-strategy").addEventListener("click", () => { AncientAudio.play("click"); openStrategyModal(); });
   document.getElementById("btn-campaign").addEventListener("click", () => { AncientAudio.play("click"); openBattleModal(); });
   document.getElementById("btn-end-turn").addEventListener("click", async () => {
     AncientAudio.play("turn");
@@ -2152,6 +2510,7 @@
     if (dlgChronicle.open) renderChronicleModal();
     if (dlgGovernance.open) renderGovernanceModal();
     if (dlgPolitics.open) renderPoliticsModal();
+    if (dlgStrategy.open) renderStrategyModal();
     if (dlgDrawer.open && activeDrawer) renderDrawerContent();
   }
 
