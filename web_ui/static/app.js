@@ -1,0 +1,789 @@
+/* 《九州经略》现代 Web 高精前端控制器 — 全部规则 100% 委托给后端 src/游戏接口.py */
+(() => {
+  let SNAP = null; // { state, scenarios, scenario_cards, slots, logs, meta }
+  let activeDrawer = null;
+  let currentBattleTarget = null;
+  let toastTimer = null;
+  let selectedEra = "208-09";
+  let selectedScenarioId = "shuhan_208_09";
+
+  // ── 1. 原生 <dialog closedby="any"> 跨浏览器轻量点击背景关闭回退（Modern Web Guidance）──
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const outside = (e, dlg) => {
+      const r = dlg.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    for (const dlg of document.querySelectorAll('dialog[closedby="any"]')) {
+      let pressedOutside = false;
+      dlg.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, dlg); });
+      dlg.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e, dlg)) dlg.close(); });
+    }
+  }
+
+  // ── 2. 网络与反馈工具 ──
+  function showToast(msg, isErr = false) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.toggle("err", Boolean(isErr));
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+  }
+
+  async function apiGet(url) {
+    const res = await fetch(url, { cache: "no-store" });
+    return res.json();
+  }
+
+  async function apiPost(url, payload = {}) {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (data.snapshot && data.snapshot.ok) {
+      SNAP = data.snapshot;
+      renderAll();
+    }
+    if (data.message) showToast(data.message, !data.ok);
+    return data;
+  }
+
+  function esc(str) {
+    return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    }[m]));
+  }
+
+  // ── 3. 全屏地图平滑缩放与拖拽漫游 ──
+  const mapView = { scale: 1, tx: 0, ty: 0, dragging: false, sx: 0, sy: 0 };
+  const viewportEl = document.getElementById("map-viewport");
+  const stageEl = document.getElementById("map-stage");
+
+  function applyMapTransform() {
+    stageEl.style.transform = `translate(calc(-50% + ${mapView.tx}px), calc(-50% + ${mapView.ty}px)) scale(${mapView.scale})`;
+  }
+  function resetMapView() {
+    mapView.scale = 1;
+    mapView.tx = 0;
+    mapView.ty = 0;
+    applyMapTransform();
+  }
+
+  viewportEl.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.12 : 0.89;
+    mapView.scale = Math.max(0.85, Math.min(2.6, mapView.scale * factor));
+    applyMapTransform();
+  }, { passive: false });
+
+  viewportEl.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".city-pin")) return;
+    mapView.dragging = true;
+    mapView.sx = e.clientX - mapView.tx;
+    mapView.sy = e.clientY - mapView.ty;
+    viewportEl.classList.add("dragging");
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!mapView.dragging) return;
+    mapView.tx = Math.max(-720, Math.min(720, e.clientX - mapView.sx));
+    mapView.ty = Math.max(-440, Math.min(440, e.clientY - mapView.sy));
+    applyMapTransform();
+  });
+  window.addEventListener("pointerup", () => {
+    mapView.dragging = false;
+    viewportEl.classList.remove("dragging");
+  });
+  viewportEl.addEventListener("dblclick", (e) => {
+    if (!e.target.closest(".city-pin")) resetMapView();
+  });
+  document.getElementById("btn-reset-view").addEventListener("click", resetMapView);
+
+  // ── 4. 主 HUD 与地图标牌渲染 ──
+  function factionColor(faction) {
+    if (faction === "蜀汉") return "var(--faction-shu)";
+    if (faction === "曹魏") return "var(--faction-wei)";
+    if (faction === "东吴" || faction === "孙吴") return "var(--faction-wu)";
+    return "var(--hud-border-gold)";
+  }
+
+  function renderHUD() {
+    const st = SNAP.state;
+    const shu = st["蜀汉"] || {};
+    const eco = st["经济"] || {};
+    const ev = st["事件"] || {};
+    const player = st["玩家势力"] || "蜀汉";
+
+    const crest = document.getElementById("hud-crest");
+    crest.textContent = st["玩家称谓"] || player;
+    crest.className = "faction-crest" + (player === "曹魏" ? " wei" : (player === "东吴" ? " wu" : ""));
+
+    document.getElementById("hud-date").textContent = `${st["日期"]} · ${st["季节"]}`;
+    document.getElementById("hud-turn").textContent = `${st["回合"]}/${st["总回合"]}`;
+
+    document.getElementById("hud-troops").textContent = Number(shu["兵力"] || 0).toLocaleString();
+    document.getElementById("tip-troops").title = `总兵力 ${Number(shu["兵力"] || 0).toLocaleString()} ｜ 有效兵力 ${Number(st["有效兵力"] || 0).toLocaleString()}（精锐 ${shu["精锐比例"] || 0}%）`;
+
+    const grainEl = document.getElementById("hud-grain");
+    grainEl.textContent = Number(shu["粮草"] || 0).toLocaleString();
+    grainEl.className = "res-val" + ((shu["粮草"] || 0) < 35 ? " bad" : "");
+
+    document.getElementById("hud-coin").textContent = Number(eco["钱帛"] || 0).toLocaleString();
+    document.getElementById("tip-coin").title = `府库钱帛 ${eco["钱帛"] || 0} 贯（上回商税 +${eco["上回商税"] || 0} · ${eco["特军名称"] || ""} ${eco["特军营数"] || 0}/${eco["特军上限营数"] || 3}营）`;
+
+    const moraleEl = document.getElementById("hud-morale");
+    moraleEl.textContent = `${shu["民心"] ?? 100}%`;
+    moraleEl.className = "res-val " + ((shu["民心"] ?? 100) >= 75 ? "good" : "warn");
+
+    const pressEl = document.getElementById("hud-pressure");
+    pressEl.textContent = String(shu["魏国压力"] ?? 0);
+    pressEl.className = "res-val " + ((shu["魏国压力"] ?? 0) >= 70 ? "bad" : "warn");
+
+    const pendingCount = Number(ev["待决数量"] || 0);
+    document.getElementById("hud-memorial-count").textContent = String(pendingCount);
+    document.getElementById("btn-memorial").classList.toggle("empty", pendingCount === 0);
+
+    document.getElementById("hud-frontier-n").textContent = String((st["前沿县列表"] || []).length);
+
+    const endBtn = document.getElementById("btn-end-turn");
+    endBtn.disabled = Boolean(st["结局"]);
+    endBtn.textContent = st["结局"] ? "本局已终" : "结束回合 →";
+
+    const campBtn = document.getElementById("btn-campaign");
+    campBtn.disabled = Boolean(st["结局"]) || Boolean(st["大事已用"]);
+    campBtn.textContent = st["大事已用"] ? "大事已行" : "出征 · 推演";
+  }
+
+  function renderCities() {
+    const st = SNAP.state;
+    const layer = document.getElementById("city-layer");
+    layer.innerHTML = "";
+    const player = st["玩家势力"] || "蜀汉";
+    const siegeTarget = st["围攻"] ? st["围攻"]["目标"] : null;
+
+    // 己方固有城池 + 己方驻防城池（合并去重，确保成都/汉中/阆中/江陵/永安等全部清晰落位）
+    const drawnHome = new Set();
+    const homeMap = new Map((st["蜀汉城池"] || []).map((c) => [c["城池"], c]));
+    const allHomeNames = [...new Set([...(st["固有城池"] || []), ...homeMap.keys()])];
+    const cityCoords = SNAP.meta?.city_coords || {};
+    for (const name of allHomeNames) {
+      const c = homeMap.get(name);
+      const coord = c?.["坐标"] || cityCoords[name];
+      if (!coord || drawnHome.has(name)) continue;
+      drawnHome.add(name);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "city-pin";
+      btn.style.left = `${coord[0]}%`;
+      btn.style.top = `${coord[1]}%`;
+      btn.style.setProperty("--pin-color", factionColor(player));
+      const detail = c ? `驻军 ${c["兵力"]} · 驻将：${c["将领"]}` : "己方核心治所";
+      btn.title = `${name}（${player} · ${detail}）— 点击管理将领与治区`;
+      btn.innerHTML = `<span class="dot"></span><span>${esc(name)}</span>`;
+      btn.addEventListener("click", () => openDrawer("generals"));
+      layer.appendChild(btn);
+    }
+
+    // 敌方/前线城池（已攻克则去旧守军数字、显“已克”绿标）
+    for (const c of st["敌方城池"] || []) {
+      if (!c["坐标"]) continue;
+      const isMine = c["归属"] === player;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "city-pin" + (!isMine && c["可攻"] ? " attackable" : "") + (siegeTarget === c["城池"] ? " sieged" : "");
+      btn.style.left = `${c["坐标"][0]}%`;
+      btn.style.top = `${c["坐标"][1]}%`;
+      btn.style.setProperty("--pin-color", factionColor(c["归属"]));
+      btn.title = isMine
+        ? `${c["城池"]}（已归${player}）`
+        : `${c["城池"]}（${c["归属"]} · 守军 ${c["守军"]} · 补给：${c["补给状态"]}）— 点击展开战前沙盘推演`;
+      const rightTag = isMine
+        ? `<span class="garrison" style="color:var(--status-victory)">已克</span>`
+        : `<span class="garrison">${Number(c["守军"]).toLocaleString()}</span>`;
+      btn.innerHTML = `<span class="dot"></span><span>${esc(c["城池"])}</span>${rightTag}`;
+      btn.addEventListener("click", () => isMine ? openDrawer("governance") : openBattleModal(c["城池"]));
+      layer.appendChild(btn);
+    }
+  }
+
+  // ── 5. Modal 1: 战前攻城推演对比卡 ──
+  const dlgBattle = document.getElementById("dlg-battle");
+
+  async function openBattleModal(targetCity = null, selectedGeneral = null) {
+    const enemies = (SNAP.state["敌方城池"] || []).filter((c) => c["归属"] !== SNAP.state["玩家势力"]);
+    const target = targetCity || (enemies.find((c) => c["可攻"]) || enemies[0] || (SNAP.state["敌方城池"] || [])[0])?.["城池"];
+    if (!target) {
+      showToast("当前战区已无敌方城池可攻！", false);
+      return;
+    }
+    currentBattleTarget = target;
+    const qs = new URLSearchParams({ target });
+    if (selectedGeneral) qs.set("general", selectedGeneral);
+    const data = await apiGet(`/api/battle_preview?${qs.toString()}`);
+    if (!data.ok) {
+      showToast(data.message || "无法获取战前推演", true);
+      return;
+    }
+    renderBattlePreview(data.preview);
+    if (!dlgBattle.open) dlgBattle.showModal();
+  }
+
+  function renderBattlePreview(p) {
+    document.getElementById("battle-title").textContent = `攻打 · ${p.target}`;
+    document.getElementById("battle-terrain").textContent = p.terrain;
+
+    const targetSel = document.getElementById("battle-target-select");
+    targetSel.innerHTML = (SNAP.state["敌方城池"] || []).map((c) => {
+      const tag = c["归属"] === SNAP.state["玩家势力"] ? "已克" : (c["可攻"] ? "可攻" : "未通");
+      return `<option value="${esc(c["城池"])}" ${c["城池"] === p.target ? "selected" : ""}>${esc(c["城池"])} (${tag})</option>`;
+    }).join("");
+
+    const verdictEl = document.getElementById("battle-verdict");
+    verdictEl.textContent = p.verdict;
+    verdictEl.className = "verdict-seal" + (p.verdict_tone === "victory" ? "" : ` ${p.verdict_tone}`);
+
+    document.getElementById("battle-ratio-fill").style.width = `${p.power_ratio_pct}%`;
+    document.getElementById("battle-ratio-diamond").style.left = `${p.power_ratio_pct}%`;
+
+    document.getElementById("battle-atk-label").textContent = `${SNAP.state["玩家称谓"] || "我方"}主将`;
+    const genSel = document.getElementById("battle-general-select");
+    genSel.innerHTML = (p.available_generals || []).map((g) =>
+      `<option value="${esc(g["姓名"])}" ${g["姓名"] === p.selected_general ? "selected" : ""}>${esc(g["姓名"])} (统${g["统御"]})</option>`
+    ).join("");
+
+    document.getElementById("battle-atk-num").textContent = Number(p.attacker_power).toLocaleString();
+    const atkChips = [];
+    const supTone = p.supply_status === "畅通" ? "good" : (p.supply_status === "断绝" ? "bad" : "warn");
+    atkChips.push(`<span class="tag-chip ${supTone}">补给：${esc(p.supply_status)}</span>`);
+    if (p.army_note) {
+      atkChips.push(`<span class="tag-chip gold">${esc(p.army_note)}</span>`);
+    } else {
+      atkChips.push(`<span class="tag-chip">常规编组 ×1.00</span>`);
+    }
+    document.getElementById("battle-atk-chips").innerHTML = atkChips.join("");
+
+    document.getElementById("battle-def-label").textContent = `${p.owner} · ${p.defender_general}`;
+    document.getElementById("battle-def-num").textContent = Number(p.defender_power).toLocaleString();
+    const defChips = [];
+    if (p.grain_cut_left > 0) defChips.push(`<span class="tag-chip warn">断粮 ${p.grain_cut_left} 回合 (-20%)</span>`);
+    if ((p.enemy_passes || []).length > 0) {
+      defChips.push(`<span class="tag-chip bad">敌关阻扼：${esc(p.enemy_passes.join("/"))} (+15%)</span>`);
+    } else {
+      defChips.push(`<span class="tag-chip">无雄关阻扼</span>`);
+    }
+    if (p.defender_power < p.raw_defender_power) {
+      defChips.push(`<span class="tag-chip good">原守军 ${p.raw_defender_power.toLocaleString()}</span>`);
+    }
+    document.getElementById("battle-def-chips").innerHTML = defChips.join("");
+
+    document.getElementById("battle-loss").textContent = p.can_assault ? `-${p.est_loss.toLocaleString()}` : "—";
+    document.getElementById("battle-grain").textContent = String(p.extra_grain);
+
+    const goBtn = document.getElementById("btn-battle-go");
+    const playable = p.can_attack_now && (p.can_assault || p.can_siege) && Boolean(p.selected_general);
+    goBtn.disabled = !playable;
+    if (p.can_assault) {
+      goBtn.textContent = p.major_used ? "本回合大事已用" : `发兵强攻${p.target}`;
+    } else if (p.can_siege) {
+      goBtn.textContent = p.major_used ? "本回合大事已用" : `围攻${p.target} (${p.siege_turns}旬)`;
+    } else {
+      goBtn.textContent = p.verdict;
+    }
+  }
+
+  document.getElementById("battle-target-select").addEventListener("change", (e) => {
+    openBattleModal(e.target.value, document.getElementById("battle-general-select").value);
+  });
+  document.getElementById("battle-general-select").addEventListener("change", (e) => {
+    openBattleModal(currentBattleTarget, e.target.value);
+  });
+  document.getElementById("btn-battle-cancel").addEventListener("click", () => dlgBattle.close());
+  document.getElementById("btn-battle-go").addEventListener("click", async () => {
+    const gen = document.getElementById("battle-general-select").value;
+    const res = await apiPost("/api/action/attack", { target: currentBattleTarget, general: gen });
+    if (res.ok) dlgBattle.close();
+  });
+
+  // ── 6. Modal 2: 宣纸历史事件奏折弹窗 ──
+  const dlgMemorial = document.getElementById("dlg-memorial");
+
+  function openMemorialModal() {
+    const ev = SNAP.state["事件"] || {};
+    const list = ev["待决列表"] || [];
+    if (!list.length) {
+      showToast("当前暂无待批奏折，推进回合或攻克新县后将自动呈报。", false);
+      return;
+    }
+    const cur = list[0];
+    document.getElementById("memorial-date").textContent = `${SNAP.state["日期"]} · ${cur["类别"] || "军机奏议"}`;
+    document.getElementById("memorial-title").textContent = cur["标题"] || "军机急奏";
+    document.getElementById("memorial-body").textContent = cur["正文"] || "";
+
+    const wrap = document.getElementById("memorial-choices");
+    wrap.innerHTML = (cur["选项"] || []).map((opt) => {
+      const pills = formatOptionDeltas(opt["效果"] || {}, opt["说明"] || "");
+      return `
+        <div class="choice-card">
+          <div>
+            <div class="choice-title">${esc(opt["键"])} · ${esc(opt["标题"])}</div>
+            <div class="chip-row">${pills}</div>
+          </div>
+          <button type="button" class="btn-scroll-seal" data-ev="${esc(cur["事件id"])}" data-choice="${esc(opt["键"])}">准奏</button>
+        </div>
+      `;
+    }).join("");
+
+    for (const btn of wrap.querySelectorAll("button[data-ev]")) {
+      btn.addEventListener("click", async () => {
+        const res = await apiPost("/api/action/event", { event_id: btn.dataset.ev, choice: btn.dataset.choice });
+        if (res.ok) {
+          const remain = (SNAP.state["事件"]?.["待决列表"] || []).length;
+          if (remain > 0) openMemorialModal();
+          else dlgMemorial.close();
+        }
+      });
+    }
+    if (!dlgMemorial.open) dlgMemorial.showModal();
+  }
+
+  function formatOptionDeltas(eff, fallbackNote) {
+    const chips = [];
+    const nameMap = {
+      "兵力": "兵", "粮草": "粮", "民心": "民心", "精锐比例": "精锐%",
+      "魏国压力": "魏压", "东吴好感": "东吴好感", "东吴观望": "东吴观望",
+      "首都人口": "人口", "首都农桑": "农桑", "全境归顺": "全境归顺",
+    };
+    for (const [k, v] of Object.entries(eff)) {
+      if (typeof v === "number" && v !== 0) {
+        const label = nameMap[k] || k;
+        const sign = v > 0 ? "+" : "";
+        const isGood = (k === "魏国压力" || k === "东吴观望") ? (v < 0) : (v > 0);
+        chips.push(`<span class="delta-pill ${isGood ? "pos" : "neg"}">${esc(label)} ${sign}${v.toLocaleString()}</span>`);
+      } else if (typeof v === "boolean" && v) {
+        chips.push(`<span class="delta-pill pos">获${esc(k)}</span>`);
+      }
+    }
+    if (!chips.length && fallbackNote) {
+      chips.push(`<span class="delta-pill">${esc(fallbackNote)}</span>`);
+    }
+    return chips.join("");
+  }
+
+  document.getElementById("btn-memorial").addEventListener("click", openMemorialModal);
+  document.getElementById("btn-memorial-close").addEventListener("click", () => dlgMemorial.close());
+
+  // ── 7. Modal 3: 底部 5 格 Dock 系统抽屉 + 前沿偏师 + 剧本/存档菜单 ──
+  const dlgDrawer = document.getElementById("dlg-drawer");
+  const drawerTitle = document.getElementById("drawer-title");
+  const drawerContent = document.getElementById("drawer-content");
+
+  function openDrawer(kind) {
+    activeDrawer = kind;
+    for (const b of document.querySelectorAll(".dock-btn")) {
+      b.classList.toggle("active", b.dataset.drawer === kind);
+    }
+    renderDrawerContent();
+    if (!dlgDrawer.open) dlgDrawer.showModal();
+  }
+
+  dlgDrawer.addEventListener("close", () => {
+    activeDrawer = null;
+    for (const b of document.querySelectorAll(".dock-btn")) b.classList.remove("active");
+  });
+  document.getElementById("btn-drawer-close").addEventListener("click", () => dlgDrawer.close());
+
+  function renderDrawerContent() {
+    if (!activeDrawer || !SNAP) return;
+    const st = SNAP.state;
+
+    if (activeDrawer === "generals") {
+      drawerTitle.textContent = "将领与军令部署";
+      const tasks = SNAP.meta.tasks;
+      const subs = SNAP.meta.sub_tasks;
+      const dirs = SNAP.meta.directives;
+      drawerContent.innerHTML = `
+        <table class="data-table">
+          <thead><tr><th>将领</th><th>驻地</th><th>统/智/政</th><th>状态</th><th>当前任务</th><th>守城子任务</th><th>城破指令</th></tr></thead>
+          <tbody>
+            ${(st["将领们"] || []).map((g) => `
+              <tr>
+                <td><strong>${esc(g["姓名"])}</strong></td>
+                <td>${esc(g["位置"])}</td>
+                <td style="font-family:var(--font-mono)">${g["统御"]}/${g["智谋"]}/${g["内政"]}</td>
+                <td>${esc(g["状态"])}</td>
+                <td><select data-gen="${esc(g["姓名"])}" data-field="task" ${g["状态"] !== "正常" ? "disabled" : ""}>
+                  ${tasks.map((t) => `<option value="${esc(t)}" ${g["任务"] === t ? "selected" : ""}>${esc(t)}</option>`).join("")}
+                </select></td>
+                <td><select data-gen="${esc(g["姓名"])}" data-field="sub_task" ${g["状态"] !== "正常" || g["任务"] !== "镇守城池" ? "disabled" : ""}>
+                  ${subs.map((s) => `<option value="${esc(s)}" ${g["子任务"] === s ? "selected" : ""}>${esc(s)}</option>`).join("")}
+                </select></td>
+                <td><select data-gen="${esc(g["姓名"])}" data-field="directive" ${g["状态"] !== "正常" ? "disabled" : ""}>
+                  ${dirs.map((d) => `<option value="${esc(d)}" ${g["指令"] === d ? "selected" : ""}>${esc(d)}</option>`).join("")}
+                </select></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+      for (const sel of drawerContent.querySelectorAll("select[data-gen]")) {
+        sel.addEventListener("change", () => {
+          const payload = { general: sel.dataset.gen };
+          payload[sel.dataset.field] = sel.value;
+          apiPost("/api/action/general_task", payload);
+        });
+      }
+      return;
+    }
+
+    if (activeDrawer === "economy") {
+      const e = st["经济"] || {};
+      const dis = Boolean(e["本回合已行商"]) || Boolean(st["结局"]);
+      drawerTitle.textContent = "府库钱帛与三国特色兵种";
+      drawerContent.innerHTML = `
+        <div class="kpi-strip">
+          <div class="kpi-box"><div class="k">府库钱帛（上回商税 +${e["上回商税"] || 0}）</div><div class="v">${Number(e["钱帛"] || 0).toLocaleString()} 贯</div></div>
+          <div class="kpi-box"><div class="k">甲械工坊（+${e["甲械加成百分比"] || 0}% 战力）</div><div class="v">Lv.${e["甲械等级"] || 0} ${esc(e["甲械名称"] || "")}</div></div>
+          <div class="kpi-box"><div class="k">阵营特色兵种（克${esc(e["特军优势地形"] || "")}）</div><div class="v">${esc(e["特军名称"] || "")} ${e["特军营数"] || 0}/${e["特军上限营数"] || 3}营</div></div>
+        </div>
+        <div class="action-bar">
+          <button type="button" class="mini-btn" data-eco="buy_grain" ${dis ? "disabled" : ""}>籴粮济军 (-${e["籴粮费用"]}贯 → +${e["籴粮得粮"]}粮)</button>
+          <button type="button" class="mini-btn" data-eco="sell_grain" ${dis ? "disabled" : ""}>粜粮充库 (-${e["粜粮耗粮"]}粮 → +${e["粜粮得钱"]}贯)</button>
+          <button type="button" class="mini-btn" data-eco="forge" ${dis || !e["下级甲械费用"] ? "disabled" : ""}>铸造甲械 ${e["下级甲械费用"] ? `(${e["下级甲械费用"]}贯)` : "(满级)"}</button>
+          <button type="button" class="mini-btn seal" data-eco="train_special" ${dis || e["特军营数"] >= e["特军上限营数"] ? "disabled" : ""}>编练${esc(e["特军名称"])} (${e["编练特军费用"]}贯+${e["编练特军耗粮"]}粮)</button>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>敌方大城</th><th>地形</th><th>特军克制</th><th>战力倍率</th><th>强攻减损</th><th>生效明细</th></tr></thead>
+          <tbody>
+            ${(e["大城克制表"] || []).map((r) => `
+              <tr>
+                <td><strong>${esc(r["城池"])}</strong></td>
+                <td>${esc(r["地形"])}</td>
+                <td>${esc(r["特军克制"])}</td>
+                <td style="font-family:var(--font-mono);color:var(--hud-accent-gold)">×${Number(r["战力倍率"]).toFixed(2)}</td>
+                <td>${r["强攻减损"] > 0 ? `-${r["强攻减损"]}%` : "—"}</td>
+                <td style="color:var(--hud-text-secondary)">${esc(r["说明"])}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+      for (const b of drawerContent.querySelectorAll("button[data-eco]")) {
+        b.addEventListener("click", () => apiPost("/api/action/economy", { op: b.dataset.eco }));
+      }
+      return;
+    }
+
+    if (activeDrawer === "governance") {
+      const m = st["民生"] || {};
+      const disDecree = Boolean(m["本回合已施政"]) || Boolean(st["结局"]);
+      const availGens = (st["将领们"] || []).filter((g) => g["状态"] === "正常").map((g) => g["姓名"]);
+      drawerTitle.textContent = "治国与民生";
+      drawerContent.innerHTML = `
+        <div class="kpi-strip">
+          <div class="kpi-box"><div class="k">总人口</div><div class="v">${Number(m["总人口"] || 0).toLocaleString()}</div></div>
+          <div class="kpi-box"><div class="k">平均农桑</div><div class="v">${Number(m["平均农桑"] || 0).toFixed(1)}</div></div>
+          <div class="kpi-box"><div class="k">平均归顺</div><div class="v">${Number(m["平均归顺"] || 0).toFixed(1)}%</div></div>
+        </div>
+        <div class="action-bar">
+          <button type="button" class="mini-btn" data-decree="轻徭薄赋" ${disDecree ? "disabled" : ""}>轻徭薄赋（全境安民 · -6粮）</button>
+          <span style="font-size:12px;color:var(--hud-text-secondary)">${disDecree ? "本回合已颁布政令" : "可对下方单治区颁布「兴修农桑」或「安抚归顺」"}</span>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>治区</th><th>人口</th><th>农桑</th><th>归顺</th><th>税粮</th><th>郡太守</th><th>政令</th></tr></thead>
+          <tbody>
+            ${(m["治区列表"] || []).map((r) => `
+              <tr>
+                <td><strong>${esc(r["名称"])}</strong></td>
+                <td style="font-family:var(--font-mono)">${Number(r["人口"]).toLocaleString()}</td>
+                <td>${r["农桑"]}</td>
+                <td>${r["归顺度"]}%</td>
+                <td style="color:var(--status-victory)">${r["每回合税粮"] > 0 ? `+${r["每回合税粮"]}` : "—"}</td>
+                <td><select data-gov-reg="${esc(r["名称"])}">
+                  <option value="">（免任）</option>
+                  ${availGens.map((gn) => `<option value="${esc(gn)}" ${r["太守"] === gn ? "selected" : ""}>${esc(gn)}</option>`).join("")}
+                </select></td>
+                <td>
+                  <button type="button" class="mini-btn" data-decree="兴修农桑" data-reg="${esc(r["名称"])}" ${disDecree ? "disabled" : ""}>兴农</button>
+                  <button type="button" class="mini-btn" data-decree="安抚归顺" data-reg="${esc(r["名称"])}" ${disDecree ? "disabled" : ""}>安抚</button>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+      for (const s of drawerContent.querySelectorAll("select[data-gov-reg]")) {
+        s.addEventListener("change", () => apiPost("/api/action/governance", { op: "appoint", region: s.dataset.govReg, general: s.value || null }));
+      }
+      for (const b of drawerContent.querySelectorAll("button[data-decree]")) {
+        b.addEventListener("click", () => apiPost("/api/action/governance", { op: "decree", decree: b.dataset.decree, region: b.dataset.reg || null }));
+      }
+      return;
+    }
+
+    if (activeDrawer === "politics") {
+      const p = st["政治"] || {};
+      const cl = p["派系向心"] || {};
+      drawerTitle.textContent = `朝议与人物 · ${p["朝议态势"] || ""}`;
+      drawerContent.innerHTML = `
+        <div class="kpi-strip">
+          ${Object.entries(cl).map(([k, v]) => `<div class="kpi-box"><div class="k">${esc(k)}</div><div class="v">${v}</div></div>`).join("")}
+        </div>
+        <div class="action-bar">
+          <button type="button" class="mini-btn seal" id="btn-reconcile" ${p["本回合已朝议"] || st["结局"] ? "disabled" : ""}>朝议调和（耗粮 8 · 安抚最低派系+12）</button>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>人物</th><th>派系</th><th>品阶</th><th>功勋/可用</th><th>统/政</th><th>论功晋爵</th></tr></thead>
+          <tbody>
+            ${(p["人物列表"] || []).map((x) => `
+              <tr>
+                <td><strong>${esc(x["姓名"])}</strong></td>
+                <td>${esc(x["派系"])}</td>
+                <td style="color:var(--hud-accent-gold)">${esc(x["品阶"])}</td>
+                <td style="font-family:var(--font-mono)">${x["功勋"]} / ${x["可用功勋"]}</td>
+                <td style="font-family:var(--font-mono)">${x["统御"]} / ${x["内政"]}</td>
+                <td>
+                  <button type="button" class="mini-btn" data-prom="${esc(x["姓名"])}" data-attr="统御" ${!x["可晋爵"] ? "disabled" : ""}>统御+1</button>
+                  <button type="button" class="mini-btn" data-prom="${esc(x["姓名"])}" data-attr="内政" ${!x["可晋爵"] ? "disabled" : ""}>内政+1</button>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+      document.getElementById("btn-reconcile")?.addEventListener("click", () => apiPost("/api/action/politics", { op: "reconcile" }));
+      for (const b of drawerContent.querySelectorAll("button[data-prom]")) {
+        b.addEventListener("click", () => apiPost("/api/action/politics", { op: "promote", general: b.dataset.prom, attr: b.dataset.attr }));
+      }
+      return;
+    }
+
+    if (activeDrawer === "chronicle") {
+      const hist = st["国势历史"] || [];
+      const chron = (st["事件"] || {})["编年史"] || [];
+      const last = hist[hist.length - 1] || {};
+      drawerTitle.textContent = "国势走势与《本局编年史》";
+      drawerContent.innerHTML = `
+        <div class="kpi-strip">
+          <div class="kpi-box"><div class="k">控城 / 控县</div><div class="v">${last["控制城池"] ?? st["控制城池"]} 城 / ${last["控制县数"] ?? 0} 县</div></div>
+          <div class="kpi-box"><div class="k">战区雄关</div><div class="v" style="font-size:13px">${esc((st["核心雄关"] || []).filter((g) => g["归属"] === st["玩家势力"]).map((g) => g["名称"].split("·")[0]).join(" / ") || "无")}</div></div>
+          <div class="kpi-box"><div class="k">东吴外交</div><div class="v" style="font-size:15px">${esc(st["全局"]?.["东吴外交倾向"] || "观望")} ${st["已结盟"] ? "(已结盟)" : ""}</div></div>
+        </div>
+        <div style="font-family:var(--font-serif);color:var(--hud-accent-gold);font-size:15px;">《本局编年史》（共 ${chron.length} 记）</div>
+        <div class="log-box">
+          ${chron.slice().reverse().map((c) => `<div><strong>[${esc(c["日期"])}] ${esc(c["标题"])}</strong> — ${esc(c["摘要"])}</div>`).join("") || "尚无纪事。"}
+        </div>
+        <div style="font-family:var(--font-serif);color:var(--hud-accent-gold);font-size:15px;">近期战报</div>
+        <div class="log-box">
+          ${(SNAP.logs || []).slice().reverse().map((l) => `<div>${esc(l)}</div>`).join("") || "暂无战报。"}
+        </div>
+      `;
+      return;
+    }
+
+    if (activeDrawer === "frontier") {
+      const list = st["前沿县列表"] || [];
+      const used = Boolean(st["本回合已攻前沿县"]);
+      drawerTitle.textContent = "偏师攻略前沿县（每回合限 1 次，不占大事）";
+      drawerContent.innerHTML = `
+        <table class="data-table">
+          <thead><tr><th>前沿县</th><th>所属郡州</th><th>地形</th><th>县防</th><th>削弱大城</th><th>行动</th></tr></thead>
+          <tbody>
+            ${list.map((f) => `
+              <tr>
+                <td><strong>${esc(f["县名"])}</strong></td>
+                <td>${esc(f["郡名"])} · ${esc(f["州名"])}</td>
+                <td>${f["河谷走廊"] ? "河谷走廊" : `山道 ${f["最小坡度"]}°`}</td>
+                <td style="font-family:var(--font-mono)">${Number(f["守备值"]).toLocaleString()}</td>
+                <td style="color:var(--hud-accent-gold)">${esc(f["关联大城"] || "—")}</td>
+                <td><button type="button" class="mini-btn seal" data-cid="${esc(f["entity_id"])}" ${used || st["结局"] ? "disabled" : ""}>偏师攻略</button></td>
+              </tr>
+            `).join("") || '<tr><td colspan="6" style="text-align:center;color:var(--hud-text-secondary)">当前无共边敌控前沿县</td></tr>'}
+          </tbody>
+        </table>
+      `;
+      for (const b of drawerContent.querySelectorAll("button[data-cid]")) {
+        b.addEventListener("click", () => apiPost("/api/action/frontier", { county_id: b.dataset.cid }));
+      }
+      return;
+    }
+
+    if (activeDrawer === "menu") {
+      drawerTitle.textContent = "阵营剧本切换与存档管理";
+      drawerContent.innerHTML = `
+        <div style="font-family:var(--font-serif);color:var(--hud-accent-gold);font-size:15px;">切换历史年代与三阵营剧本（共 ${(SNAP.scenarios || []).length} 套）</div>
+        <div class="action-bar">
+          ${(SNAP.scenarios || []).map((sc) => `
+            <button type="button" class="mini-btn ${sc["剧本标识"] === st["剧本标识"] ? "seal" : ""}" data-sc="${esc(sc["剧本标识"])}">
+              ${esc(sc["历史切面"])} · ${esc(sc["默认阵营"])} · ${esc((sc["剧本名称"] || "").split("·").pop().trim())}
+            </button>
+          `).join("")}
+        </div>
+        <div style="font-family:var(--font-serif);color:var(--hud-accent-gold);font-size:15px;margin-top:8px;">三槽位存档（与单文件 exe 共用 saves/ 目录）</div>
+        <table class="data-table">
+          <thead><tr><th>槽位</th><th>状态</th><th>摘要</th><th>操作</th></tr></thead>
+          <tbody>
+            ${(SNAP.slots || []).map((sl) => `
+              <tr>
+                <td><strong>${esc(sl["显示名"])}</strong></td>
+                <td>${esc(sl["状态"])}</td>
+                <td style="color:var(--hud-text-secondary);font-size:12px">${esc(sl["摘要"] || "—")}</td>
+                <td>
+                  <button type="button" class="mini-btn" data-save="${esc(sl["槽位"])}">保存</button>
+                  <button type="button" class="mini-btn" data-load="${esc(sl["槽位"])}" ${!sl["有档"] ? "disabled" : ""}>读取</button>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+      for (const b of drawerContent.querySelectorAll("button[data-sc]")) {
+        b.addEventListener("click", async () => {
+          await apiPost("/api/action/scenario", { scenario_id: b.dataset.sc });
+          dlgDrawer.close();
+        });
+      }
+      for (const b of drawerContent.querySelectorAll("button[data-save]")) {
+        b.addEventListener("click", () => apiPost("/api/action/save", { slot: b.dataset.save }));
+      }
+      for (const b of drawerContent.querySelectorAll("button[data-load]")) {
+        b.addEventListener("click", async () => {
+          await apiPost("/api/action/load", { slot: b.dataset.load });
+          dlgDrawer.close();
+        });
+      }
+    }
+  }
+
+  // ── 7.5 Screen 00 开局年代与阵营选择门面控制器 ──
+  const launcherEl = document.getElementById("launcher-overlay");
+
+  function openLauncher() {
+    document.body.classList.add("in-launcher");
+    launcherEl.classList.remove("hidden");
+    renderLauncher();
+  }
+
+  function closeLauncher() {
+    document.body.classList.remove("in-launcher");
+    launcherEl.classList.add("hidden");
+  }
+
+  function renderLauncher() {
+    if (!SNAP || !SNAP.scenario_cards) return;
+    const cards = SNAP.scenario_cards;
+    for (const btn of document.querySelectorAll(".era-node[data-era]")) {
+      btn.classList.toggle("active", btn.dataset.era === selectedEra);
+    }
+
+    const eraCards = cards.filter((c) => c.era === selectedEra);
+    if (!eraCards.some((c) => c.id === selectedScenarioId) && eraCards.length) {
+      selectedScenarioId = eraCards[0].id;
+    }
+
+    const fWrap = document.getElementById("launcher-factions");
+    const subMap = {
+      "蜀汉": "绝境巴蜀 · 汉青",
+      "曹魏": "挟势中原 · 玄蓝",
+      "东吴": "雄踞江东 · 丹赤",
+    };
+    const clrMap = {
+      "蜀汉": "var(--faction-shu)",
+      "曹魏": "var(--faction-wei)",
+      "东吴": "var(--faction-wu)",
+    };
+    fWrap.innerHTML = eraCards.map((c) => `
+      <button type="button" class="faction-plaque ${c.id === selectedScenarioId ? "active" : ""}" data-sid="${esc(c.id)}" data-f="${esc(c.faction)}" style="--f-clr:${clrMap[c.faction] || "var(--hud-border-gold)"}">
+        <span class="plaque-bar"></span>
+        <span class="plaque-emb">${esc(c.faction === "东吴" ? "吴" : c.faction[0])}</span>
+        <span>
+          <span class="plaque-name">${esc(c.faction === "东吴" ? "孙吴" : c.faction)} · ${esc(c.title_short)}</span><br>
+          <span class="plaque-sub">${esc(subMap[c.faction] || c.era)}</span>
+        </span>
+      </button>
+    `).join("");
+
+    for (const b of fWrap.querySelectorAll("button[data-sid]")) {
+      b.addEventListener("click", () => {
+        selectedScenarioId = b.dataset.sid;
+        renderLauncher();
+      });
+    }
+
+    const cur = eraCards.find((c) => c.id === selectedScenarioId) || cards[0];
+    if (!cur) return;
+
+    document.getElementById("brief-banner").src = cur.banner;
+    document.getElementById("brief-title").textContent = cur.name;
+    document.getElementById("brief-hook").textContent = cur.tagline;
+
+    const troopPct = Math.min(100, Math.max(18, Math.round((cur.troops / 36000) * 100)));
+    const grainPct = Math.min(100, Math.max(18, Math.round((cur.grain / 140) * 100)));
+    const coinPct = Math.min(100, Math.max(20, Math.round((cur.coins / 500) * 100)));
+    document.getElementById("brief-bar-troops").style.width = `${troopPct}%`;
+    document.getElementById("brief-val-troops").textContent = cur.troops.toLocaleString();
+    document.getElementById("brief-bar-grain").style.width = `${grainPct}%`;
+    document.getElementById("brief-val-grain").textContent = String(cur.grain);
+    document.getElementById("brief-bar-coins").style.width = `${coinPct}%`;
+    document.getElementById("brief-val-coins").textContent = `${cur.coins} 贯`;
+
+    document.getElementById("brief-unit").textContent = cur.special_unit;
+    document.getElementById("brief-target").textContent = cur.target;
+    document.getElementById("brief-generals").innerHTML = (cur.generals || [])
+      .map((gn) => `<span class="tag-chip gold">${esc(gn)}</span>`).join("");
+
+    const hasSave = (SNAP.slots || []).some((sl) => sl["有档"]);
+    const contBtn = document.getElementById("btn-launcher-continue");
+    contBtn.disabled = !hasSave;
+    contBtn.title = hasSave ? "打开存档槽位继续旧局" : "当前暂无可用存档";
+  }
+
+  for (const eb of document.querySelectorAll(".era-node[data-era]")) {
+    eb.addEventListener("click", () => {
+      if (eb.disabled) return;
+      selectedEra = eb.dataset.era;
+      renderLauncher();
+    });
+  }
+
+  document.getElementById("btn-launcher-start").addEventListener("click", async () => {
+    const res = await apiPost("/api/action/scenario", { scenario_id: selectedScenarioId });
+    if (res.ok) closeLauncher();
+  });
+
+  document.getElementById("btn-launcher-continue").addEventListener("click", () => {
+    closeLauncher();
+    openDrawer("menu");
+  });
+
+  document.getElementById("btn-open-launcher").addEventListener("click", openLauncher);
+
+  // ── 8. 按钮绑定与启动加载 ──
+  for (const b of document.querySelectorAll(".dock-btn")) {
+    b.addEventListener("click", () => openDrawer(b.dataset.drawer));
+  }
+  document.getElementById("btn-frontier").addEventListener("click", () => openDrawer("frontier"));
+  document.getElementById("btn-menu").addEventListener("click", () => openDrawer("menu"));
+  document.getElementById("btn-campaign").addEventListener("click", () => openBattleModal());
+  document.getElementById("btn-end-turn").addEventListener("click", async () => {
+    const res = await apiPost("/api/action/end_turn", {});
+    if (res.ended && res.ending) {
+      showToast(`【结局】${res.ending}`, false);
+    }
+  });
+
+  function renderAll() {
+    if (!SNAP) return;
+    renderHUD();
+    renderCities();
+    if (!launcherEl.classList.contains("hidden")) renderLauncher();
+    if (dlgDrawer.open && activeDrawer) renderDrawerContent();
+  }
+
+  async function boot() {
+    SNAP = await apiGet("/api/state");
+    renderAll();
+  }
+
+  boot();
+})();

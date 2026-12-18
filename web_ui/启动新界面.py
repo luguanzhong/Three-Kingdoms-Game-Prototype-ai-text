@@ -1,0 +1,464 @@
+# -*- coding: utf-8 -*-
+r"""《九州经略》现代 Web 高精新 UI 启动器（纯 Python 标准库，零第三方依赖，100% 直连 src/游戏接口.py）。
+
+用法：
+    E:\Python\python.exe web_ui\启动新界面.py
+    E:\Python\python.exe web_ui\启动新界面.py --port 8765 --no-browser
+"""
+import argparse
+import json
+import mimetypes
+import os
+import sys
+import threading
+import urllib.parse
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+WEB_DIR = os.path.dirname(os.path.abspath(__file__))
+STATIC_DIR = os.path.join(WEB_DIR, "static")
+REPO_ROOT = os.path.dirname(WEB_DIR)
+SRC_DIR = os.path.join(REPO_ROOT, "src")
+
+for p in (REPO_ROOT, SRC_DIR):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+import economy  # noqa: E402
+import scenario_loader  # noqa: E402
+import 游戏接口  # noqa: E402
+
+# 与 static/map_195_relief.png（1920x1080 同源兰勃特投影）逐像素对齐的 15 城百分比坐标 [x%, y%]
+# 樊城相对襄阳微调北移，避免一江之隔双标牌重叠
+城池画布坐标 = {
+    "成都": [18.97, 69.35],
+    "江陵": [51.87, 72.90],
+    "阆中": [26.80, 62.22],
+    "汉中": [31.32, 50.02],
+    "永安": [41.21, 67.24],
+    "上庸": [43.37, 58.67],
+    "襄阳": [51.56, 60.40],
+    "樊城": [51.55, 55.60],
+    "宛城": [52.91, 50.10],
+    "洛阳": [52.94, 36.22],
+    "建业": [77.90, 56.05],
+    "柴桑": [67.47, 77.06],
+    "江夏": [60.41, 70.77],
+    "吴郡": [85.58, 60.88],
+    "会稽": [86.10, 71.73],
+}
+
+合法任务列表 = ("镇守城池", "后方屯田", "练兵", "驻守险关", "北伐先锋", "外交使节")
+合法子任务列表 = ("无", "练兵", "募兵")
+合法守城指令 = ("默认驻守", "提前撤退", "死守")
+
+
+class 游戏网桥:
+    """线程安全封装一份 src/游戏接口.会话，严禁复制规则，所有动作一律委托给引擎。"""
+
+    def __init__(self):
+        self.锁 = threading.Lock()
+        self.会话 = 游戏接口.会话()
+        self.战报日志 = []
+        self._新开局("shuhan_208_09")
+
+    def _追加日志(self, 行):
+        if 行 is None:
+            return
+        文本 = str(行).strip()
+        if not 文本:
+            return
+        self.战报日志.append(文本)
+        if len(self.战报日志) > 120:
+            self.战报日志 = self.战报日志[-120:]
+
+    def _自动回答(self, 提示=""):
+        """非阻塞模式下自动安全回答引擎偶发的交互询问（如东吴使者结盟/攻城连锁割地）。"""
+        文 = str(提示 or "")
+        if "A/B" in 文:
+            return "A"
+        if "接受结盟" in 文:
+            return "1"
+        return "0"
+
+    def _新开局(self, 剧本标识=None):
+        self.战报日志.clear()
+        self.会话.新开局(
+            输出回调=self._追加日志,
+            询问回调=self._自动回答,
+            剧本标识=剧本标识,
+        )
+
+    def _构建剧本展示卡(self):
+        """从只读 config/scenarios/ 与 config/economy.json 组装 Screen 00 所需展示信息（绝不写死数值）。"""
+        经济配 = economy.载入经济配置()
+        卡片们 = []
+        for 项 in self.会话.可用剧本():
+            路径 = scenario_loader.按标识查找剧本路径(项["剧本标识"])
+            完整 = scenario_loader.载入剧本(路径) if 路径 else {}
+            势力 = 项.get("默认阵营", "蜀汉")
+            角色 = scenario_loader.阵营角色配置(完整) if 完整 else {}
+            初态 = (完整.get("势力初态") or {}).get("蜀汉") or {}
+            目标 = 完整.get("胜负目标") or {}
+            特军 = economy.查阵营特军(势力, 经济配)
+            初钱 = int((经济配.get("初始钱帛") or {}).get(势力, 320))
+            名将 = [g.get("姓名") for g in (完整.get("初始将领") or []) if g.get("姓名")]
+            前置 = "或".join(目标.get("粮道前置城池") or [])
+            主目标 = 目标.get("主目标城池", "洛阳")
+            卡片们.append({
+                "id": 项["剧本标识"],
+                "era": 项.get("历史切面", "208-09"),
+                "name": 项.get("剧本名称", ""),
+                "faction": 势力,
+                "title_short": (项.get("剧本名称", "").split("·")[-1].strip() or 势力),
+                "tagline": 角色.get("开局导语", "据险而守，以定中原。"),
+                "troops": int(初态.get("兵力", 18000)),
+                "grain": int(初态.get("粮草", 80)),
+                "coins": 初钱,
+                "special_unit": f"{特军['名称']} · 克{特军['优势地形']}",
+                "target": f"{主目标}（先通{前置}）" if 前置 else 主目标,
+                "generals": 名将[:6],
+                "banner": ("/static/event_han_river.jpg" if 项.get("历史切面") == "219-08" else "/static/banner_jianmen.jpg"),
+            })
+        return 卡片们
+
+    def 完整状态(self):
+        with self.锁:
+            局面 = self.会话.局面()
+            游戏 = self.会话.游戏
+            可攻列表 = set(游戏.军事可选目标()) if 游戏 is not None else set()
+            for 城 in 局面.get("敌方城池") or []:
+                城["可攻"] = (城["城池"] in 可攻列表)
+                城["坐标"] = 城池画布坐标.get(城["城池"])
+            for 城 in 局面.get("蜀汉城池") or []:
+                城["坐标"] = 城池画布坐标.get(城["城池"])
+            return {
+                "ok": True,
+                "state": 局面,
+                "scenarios": self.会话.可用剧本(),
+                "scenario_cards": self._构建剧本展示卡(),
+                "slots": self.会话.槽位概览(),
+                "logs": self.战报日志[-40:],
+                "meta": {
+                    "tasks": list(合法任务列表),
+                    "sub_tasks": list(合法子任务列表),
+                    "directives": list(合法守城指令),
+                    "city_coords": 城池画布坐标,
+                },
+            }
+
+    def 战前推演(self, 目标城, 将领名=None):
+        with self.锁:
+            游戏 = self.会话.游戏
+            if 游戏 is None or 目标城 not in 游戏.敌方城池:
+                return {"ok": False, "message": f"未找到目标城池：{目标城}"}
+            城数据 = 游戏.敌方城池[目标城]
+            可攻列表 = 游戏.军事可选目标()
+            基础出征 = int(游戏.有效兵力计算() * 游戏.配置["战斗"]["出征"]["兵力比例"])
+            实战 = 游戏.计算大城实战参数(目标城, 基础出征)
+            出征 = int(实战["实战出征兵力"])
+            守军 = int(实战["实战守军"])
+            原始守军 = int(城数据["守军"])
+
+            必胜, 强攻折损, 强攻说明 = 游戏.计算强攻判定(出征, 守军)
+            可围, 围攻说明 = 游戏.计算围攻判定(出征, 守军)
+            必败, 必败说明 = 游戏.计算必败判定(出征, 守军)
+            强攻规则 = 游戏.配置["战斗"]["强攻"]
+            围攻规则 = 游戏.配置["战斗"]["围攻"]
+
+            实际强攻折损 = int(
+                round(
+                    守军
+                    * float(强攻规则["损失系数"])
+                    * (1.0 + float(实战.get("敌关增损比例", 0.0)))
+                    * float(实战.get("强攻减损系数", 1.0))
+                )
+            )
+
+            可用将 = 游戏.可行动将领()
+            选中将 = 游戏.按姓名查找(将领名) if 将领名 else None
+            if 选中将 is None or 选中将.get("状态") != "正常":
+                可用排序 = sorted(
+                    可用将,
+                    key=lambda g: (0 if g.get("任务") == "北伐先锋" else 1, -int(g.get("统御", 0)), g["姓名"]),
+                )
+                选中将 = 可用排序[0] if 可用排序 else None
+
+            允许围攻 = bool(可围 and 实战["允许围攻"])
+            if 城数据["归属"] == 游戏.玩家势力名():
+                判决 = "已归我方"
+                判决级别 = "victory"
+            elif 目标城 not in 可攻列表:
+                判决 = "粮道未通"
+                判决级别 = "danger"
+            elif 必胜:
+                判决 = "强攻必克"
+                判决级别 = "victory"
+            elif 允许围攻:
+                判决 = f"可围{围攻规则['回合数']}旬"
+                判决级别 = "warning"
+            elif 可围 and not 实战["允许围攻"]:
+                判决 = "孤军禁围"
+                判决级别 = "danger"
+            elif 必败:
+                判决 = "兵力悬殊"
+                判决级别 = "danger"
+            else:
+                判决 = "无必胜把握"
+                判决级别 = "warning"
+
+            比率 = round(出征 / max(1, 出征 + 守军) * 100.0, 1)
+            守将 = 城数据["守将"]["姓名"] if isinstance(城数据.get("守将"), dict) else (城数据.get("守将") or "无")
+
+            return {
+                "ok": True,
+                "preview": {
+                    "target": 目标城,
+                    "owner": 城数据["归属"],
+                    "defender_general": 守将,
+                    "terrain": 实战.get("目标地形", "平原"),
+                    "can_attack_now": (目标城 in 可攻列表) and (not self.会话.大事已用) and (游戏.全局.get("围攻状态") is None),
+                    "in_target_list": (目标城 in 可攻列表),
+                    "major_used": self.会话.大事已用,
+                    "siege_busy": 游戏.全局.get("围攻状态") is not None,
+                    "verdict": 判决,
+                    "verdict_tone": 判决级别,
+                    "can_assault": bool(必胜),
+                    "can_siege": 允许围攻,
+                    "siege_turns": int(围攻规则["回合数"]),
+                    "attacker_power": 出征,
+                    "base_attacker_power": 基础出征,
+                    "defender_power": 守军,
+                    "raw_defender_power": 原始守军,
+                    "power_ratio_pct": max(6.0, min(94.0, 比率)),
+                    "est_loss": 实际强攻折损 if 必胜 else 0,
+                    "extra_grain": int(实战.get("附加粮耗", 0)),
+                    "supply_status": 实战.get("补给状态", "前线可及"),
+                    "supply_note": 实战.get("补给说明", ""),
+                    "grain_cut_left": int(实战.get("断粮剩余", 0)),
+                    "enemy_passes": list(实战.get("敌关阻扼") or []),
+                    "army_mult": float(实战.get("甲械特军倍率", 1.0)),
+                    "army_note": 实战.get("兵种说明", ""),
+                    "selected_general": (选中将["姓名"] if 选中将 else ""),
+                    "selected_general_lead": (int(选中将["统御"]) if 选中将 else 0),
+                    "available_generals": [
+                        {"姓名": g["姓名"], "统御": g["统御"], "任务": g["任务"]}
+                        for g in 可用将
+                    ],
+                    "notes": [x for x in (强攻说明 if 必胜 else (围攻说明 if 允许围攻 else 必败说明), 实战.get("补给说明", "")) if x],
+                },
+            }
+
+    def 执行攻城(self, 目标城, 将领名):
+        with self.锁:
+            目标序 = self.会话.序号_军事目标(目标城)
+            if not 目标序:
+                return {"ok": False, "message": f"当前无法直接进攻「{目标城}」（可能需先打通前置粮道或已归我方）。"}
+            将领序 = self.会话.序号_可行动将领(将领名)
+            if not 将领序:
+                return {"ok": False, "message": f"所选将领「{将领名}」当前无法出征。"}
+            前日志长 = len(self.战报日志)
+            成功, 提示 = self.会话.执行行动("军事行动", 预设答案=[目标序, 将领序, "1", "A"])
+            新增 = self.战报日志[前日志长:]
+            摘要 = 新增[-1] if 新增 else (提示 or "军事行动已处理")
+            return {"ok": bool(成功), "message": 摘要, "new_logs": 新增}
+
+    def 调度操作(self, 动作, 载荷):
+        if 动作 == "attack":
+            return self.执行攻城(载荷.get("target", ""), 载荷.get("general", ""))
+
+        with self.锁:
+            if 动作 == "end_turn":
+                前 = len(self.战报日志)
+                有结局, 结局 = self.会话.结束回合()
+                return {
+                    "ok": True,
+                    "ended": bool(有结局),
+                    "ending": 结局,
+                    "message": 结局 or f"已进入第 {self.会话.游戏.回合计数} 回合（{self.会话.游戏.显示日期()}）",
+                    "new_logs": self.战报日志[前:],
+                }
+
+            if 动作 == "event":
+                成, 文 = self.会话.裁决事件(载荷.get("event_id", ""), 载荷.get("choice", ""))
+                return {"ok": bool(成), "message": 文}
+
+            if 动作 == "frontier":
+                成, 文 = self.会话.执行前沿县攻略(载荷.get("county_id", ""), 载荷.get("general") or None)
+                return {"ok": bool(成), "message": 文}
+
+            if 动作 == "economy":
+                op = 载荷.get("op")
+                映射 = {
+                    "buy_grain": self.会话.执行籴粮,
+                    "sell_grain": self.会话.执行粜粮,
+                    "forge": self.会话.铸造甲械,
+                    "train_special": self.会话.编练特军,
+                }
+                fn = 映射.get(op)
+                if fn is None:
+                    return {"ok": False, "message": f"未知经济操作：{op}"}
+                成, 文 = fn()
+                return {"ok": bool(成), "message": 文}
+
+            if 动作 == "governance":
+                op = 载荷.get("op")
+                if op == "appoint":
+                    成, 文 = self.会话.任命太守(载荷.get("region", ""), 载荷.get("general") or None)
+                    return {"ok": bool(成), "message": 文}
+                if op == "decree":
+                    成, 文 = self.会话.颁布政令(载荷.get("decree", ""), 载荷.get("region") or None)
+                    return {"ok": bool(成), "message": 文}
+                return {"ok": False, "message": f"未知治国操作：{op}"}
+
+            if 动作 == "politics":
+                op = 载荷.get("op")
+                if op == "reconcile":
+                    成, 文 = self.会话.朝议调和()
+                    return {"ok": bool(成), "message": 文}
+                if op == "promote":
+                    成, 文 = self.会话.晋爵将领(载荷.get("general", ""), 载荷.get("attr", "统御"))
+                    return {"ok": bool(成), "message": 文}
+                return {"ok": False, "message": f"未知朝议操作：{op}"}
+
+            if 动作 == "general_task":
+                游戏 = self.会话.游戏
+                将 = 游戏.按姓名查找(载荷.get("general", ""))
+                if 将 is None or 将.get("状态") != "正常":
+                    return {"ok": False, "message": "所选将领当前无法调整部署。"}
+                新任 = 载荷.get("task")
+                新子 = 载荷.get("sub_task")
+                新令 = 载荷.get("directive")
+                变更 = []
+                if 新任 in 合法任务列表 and 将["任务"] != 新任:
+                    将["任务"] = 新任
+                    if 新任 != "镇守城池":
+                        将["子任务"] = "无"
+                    变更.append(f"任务→{新任}")
+                if 新子 in 合法子任务列表 and 将["任务"] == "镇守城池" and 将.get("子任务") != 新子:
+                    将["子任务"] = 新子
+                    变更.append(f"子任务→{新子}")
+                if 新令 in 合法守城指令 and 将.get("指令") != 新令:
+                    将["指令"] = 新令
+                    变更.append(f"指令→{新令}")
+                if not 变更:
+                    return {"ok": True, "message": f"{将['姓名']}部署无变化。"}
+                说明 = f"军令部署：{将['姓名']} {'、'.join(变更)}。"
+                游戏.记录(说明)
+                self._追加日志(说明)
+                return {"ok": True, "message": 说明}
+
+            if 动作 == "scenario":
+                sid = 载荷.get("scenario_id") or "shuhan_208_09"
+                self._新开局(sid)
+                return {"ok": True, "message": f"已开启剧本：{self.会话.游戏.当前剧本.get('剧本名称', sid)}"}
+
+            if 动作 == "save":
+                成, 文 = self.会话.保存到槽位(载荷.get("slot", "slot1"))
+                return {"ok": bool(成), "message": 文}
+
+            if 动作 == "load":
+                成, 文 = self.会话.保存读档(载荷.get("slot", "slot1"))
+                return {"ok": bool(成), "message": 文}
+
+            return {"ok": False, "message": f"未知动作：{动作}"}
+
+
+网桥实例 = 游戏网桥()
+
+
+class 九州处理器(BaseHTTPRequestHandler):
+    def log_message(self, fmt, *args):
+        return
+
+    def _送json(self, 对象, 状态码=200):
+        体 = json.dumps(对象, ensure_ascii=False).encode("utf-8")
+        self.send_response(状态码)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(体)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(体)
+
+    def _送静态(self, 相对路径):
+        安全路径 = os.path.normpath(os.path.join(STATIC_DIR, 相对路径.lstrip("/")))
+        if not 安全路径.startswith(os.path.normpath(STATIC_DIR)) or not os.path.isfile(安全路径):
+            self.send_error(404, "Not Found")
+            return
+        类型, _ = mimetypes.guess_type(安全路径)
+        if not 类型:
+            类型 = "application/octet-stream"
+        if 类型.startswith("text/") or 类型 == "application/javascript":
+            类型 += "; charset=utf-8"
+        with open(安全路径, "rb") as f:
+            内容 = f.read()
+        self.send_response(200)
+        self.send_header("Content-Type", 类型)
+        self.send_header("Content-Length", str(len(内容)))
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+        self.wfile.write(内容)
+
+    def do_GET(self):
+        解析 = urllib.parse.urlparse(self.path)
+        路径 = 解析.path
+        if 路径 == "/api/state":
+            self._送json(网桥实例.完整状态())
+            return
+        if 路径 == "/api/battle_preview":
+            qs = urllib.parse.parse_qs(解析.query)
+            目标 = (qs.get("target") or [""])[0]
+            将领 = (qs.get("general") or [""])[0]
+            self._送json(网桥实例.战前推演(目标, 将领 or None))
+            return
+        if 路径 in ("/", "/index.html"):
+            self._送静态("index.html")
+            return
+        if 路径.startswith("/static/"):
+            self._送静态(路径[len("/static/"):])
+            return
+        self._送静态(路径.lstrip("/"))
+
+    def do_POST(self):
+        解析 = urllib.parse.urlparse(self.path)
+        路径 = 解析.path
+        长度 = int(self.headers.get("Content-Length", "0") or 0)
+        原始 = self.rfile.read(长度) if 长度 > 0 else b"{}"
+        try:
+            载荷 = json.loads(原始.decode("utf-8")) if 原始 else {}
+        except json.JSONDecodeError:
+            self._送json({"ok": False, "message": "请求体 JSON 格式错误"}, 400)
+            return
+
+        if 路径.startswith("/api/action/"):
+            动作 = 路径[len("/api/action/"):]
+            结果 = 网桥实例.调度操作(动作, 载荷 if isinstance(载荷, dict) else {})
+            结果["snapshot"] = 网桥实例.完整状态()
+            self._送json(结果)
+            return
+        self._送json({"ok": False, "message": f"未知接口：{路径}"}, 404)
+
+
+def 主函数():
+    parser = argparse.ArgumentParser(description="启动《九州经略》现代 Web 高精 UI")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--no-browser", action="store_true")
+    args = parser.parse_args()
+
+    服务 = ThreadingHTTPServer((args.host, args.port), 九州处理器)
+    网址 = f"http://{args.host}:{args.port}/"
+    print(f"《九州经略》现代 Web 高精 UI 已启动：{网址}")
+    print("底层引擎：src/游戏接口.py（256 项全绿核心规则） · 按 Ctrl+C 退出")
+    if not args.no_browser:
+        threading.Timer(0.6, lambda: webbrowser.open(网址)).start()
+    try:
+        服务.serve_forever()
+    except KeyboardInterrupt:
+        print("\n已停止《九州经略》Web 服务。")
+    finally:
+        服务.server_close()
+
+
+if __name__ == "__main__":
+    主函数()
