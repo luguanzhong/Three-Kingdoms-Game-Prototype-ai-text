@@ -132,6 +132,7 @@ class 游戏网桥:
                 城["坐标"] = 城池画布坐标.get(城["城池"])
             for 城 in 局面.get("蜀汉城池") or []:
                 城["坐标"] = 城池画布坐标.get(城["城池"])
+            经济配 = economy.载入经济配置()
             return {
                 "ok": True,
                 "state": 局面,
@@ -144,6 +145,12 @@ class 游戏网桥:
                     "sub_tasks": list(合法子任务列表),
                     "directives": list(合法守城指令),
                     "city_coords": 城池画布坐标,
+                    "economy_catalog": {
+                        "armory_tiers": 经济配.get("甲械等级") or [],
+                        "special_units": 经济配.get("特色兵种") or {},
+                        "trade_rules": 经济配.get("商贸规则") or {},
+                        "base_tax": 经济配.get("基础商税") or {},
+                    },
                 },
             }
 

@@ -6,6 +6,7 @@
   let toastTimer = null;
   let selectedEra = "208-09";
   let selectedScenarioId = "shuhan_208_09";
+  let selectedGeneralName = null;
 
   // ── 1. 原生 <dialog closedby="any"> 跨浏览器轻量点击背景关闭回退（Modern Web Guidance）──
   if (!("closedBy" in HTMLDialogElement.prototype)) {
@@ -373,12 +374,467 @@
   document.getElementById("btn-memorial").addEventListener("click", openMemorialModal);
   document.getElementById("btn-memorial-close").addEventListener("click", () => dlgMemorial.close());
 
+  // ── 7A. Modal 3A: Screen 04 府库 · 军械工坊与三国特色兵种（专属高保真弹窗） ──
+  const dlgTreasury = document.getElementById("dlg-treasury");
+  const UNIT_ART_MAP = {
+    "蜀汉": "/static/unit_wudang.jpg",
+    "曹魏": "/static/unit_hubao.jpg",
+    "东吴": "/static/unit_louchuan.jpg",
+  };
+  const BATTALION_NAMES = ["第一营", "第二营", "第三营"];
+
+  function openTreasuryModal() {
+    if (!SNAP) return;
+    if (dlgDrawer.open) dlgDrawer.close();
+    if (dlgGenerals.open) dlgGenerals.close();
+    for (const b of document.querySelectorAll(".dock-btn")) {
+      b.classList.toggle("active", b.dataset.drawer === "economy");
+    }
+    renderTreasuryModal();
+    if (!dlgTreasury.open) dlgTreasury.showModal();
+  }
+
+  dlgTreasury.addEventListener("close", () => {
+    for (const b of document.querySelectorAll(".dock-btn")) {
+      if (b.dataset.drawer === "economy") b.classList.remove("active");
+    }
+  });
+  document.getElementById("btn-treasury-close").addEventListener("click", () => dlgTreasury.close());
+
+  function renderTreasuryModal() {
+    if (!SNAP) return;
+    const st = SNAP.state;
+    const e = st["经济"] || {};
+    const cat = (SNAP.meta && SNAP.meta.economy_catalog) || {};
+    const faction = e["阵营"] || st["玩家势力"] || "蜀汉";
+    const dis = Boolean(e["本回合已行商"]) || Boolean(st["结局"]);
+    const coins = Number(e["钱帛"] || 0);
+    const grain = Number((st["蜀汉"] || {})["粮草"] || 0);
+    const batCur = Number(e["特军营数"] || 0);
+    const batMax = Number(e["特军上限营数"] || 3);
+    const armLv = Number(e["甲械等级"] || 0);
+
+    const fPill = document.getElementById("treasury-faction-pill");
+    fPill.textContent = st["日期"] ? `${faction} · ${st["日期"]}` : faction;
+    fPill.dataset.faction = faction;
+
+    document.getElementById("treasury-coins").textContent = `${coins.toLocaleString()} 贯`;
+    const baseTax = Number((cat.base_tax || {})[faction] || 20);
+    const shownTax = Number(e["上回商税"] || 0) || baseTax;
+    document.getElementById("treasury-tax").textContent = `+${shownTax} 商税/回`;
+
+    const turnBadge = document.getElementById("treasury-turn-badge");
+    turnBadge.textContent = st["结局"] ? "战局已终" : (e["本回合已行商"] ? "本回合已行商" : "本回合可施令");
+    turnBadge.classList.toggle("used", dis);
+
+    // 左栏：特色兵种演武卡
+    const unitCard = document.getElementById("treasury-unit-card");
+    unitCard.dataset.faction = faction;
+    const artEl = document.getElementById("treasury-unit-art");
+    const targetArt = UNIT_ART_MAP[faction] || UNIT_ART_MAP["蜀汉"];
+    if (!artEl.getAttribute("src") || !artEl.getAttribute("src").endsWith(targetArt)) {
+      artEl.src = targetArt;
+    }
+    artEl.alt = `${faction} · ${e["特军名称"] || "特色兵种"}水墨插画`;
+
+    document.getElementById("treasury-unit-terrain").textContent = `▲ 克制${e["特军优势地形"] || "山地"}`;
+    document.getElementById("treasury-unit-name").textContent = e["特军名称"] || "无当飞军";
+    document.getElementById("treasury-unit-desc").textContent = e["特军定位"] || "";
+    document.getElementById("treasury-unit-count").textContent = `${batCur} / ${batMax} 营`;
+
+    const uProg = document.getElementById("treasury-unit-progress");
+    uProg.max = batMax;
+    uProg.value = batCur;
+
+    document.getElementById("treasury-battalion-slots").innerHTML = Array.from({ length: batMax }, (_, i) => {
+      const active = i < batCur;
+      return `
+        <div class="bat-slot ${active ? "active" : ""}">
+          <div class="bn">${BATTALION_NAMES[i] || `第${i + 1}营`}</div>
+          <div class="bs">${active ? "已编练 · 整装" : "空缺 · 待募"}</div>
+        </div>
+      `;
+    }).join("");
+
+    const uSpec = (cat.special_units || {})[faction] || {};
+    const advPct = Math.round(Number(uSpec["优势大城每营战力加成"] || 0.06) * 100);
+    const regPct = Math.round(Number(uSpec["常规大城每营战力加成"] || 0.02) * 100);
+    const slopePct = Math.round(Number(uSpec["前沿县坡度每营减免"] || 0) * 100);
+    const lossPct = Math.round(Number(uSpec["每营强攻减损"] || 0) * 100);
+    const frontAdvPct = Math.round(Number(uSpec["前沿县优势每营战力加成"] || 0.05) * 100);
+    let traitChip = { k: "前沿优势", v: `+${frontAdvPct}% / 营`, hi: true };
+    if (slopePct > 0) traitChip = { k: "前沿破险减坡", v: `-${slopePct}% / 营`, hi: true };
+    else if (lossPct > 0) traitChip = { k: "强攻减损", v: `-${lossPct}% / 营`, hi: true };
+
+    const bonusChips = [
+      { k: `${e["特军优势地形"] || "优势"}大城`, v: `+${advPct}% / 营`, hi: true },
+      traitChip,
+      { k: "常规大城", v: `+${regPct}% / 营`, hi: false },
+    ];
+    document.getElementById("treasury-unit-bonuses").innerHTML = bonusChips.map((c) => `
+      <div class="u-bonus-chip ${c.hi ? "hi" : ""}">
+        <div class="bk">${esc(c.k)}</div>
+        <div class="bv">${esc(c.v)}</div>
+      </div>
+    `).join("");
+
+    const trainCost = Number(e["编练特军费用"] || 120);
+    const trainGrain = Number(e["编练特军耗粮"] || 10);
+    document.getElementById("treasury-train-cost").textContent = `${trainCost} 贯 · ${trainGrain} 军粮`;
+    const btnTrain = document.getElementById("btn-treasury-train");
+    const maxedBat = batCur >= batMax;
+    const canAffordBat = coins >= trainCost && grain >= trainGrain;
+    btnTrain.textContent = maxedBat ? `已满编 ${batMax}/${batMax} 营` : `编练${e["特军名称"] || "特军"}`;
+    btnTrain.disabled = dis || maxedBat || !canAffordBat;
+    btnTrain.title = maxedBat ? "特色兵种已满编" : (!canAffordBat ? `需 ${trainCost} 贯与 ${trainGrain} 粮草` : "");
+
+    // 右栏上：甲械工坊四阶铸造轨
+    const tiers = (cat.armory_tiers && cat.armory_tiers.length) ? cat.armory_tiers : [
+      { "等级": 0, "名称": "常规武备", "升级费用": 0, "战力加成": 0 },
+      { "等级": 1, "名称": "百炼刀甲", "升级费用": 160, "战力加成": 0.05 },
+      { "等级": 2, "名称": "明光重铠", "升级费用": 240, "战力加成": 0.10 },
+      { "等级": 3, "名称": "神机玄甲", "升级费用": 320, "战力加成": 0.15 },
+    ];
+    document.getElementById("treasury-armory-pill").textContent =
+      `当前 Lv.${armLv} ${e["甲械名称"] || ""} · +${e["甲械加成百分比"] || 0}%`;
+    const aProg = document.getElementById("treasury-armory-progress");
+    aProg.max = Math.max(1, tiers.length - 1);
+    aProg.value = armLv;
+
+    document.getElementById("treasury-armory-steps").innerHTML = tiers.map((t) => {
+      const lv = Number(t["等级"]);
+      const cls = lv < armLv ? "done" : (lv === armLv ? "active" : (lv === armLv + 1 ? "next" : "locked"));
+      const pct = Math.round(Number(t["战力加成"] || 0) * 100);
+      return `
+        <li class="arm-step ${cls}" ${lv === armLv ? 'aria-current="step"' : ""}>
+          <span class="arm-dot" aria-hidden="true"></span>
+          <span class="arm-name">${esc(t["名称"])}</span>
+          <span class="arm-meta">Lv.${lv} · +${pct}%</span>
+        </li>
+      `;
+    }).join("");
+
+    const nextFee = Number(e["下级甲械费用"] || 0);
+    const nextTier = tiers.find((t) => Number(t["等级"]) === armLv + 1);
+    const btnForge = document.getElementById("btn-treasury-forge");
+    if (nextFee > 0 && nextTier) {
+      const nextPct = Math.round(Number(nextTier["战力加成"] || 0) * 100);
+      document.getElementById("treasury-armory-next").textContent =
+        `下阶铸造：${nextTier["名称"]}（全军出征与偏师战力 +${nextPct}%）`;
+      btnForge.textContent = `铸造升级 · ${nextFee} 贯`;
+      btnForge.disabled = dis || coins < nextFee;
+      btnForge.title = coins < nextFee ? `府库钱帛不足（需 ${nextFee} 贯）` : "";
+    } else {
+      document.getElementById("treasury-armory-next").textContent = "已达最高军备「神机玄甲」（全军战力 +15%）";
+      btnForge.textContent = "甲械已满级";
+      btnForge.disabled = true;
+      btnForge.title = "";
+    }
+
+    // 右栏中：商贸粮市
+    const buyFee = Number(e["籴粮费用"] || 80);
+    const buyGain = Number(e["籴粮得粮"] || 25);
+    const sellCost = Number(e["粜粮耗粮"] || 20);
+    const sellGain = Number(e["粜粮得钱"] || 70);
+    const sellFloor = Number((cat.trade_rules || {})["粜粮余粮下限"] || 30);
+    const isPreferential = Boolean(st["已结盟"]) || faction === "东吴";
+    document.getElementById("treasury-buy-rate").textContent =
+      `-${buyFee} 贯 → +${buyGain} 粮${isPreferential ? "（水运优价）" : ""}`;
+    document.getElementById("treasury-sell-rate").textContent =
+      `-${sellCost} 粮 → +${sellGain} 贯（留 ≥${sellFloor} 粮）`;
+
+    const btnBuy = document.getElementById("btn-treasury-buy");
+    const btnSell = document.getElementById("btn-treasury-sell");
+    btnBuy.disabled = dis || coins < buyFee;
+    btnSell.disabled = dis || (grain - sellCost < sellFloor);
+
+    // 右栏下：大城地形克制推演表
+    document.getElementById("treasury-matrix-sub").textContent =
+      `甲械 +${e["甲械加成百分比"] || 0}% · ${e["特军名称"] || "特军"} ${batCur} 营生效`;
+    document.getElementById("treasury-matrix-body").innerHTML = (e["大城克制表"] || []).map((r) => {
+      const isAdv = r["特军克制"] === "克制生效";
+      const isReady = r["特军克制"] === "适配待编";
+      const pillCls = isAdv ? "adv" : (isReady ? "ready" : "");
+      return `
+        <tr class="${isAdv ? "is-adv" : ""}">
+          <th scope="row">${esc(r["城池"])}</th>
+          <td>${esc(r["地形"])}</td>
+          <td><span class="counter-pill ${pillCls}">${esc(r["特军克制"])}</span></td>
+          <td style="font-family:var(--font-mono);font-weight:700;color:${isAdv ? "var(--status-victory)" : "var(--hud-accent-gold)"}">×${Number(r["战力倍率"]).toFixed(2)}</td>
+          <td style="font-family:var(--font-mono)">${r["强攻减损"] > 0 ? `-${r["强攻减损"]}%` : "—"}</td>
+          <td style="color:var(--hud-text-secondary)">${esc(r["说明"])}</td>
+        </tr>
+      `;
+    }).join("") || '<tr><td colspan="6" style="text-align:center;color:var(--hud-text-secondary)">敌方大城已尽数归附</td></tr>';
+  }
+
+  document.getElementById("btn-treasury-train").addEventListener("click", () => apiPost("/api/action/economy", { op: "train_special" }));
+  document.getElementById("btn-treasury-forge").addEventListener("click", () => apiPost("/api/action/economy", { op: "forge" }));
+  document.getElementById("btn-treasury-buy").addEventListener("click", () => apiPost("/api/action/economy", { op: "buy_grain" }));
+  document.getElementById("btn-treasury-sell").addEventListener("click", () => apiPost("/api/action/economy", { op: "sell_grain" }));
+  document.getElementById("tip-coin").addEventListener("click", openTreasuryModal);
+  document.getElementById("tip-coin").style.cursor = "pointer";
+
+  // ── 7B. Modal 4: Screen 05 名将谱 · 麾下将领与军令派任（专属高保真弹窗） ──
+  const dlgGenerals = document.getElementById("dlg-generals");
+  const TASK_META = {
+    "北伐先锋": "统领主力与偏师攻坚",
+    "镇守城池": "固守本城并兼练/募兵",
+    "驻守险关": "扼守雄关大幅增防",
+    "练兵": "每回提升全军精锐度",
+    "后方屯田": "每回增产军粮补给",
+    "外交使节": "出使东吴斡旋邦交",
+  };
+  const FACTION_RADAR_STYLE = {
+    "蜀汉": { fill: "rgba(85, 182, 136, 0.34)", stroke: "#68d391" },
+    "曹魏": { fill: "rgba(108, 150, 224, 0.34)", stroke: "#84aef2" },
+    "东吴": { fill: "rgba(224, 155, 82, 0.34)", stroke: "#f0ae67" },
+  };
+
+  function openGeneralsModal() {
+    if (!SNAP) return;
+    if (dlgDrawer.open) dlgDrawer.close();
+    if (dlgTreasury.open) dlgTreasury.close();
+    for (const b of document.querySelectorAll(".dock-btn")) {
+      b.classList.toggle("active", b.dataset.drawer === "generals");
+    }
+    renderGeneralsModal();
+    if (!dlgGenerals.open) dlgGenerals.showModal();
+  }
+
+  dlgGenerals.addEventListener("close", () => {
+    for (const b of document.querySelectorAll(".dock-btn")) {
+      if (b.dataset.drawer === "generals") b.classList.remove("active");
+    }
+  });
+  document.getElementById("btn-generals-close").addEventListener("click", () => dlgGenerals.close());
+
+  function buildRadarSvg(g, faction) {
+    const cx = 124;
+    const cy = 106;
+    const R = 64;
+    const loyRaw = Number(g["忠诚"] || 0);
+    const loyMax = loyRaw > 10 ? 100 : 10;
+    const vals = [
+      { label: "统御", raw: Number(g["统御"] || 0), norm: Math.min(1, Math.max(0.08, Number(g["统御"] || 0) / 10)), dx: 0, dy: -1 },
+      { label: "智谋", raw: Number(g["智谋"] || 0), norm: Math.min(1, Math.max(0.08, Number(g["智谋"] || 0) / 10)), dx: 1, dy: 0 },
+      { label: "内政", raw: Number(g["内政"] || 0), norm: Math.min(1, Math.max(0.08, Number(g["内政"] || 0) / 10)), dx: 0, dy: 1 },
+      { label: "忠诚", raw: loyRaw, norm: Math.min(1, Math.max(0.08, loyRaw / loyMax)), dx: -1, dy: 0 },
+    ];
+    const rings = [0.25, 0.5, 0.75, 1].map((s) => {
+      const pts = vals.map((v) => `${(cx + v.dx * R * s).toFixed(1)},${(cy + v.dy * R * s).toFixed(1)}`).join(" ");
+      return `<polygon points="${pts}" fill="none" stroke="rgba(201,162,77,${s === 1 ? 0.45 : 0.22})" stroke-width="${s === 1 ? 1.2 : 0.9}"/>`;
+    }).join("");
+
+    const axes = `
+      <line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy + R}" stroke="rgba(201,162,77,0.3)" stroke-width="1"/>
+      <line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="rgba(201,162,77,0.3)" stroke-width="1"/>
+    `;
+
+    const polyPts = vals.map((v) => `${(cx + v.dx * R * v.norm).toFixed(1)},${(cy + v.dy * R * v.norm).toFixed(1)}`).join(" ");
+    const rs = FACTION_RADAR_STYLE[faction] || FACTION_RADAR_STYLE["蜀汉"];
+    const dots = vals.map((v) => {
+      const x = (cx + v.dx * R * v.norm).toFixed(1);
+      const y = (cy + v.dy * R * v.norm).toFixed(1);
+      return `<circle cx="${x}" cy="${y}" r="3.6" fill="#FAEAAC" stroke="${rs.stroke}" stroke-width="1.5"/>`;
+    }).join("");
+
+    const labels = `
+      <text x="${cx}" y="${cy - R - 18}" text-anchor="middle" fill="#B8AA92" font-size="11">统御</text>
+      <text x="${cx}" y="${cy - R - 5}" text-anchor="middle" fill="#FAEAAC" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13">${vals[0].raw}</text>
+      <text x="${cx + R + 12}" y="${cy - 3}" text-anchor="start" fill="#B8AA92" font-size="11">智谋</text>
+      <text x="${cx + R + 12}" y="${cy + 13}" text-anchor="start" fill="#FAEAAC" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13">${vals[1].raw}</text>
+      <text x="${cx}" y="${cy + R + 16}" text-anchor="middle" fill="#B8AA92" font-size="11">内政</text>
+      <text x="${cx}" y="${cy + R + 31}" text-anchor="middle" fill="#FAEAAC" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13">${vals[2].raw}</text>
+      <text x="${cx - R - 12}" y="${cy - 3}" text-anchor="end" fill="#B8AA92" font-size="11">忠诚</text>
+      <text x="${cx - R - 12}" y="${cy + 13}" text-anchor="end" fill="#FAEAAC" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13">${vals[3].raw}</text>
+    `;
+
+    return `${rings}${axes}<polygon points="${polyPts}" fill="${rs.fill}" stroke="${rs.stroke}" stroke-width="2"/>${dots}${labels}`;
+  }
+
+  function renderGeneralsModal() {
+    if (!SNAP) return;
+    const st = SNAP.state;
+    const faction = st["玩家势力"] || "蜀汉";
+    const list = st["将领们"] || [];
+    const polMap = {};
+    for (const p of ((st["政治"] || {})["人物列表"] || [])) {
+      if (p["姓名"]) polMap[p["姓名"]] = p;
+    }
+    const prefectMap = {};
+    for (const r of ((st["民生"] || {})["治区列表"] || [])) {
+      if (r["太守"]) prefectMap[r["太守"]] = r["名称"];
+    }
+
+    const fPill = document.getElementById("generals-faction-pill");
+    fPill.textContent = st["日期"] ? `${faction} · ${st["日期"]}` : faction;
+    fPill.dataset.faction = faction;
+
+    const alive = list.filter((g) => g["状态"] === "正常");
+    const avgLead = alive.length
+      ? (alive.reduce((s, g) => s + Number(g["统御"] || 0), 0) / alive.length).toFixed(1)
+      : "0.0";
+    document.getElementById("generals-active-count").textContent = `${alive.length}/${list.length}`;
+    document.getElementById("generals-avg-lead").textContent = `均统 ${avgLead}`;
+
+    if (!list.length) return;
+    if (!selectedGeneralName || !list.some((g) => g["姓名"] === selectedGeneralName)) {
+      selectedGeneralName = list[0]["姓名"];
+    }
+
+    const detailPane = document.getElementById("gen-detail-pane");
+    detailPane.dataset.faction = faction;
+    const sealColor = faction === "曹魏" ? "#3b5998" : (faction === "东吴" ? "#a85c20" : "#2d6a4f");
+
+    // 左栏名录渲染
+    const rosterEl = document.getElementById("gen-roster-list");
+    rosterEl.innerHTML = list.map((g) => {
+      const p = polMap[g["姓名"]] || {};
+      const checked = g["姓名"] === selectedGeneralName;
+      const surname = (g["姓名"] || "将")[0];
+      return `
+        <label class="gen-roster-card ${g["状态"] !== "正常" ? "is-inactive" : ""}" style="--g-accent:${sealColor}">
+          <input type="radio" name="selected-general" class="sr-only" value="${esc(g["姓名"])}" ${checked ? "checked" : ""} />
+          <span class="gen-seal-sm" aria-hidden="true">${esc(surname)}</span>
+          <span class="gen-rc-body">
+            <span class="gen-rc-top">
+              <span class="gen-rc-name">${esc(g["姓名"])}</span>
+              <span class="gen-rc-task">${esc(g["任务"])}</span>
+            </span>
+            <span class="gen-rc-meta">
+              <span>${esc(g["位置"])} · ${esc(p["品阶"] || "偏将")}</span>
+              <span class="gen-rc-stats">统${g["统御"]} 智${g["智谋"]} 政${g["内政"]}</span>
+            </span>
+          </span>
+        </label>
+      `;
+    }).join("");
+
+    for (const inp of rosterEl.querySelectorAll('input[name="selected-general"]')) {
+      inp.addEventListener("change", () => {
+        selectedGeneralName = inp.value;
+        renderGeneralsModal();
+      });
+    }
+
+    // 右栏详录渲染
+    const g = list.find((x) => x["姓名"] === selectedGeneralName) || list[0];
+    const p = polMap[g["姓名"]] || {};
+    const prefCity = prefectMap[g["姓名"]] || null;
+    const isAlive = g["状态"] === "正常" && !st["结局"];
+
+    document.getElementById("gen-detail-seal").textContent = (g["姓名"] || "将")[0];
+    document.getElementById("gen-detail-name").textContent = g["姓名"];
+    document.getElementById("gen-detail-rank").textContent = p["品阶"] || "偏将";
+
+    const stPill = document.getElementById("gen-detail-status");
+    stPill.textContent = g["状态"] === "正常" ? "正常在阵" : g["状态"];
+    stPill.classList.toggle("bad", g["状态"] !== "正常");
+
+    const tags = [
+      `<span class="tag-chip gold">${esc(p["派系"] || faction)}</span>`,
+      `<span class="tag-chip">驻地 · ${esc(g["位置"])}</span>`,
+    ];
+    if (prefCity) {
+      tags.push(`<span class="tag-chip good">兼任 · ${esc(prefCity)}太守</span>`);
+    }
+    document.getElementById("gen-detail-tags").innerHTML = tags.join("");
+
+    const totalMerit = Number(p["功勋"] || 0);
+    const availMerit = Number(p["可用功勋"] || 0);
+    const canPromote = Boolean(p["可晋爵"]) && isAlive;
+    document.getElementById("gen-merit-readout").textContent = `累计 ${totalMerit} · 可用 ${availMerit}/20`;
+    const mProg = document.getElementById("gen-merit-progress");
+    mProg.max = 20;
+    mProg.value = Math.min(20, availMerit);
+
+    document.getElementById("gen-prom-hint").textContent = canPromote
+      ? `功勋已足！消耗 20 可用功勋与 6 粮草晋爵（${p["派系"] || "本派"}向心 +5）`
+      : `需 20 可用功勋与 6 军粮晋爵（${p["派系"] || "本派"}向心 +5）`;
+
+    const btnLead = document.getElementById("btn-gen-prom-lead");
+    const btnGov = document.getElementById("btn-gen-prom-gov");
+    btnLead.disabled = !canPromote || Number(g["统御"] || 0) >= 10;
+    btnGov.disabled = !canPromote || Number(g["内政"] || 0) >= 10;
+    btnLead.textContent = Number(g["统御"] || 0) >= 10 ? "统御已满 (10)" : "晋爵 · 统御+1";
+    btnGov.textContent = Number(g["内政"] || 0) >= 10 ? "内政已满 (10)" : "晋爵 · 内政+1";
+
+    document.getElementById("gen-radar-svg").innerHTML = buildRadarSvg(g, faction);
+
+    // 军令派任台
+    document.getElementById("gen-current-order").textContent = `当前：${g["任务"]} · 驻地 ${g["位置"]}`;
+    const tasks = (SNAP.meta && SNAP.meta.tasks) || Object.keys(TASK_META);
+    const taskGrid = document.getElementById("gen-task-grid");
+    taskGrid.innerHTML = tasks.map((t) => {
+      const act = g["任务"] === t;
+      return `
+        <button type="button" class="gen-task-btn ${act ? "active" : ""}" data-gtask="${esc(t)}" ${!isAlive ? "disabled" : ""}>
+          <div class="gt-title"><span>${esc(t)}</span>${act ? '<span style="font-size:11px;color:#faeaac;">● 执行中</span>' : ""}</div>
+          <div class="gt-desc">${esc(TASK_META[t] || "按军令部署")}</div>
+        </button>
+      `;
+    }).join("");
+
+    for (const btn of taskGrid.querySelectorAll("button[data-gtask]")) {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.gtask === g["任务"]) return;
+        apiPost("/api/action/general_task", { general: g["姓名"], task: btn.dataset.gtask });
+      });
+    }
+
+    // 守城子任务
+    const subs = (SNAP.meta && SNAP.meta.sub_tasks) || ["无", "练兵", "募兵"];
+    const canSub = isAlive && g["任务"] === "镇守城池";
+    document.getElementById("gen-subtask-hint").textContent = canSub ? "镇守本城期间生效" : "派任「镇守城池」后启用";
+    const subRow = document.getElementById("gen-subtask-row");
+    subRow.innerHTML = subs.map((s) => `
+      <button type="button" class="gen-seg-btn ${g["子任务"] === s ? "active" : ""}" data-gsub="${esc(s)}" ${!canSub ? "disabled" : ""}>${esc(s)}</button>
+    `).join("");
+    for (const btn of subRow.querySelectorAll("button[data-gsub]")) {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.gsub === g["子任务"]) return;
+        apiPost("/api/action/general_task", { general: g["姓名"], sub_task: btn.dataset.gsub });
+      });
+    }
+
+    // 城破临战指令
+    const dirs = (SNAP.meta && SNAP.meta.directives) || ["默认驻守", "提前撤退", "死守"];
+    const dirRow = document.getElementById("gen-directive-row");
+    dirRow.innerHTML = dirs.map((d) => `
+      <button type="button" class="gen-seg-btn ${g["指令"] === d ? "active" : ""}" data-gdir="${esc(d)}" ${!isAlive ? "disabled" : ""}>${esc(d)}</button>
+    `).join("");
+    for (const btn of dirRow.querySelectorAll("button[data-gdir]")) {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.gdir === g["指令"]) return;
+        apiPost("/api/action/general_task", { general: g["姓名"], directive: btn.dataset.gdir });
+      });
+    }
+  }
+
+  document.getElementById("btn-gen-prom-lead").addEventListener("click", () => {
+    if (selectedGeneralName) apiPost("/api/action/politics", { op: "promote", general: selectedGeneralName, attr: "统御" });
+  });
+  document.getElementById("btn-gen-prom-gov").addEventListener("click", () => {
+    if (selectedGeneralName) apiPost("/api/action/politics", { op: "promote", general: selectedGeneralName, attr: "内政" });
+  });
+
   // ── 7. Modal 3: 底部 5 格 Dock 系统抽屉 + 前沿偏师 + 剧本/存档菜单 ──
   const dlgDrawer = document.getElementById("dlg-drawer");
   const drawerTitle = document.getElementById("drawer-title");
   const drawerContent = document.getElementById("drawer-content");
 
   function openDrawer(kind) {
+    if (kind === "economy") {
+      openTreasuryModal();
+      return;
+    }
+    if (kind === "generals") {
+      openGeneralsModal();
+      return;
+    }
+    if (dlgTreasury.open) dlgTreasury.close();
+    if (dlgGenerals.open) dlgGenerals.close();
     activeDrawer = kind;
     for (const b of document.querySelectorAll(".dock-btn")) {
       b.classList.toggle("active", b.dataset.drawer === kind);
@@ -777,6 +1233,8 @@
     renderHUD();
     renderCities();
     if (!launcherEl.classList.contains("hidden")) renderLauncher();
+    if (dlgTreasury.open) renderTreasuryModal();
+    if (dlgGenerals.open) renderGeneralsModal();
     if (dlgDrawer.open && activeDrawer) renderDrawerContent();
   }
 

@@ -1322,3 +1322,968 @@ body.in-launcher #city-layer {
   .launcher-body { flex-direction: column; align-items: stretch; overflow-y: auto; }
   .faction-list, .briefing-shell { width: 100%; }
 }
+
+/* ── Modal 4: Screen 04 府库 · 军械工坊与三国特色兵种（黑金双线金框 + 专属水墨原画） ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.treasury-shell {
+  position: relative;
+  width: min(95vw, 1120px);
+  padding: 7px;
+  border-radius: 12px;
+}
+.treasury-inner {
+  border: 1px solid rgba(201, 162, 77, 0.32);
+  border-radius: 8px;
+  padding: 24px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 86vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.treasury-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.treasury-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.treasury-title {
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 700;
+  color: #faeaac;
+  letter-spacing: 0.05em;
+}
+.treasury-faction-pill {
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(45, 106, 79, 0.34);
+  border: 1px solid rgba(85, 182, 136, 0.72);
+  color: #bcebd4;
+}
+.treasury-faction-pill[data-faction="曹魏"] {
+  background: rgba(59, 89, 152, 0.34);
+  border-color: rgba(118, 156, 224, 0.72);
+  color: #cbdcfa;
+}
+.treasury-faction-pill[data-faction="东吴"] {
+  background: rgba(168, 92, 32, 0.34);
+  border-color: rgba(224, 156, 85, 0.72);
+  color: #fae0be;
+}
+.treasury-head-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.treasury-balance-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: rgba(12, 14, 18, 0.88);
+  border: 1px solid rgba(201, 162, 77, 0.45);
+}
+.tb-lbl { font-size: 12px; color: var(--hud-text-secondary); }
+.tb-val {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  color: #faeaac;
+  font-variant-numeric: tabular-nums;
+}
+.tb-tax {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--status-victory);
+}
+.treasury-turn-badge {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid rgba(85, 182, 136, 0.55);
+  background: rgba(33, 71, 54, 0.4);
+  color: #a7e3c6;
+}
+.treasury-turn-badge.used {
+  border-color: rgba(160, 148, 128, 0.4);
+  background: rgba(30, 28, 25, 0.8);
+  color: var(--hud-text-secondary);
+}
+
+.treasury-grid {
+  display: grid;
+  grid-template-columns: 446px 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* 左栏：阵营特色兵种演武卡 */
+.unit-hero-card {
+  --u-accent: #55b688;
+  --u-accent-soft: rgba(33, 71, 54, 0.56);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(25, 31, 28, 0.96), rgba(16, 17, 19, 0.98));
+  border: 1.2px solid color-mix(in srgb, var(--u-accent) 55%, rgba(201, 162, 77, 0.45));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.unit-hero-card[data-faction="曹魏"] {
+  --u-accent: #6c96e0;
+  --u-accent-soft: rgba(41, 61, 102, 0.56);
+  background: linear-gradient(180deg, rgba(23, 28, 38, 0.96), rgba(16, 17, 21, 0.98));
+}
+.unit-hero-card[data-faction="东吴"] {
+  --u-accent: #e09b52;
+  --u-accent-soft: rgba(105, 58, 24, 0.56);
+  background: linear-gradient(180deg, rgba(35, 25, 20, 0.96), rgba(18, 16, 15, 0.98));
+}
+
+.unit-art-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1.2px solid rgba(201, 162, 77, 0.65);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.52);
+  background: #12100e;
+}
+.unit-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.unit-art-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 11, 10, 0.06) 28%, rgba(12, 11, 10, 0.72) 72%, rgba(12, 11, 10, 0.96) 100%);
+  pointer-events: none;
+}
+.unit-terrain-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(18, 24, 21, 0.88);
+  border: 1px solid var(--u-accent);
+  color: #f0f7f2;
+  letter-spacing: 0.04em;
+}
+.unit-art-caption {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+}
+.unit-name {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: #faeaac;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+.unit-desc {
+  font-size: 12px;
+  color: #d6c8ad;
+  margin-top: 3px;
+  line-height: 1.45;
+}
+
+.sec-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sec-kicker {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--hud-accent-gold);
+}
+.sec-mono-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--u-accent);
+}
+
+/* Native <progress> styled per Modern Web Guidance */
+.han-progress {
+  appearance: none;
+  border: 0 solid;
+  inline-size: 100%;
+  block-size: 6px;
+  border-radius: 1e5px;
+  overflow: clip;
+  background: rgba(12, 15, 20, 0.92);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
+  --progress-bar-fill: linear-gradient(90deg, #9a7736 0%, #faeaac 100%);
+}
+.han-progress::-webkit-progress-bar {
+  background: transparent;
+}
+.han-progress::-webkit-progress-value {
+  background: var(--progress-bar-fill);
+  border-radius: 1e5px;
+  transition: inline-size 0.3s ease;
+}
+.han-progress::-moz-progress-bar {
+  background: var(--progress-bar-fill);
+  border-radius: 1e5px;
+  transition: inline-size 0.3s ease;
+}
+
+.battalion-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.battalion-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.bat-slot {
+  padding: 9px 8px;
+  border-radius: 6px;
+  text-align: center;
+  background: rgba(13, 15, 19, 0.86);
+  border: 1px solid rgba(98, 84, 62, 0.42);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.bat-slot.active {
+  background: var(--u-accent-soft);
+  border-color: var(--u-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.bat-slot .bn {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--hud-text-secondary);
+}
+.bat-slot.active .bn { color: #faeaac; }
+.bat-slot .bs {
+  font-size: 11px;
+  color: rgba(164, 155, 138, 0.72);
+  margin-top: 2px;
+}
+.bat-slot.active .bs { color: #d6f4e4; }
+
+.unit-bonus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.u-bonus-chip {
+  padding: 8px 6px;
+  border-radius: 6px;
+  text-align: center;
+  background: rgba(12, 15, 20, 0.85);
+  border: 1px solid rgba(201, 162, 77, 0.34);
+}
+.u-bonus-chip.hi { border-color: rgba(201, 162, 77, 0.62); }
+.u-bonus-chip .bk { font-size: 11px; color: var(--hud-text-secondary); }
+.u-bonus-chip .bv {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: #faeaac;
+  margin-top: 2px;
+}
+
+.unit-cta-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(201, 162, 77, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.unit-cost-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.uc-lbl { font-size: 11px; color: var(--hud-text-secondary); }
+.uc-val {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--hud-accent-gold);
+}
+
+/* 右栏：四阶甲械工坊 + 商贸粮市 + 大城克制表 */
+.treasury-right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.tr-panel {
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: rgba(18, 21, 27, 0.92);
+  border: 1px solid rgba(201, 162, 77, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tr-panel-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: #faeaac;
+}
+.armory-cur-pill {
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #faeaac;
+  background: rgba(201, 162, 77, 0.16);
+  border: 1px solid rgba(232, 202, 128, 0.55);
+}
+
+.armory-stepper-wrap {
+  position: relative;
+  padding-top: 4px;
+}
+.armory-bar {
+  position: absolute;
+  top: 13px;
+  left: 12.5%;
+  inline-size: 75%;
+  block-size: 4px;
+  background: rgba(145, 124, 88, 0.36);
+  z-index: 0;
+}
+.armory-steps {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+.arm-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+.arm-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #14171d;
+  border: 1.6px solid rgba(117, 131, 153, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.arm-step.done .arm-dot {
+  background: #c9a24d;
+  border-color: #faeaac;
+}
+.arm-step.active .arm-dot {
+  width: 22px;
+  height: 22px;
+  margin-top: -2px;
+  background: #faeaac;
+  border: 3px solid #b83728;
+  box-shadow: 0 0 12px rgba(232, 202, 128, 0.72);
+}
+.arm-step.next .arm-dot {
+  background: #1e232c;
+  border: 1.8px dashed #e8ca80;
+}
+.arm-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hud-text-secondary);
+}
+.arm-step.active .arm-name { color: #faeaac; }
+.arm-step.done .arm-name { color: #d8cdb8; }
+.arm-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(164, 155, 138, 0.8);
+}
+.arm-step.active .arm-meta { color: var(--hud-accent-gold); }
+
+.armory-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(201, 162, 77, 0.18);
+}
+.armory-next-text {
+  font-size: 12px;
+  color: #cec2aa;
+}
+
+.market-panel {
+  flex-direction: row;
+  gap: 12px;
+  padding: 12px 14px;
+}
+.trade-half {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: rgba(12, 15, 20, 0.86);
+  border: 1px solid rgba(117, 131, 153, 0.34);
+}
+.trade-title {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--hud-text-primary);
+}
+.trade-rate {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--hud-accent-gold);
+  margin-top: 2px;
+}
+.trade-btn {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+/* Responsive Sticky Table per Modern Web Guidance */
+.matrix-panel {
+  flex: 1;
+  min-height: 0;
+}
+.matrix-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--hud-text-secondary);
+}
+.table-wrapper.treasury-table-wrap {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(290px, 38vh);
+  container-type: inline-size;
+  border-radius: 6px;
+  border: 1px solid rgba(201, 162, 77, 0.22);
+  background: rgba(12, 15, 20, 0.72);
+}
+.treasury-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  --label-2: "地形";
+  --label-3: "特军克制";
+  --label-4: "倍率";
+  --label-5: "减损";
+  --label-6: "生效明细";
+}
+.treasury-table th,
+.treasury-table td {
+  padding: 7px 9px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.treasury-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: #171b22;
+}
+.treasury-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: #13171e;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: #faeaac;
+  text-align: left;
+}
+.treasury-table tr.is-adv td,
+.treasury-table tr.is-adv th {
+  background: rgba(29, 60, 46, 0.45);
+}
+.treasury-table tr.is-adv th {
+  background: #193227;
+}
+.counter-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: rgba(38, 43, 52, 0.85);
+  color: var(--hud-text-secondary);
+}
+.counter-pill.adv {
+  background: rgba(45, 106, 79, 0.48);
+  border: 1px solid rgba(104, 211, 145, 0.65);
+  color: #b7f0d3;
+}
+.counter-pill.ready {
+  background: rgba(154, 119, 54, 0.25);
+  border: 1px solid rgba(232, 202, 128, 0.5);
+  color: #f4d88c;
+}
+
+@container (width < 460px) {
+  .treasury-table,
+  .treasury-table thead,
+  .treasury-table tbody,
+  .treasury-table tr,
+  .treasury-table th,
+  .treasury-table td {
+    display: block;
+  }
+  .treasury-table thead { display: none; }
+  .treasury-table tr {
+    margin-block-end: 10px;
+    border-bottom: 1px solid rgba(201, 162, 77, 0.24);
+  }
+  .treasury-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+  }
+  .treasury-table td:nth-child(2)::before { content: var(--label-2) "："; color: var(--hud-text-secondary); }
+  .treasury-table td:nth-child(3)::before { content: var(--label-3) "："; color: var(--hud-text-secondary); }
+  .treasury-table td:nth-child(4)::before { content: var(--label-4) "："; color: var(--hud-text-secondary); }
+  .treasury-table td:nth-child(5)::before { content: var(--label-5) "："; color: var(--hud-text-secondary); }
+  .treasury-table td:nth-child(6)::before { content: var(--label-6) "："; color: var(--hud-text-secondary); }
+}
+
+@media (max-width: 960px) {
+  .treasury-grid { grid-template-columns: 1fr; }
+  .market-panel { flex-direction: column; }
+}
+
+/* ── Modal 5: Screen 05 名将谱 · 麾下将领与军令派任（Master-Detail + 四维雷达） ── */
+.generals-shell {
+  position: relative;
+  width: min(95vw, 1120px);
+  padding: 7px;
+  border-radius: 12px;
+}
+.generals-inner {
+  border: 1px solid rgba(201, 162, 77, 0.32);
+  border-radius: 8px;
+  padding: 24px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 86vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.generals-grid {
+  display: grid;
+  grid-template-columns: 332px 1fr;
+  gap: 18px;
+  align-items: stretch;
+  min-height: 520px;
+}
+
+/* 左栏：麾下将领名录 */
+.gen-roster-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 8px;
+  background: rgba(15, 18, 24, 0.92);
+  border: 1px solid rgba(201, 162, 77, 0.34);
+  min-height: 0;
+}
+.gen-roster-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  max-height: 510px;
+  padding-right: 2px;
+}
+.gen-roster-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  background: rgba(20, 24, 31, 0.88);
+  border: 1.5px solid rgba(98, 84, 62, 0.36);
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.gen-roster-card:hover {
+  border-color: rgba(201, 162, 77, 0.65);
+  background: rgba(28, 32, 41, 0.92);
+}
+.gen-roster-card:has(> input:checked) {
+  border-color: #e8ca80;
+  background: linear-gradient(90deg, rgba(48, 38, 22, 0.72), rgba(24, 28, 36, 0.94));
+  box-shadow: inset 3px 0 0 #e8ca80, 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.gen-roster-card:has(> input:focus-visible) {
+  outline: 2px solid #faeaac;
+  outline-offset: 2px;
+}
+.gen-roster-card.is-inactive { opacity: 0.58; }
+
+.gen-seal-sm,
+.gen-seal-lg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: var(--font-seal);
+  color: #f8f1df;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.22), transparent 58%), var(--g-accent, #2d6a4f);
+  border: 1.5px solid rgba(232, 202, 128, 0.82);
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+.gen-seal-sm {
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+}
+.gen-seal-lg {
+  width: 58px;
+  height: 58px;
+  font-size: 28px;
+  border-width: 2px;
+}
+.gen-rc-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.gen-rc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.gen-rc-name {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: #f5ebd4;
+}
+.gen-roster-card:has(> input:checked) .gen-rc-name { color: #faeaac; }
+.gen-rc-task {
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(14, 18, 24, 0.85);
+  border: 1px solid rgba(201, 162, 77, 0.4);
+  color: var(--hud-accent-gold);
+  white-space: nowrap;
+}
+.gen-rc-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--hud-text-secondary);
+}
+.gen-rc-stats {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #bfb39c;
+}
+
+/* 右栏：将领详录 + 四维雷达 + 军令台 */
+.gen-detail-pane {
+  --g-accent: #2d6a4f;
+  --g-accent-bright: #68d391;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.gen-detail-pane[data-faction="曹魏"] {
+  --g-accent: #3b5998;
+  --g-accent-bright: #84aef2;
+}
+.gen-detail-pane[data-faction="东吴"] {
+  --g-accent: #a85c20;
+  --g-accent-bright: #f0ae67;
+}
+
+.gen-hero-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 248px;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 20px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.2px solid color-mix(in srgb, var(--g-accent-bright) 48%, rgba(201, 162, 77, 0.55));
+  background: #14171d;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+}
+.gen-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.56;
+  pointer-events: none;
+}
+.gen-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(13, 15, 19, 0.90) 0%, rgba(16, 18, 23, 0.66) 52%, rgba(13, 15, 19, 0.84) 100%);
+  pointer-events: none;
+}
+.gen-hero-left,
+.gen-radar-wrap {
+  position: relative;
+  z-index: 1;
+}
+.gen-hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.gen-identity-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.gen-id-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.gen-name-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.gen-detail-name {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: #faeaac;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+}
+.gen-rank-pill {
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(201, 162, 77, 0.18);
+  border: 1px solid rgba(232, 202, 128, 0.65);
+  color: #faeaac;
+}
+.gen-status-pill {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(45, 106, 79, 0.4);
+  border: 1px solid rgba(104, 211, 145, 0.65);
+  color: #bdf3d6;
+}
+.gen-status-pill.bad {
+  background: rgba(184, 55, 40, 0.35);
+  border-color: rgba(217, 86, 69, 0.72);
+  color: #f8b4a8;
+}
+.gen-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gen-merit-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 7px;
+  background: rgba(12, 14, 19, 0.78);
+  border: 1px solid rgba(201, 162, 77, 0.3);
+}
+.gen-prom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.gen-prom-hint {
+  font-size: 11px;
+  color: var(--hud-text-secondary);
+}
+.gen-prom-btns {
+  display: flex;
+  gap: 8px;
+}
+.gen-prom-btn {
+  padding: 5px 11px;
+  font-size: 12px;
+}
+
+.gen-radar-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 7px;
+  background: rgba(11, 13, 18, 0.62);
+  border: 1px solid rgba(201, 162, 77, 0.25);
+}
+.gen-radar-svg {
+  width: 238px;
+  height: 204px;
+  display: block;
+}
+
+/* 军令派任台（3x2） */
+.gen-task-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+.gen-task-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: rgba(12, 15, 20, 0.86);
+  border: 1.2px solid rgba(117, 131, 153, 0.36);
+  color: var(--hud-text-primary);
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+}
+.gen-task-btn:hover:not(:disabled) {
+  border-color: rgba(232, 202, 128, 0.75);
+  background: rgba(28, 33, 42, 0.92);
+}
+.gen-task-btn.active {
+  background: linear-gradient(180deg, rgba(164, 52, 36, 0.45), rgba(92, 26, 18, 0.55));
+  border-color: #e8ca80;
+  box-shadow: inset 0 1px 0 rgba(255, 224, 178, 0.26), 0 0 12px rgba(184, 55, 40, 0.28);
+}
+.gen-task-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.gt-title {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: #f3e8d0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.gen-task-btn.active .gt-title { color: #faeaac; }
+.gt-desc {
+  font-size: 11px;
+  color: var(--hud-text-secondary);
+  margin-top: 3px;
+}
+.gen-task-btn.active .gt-desc { color: #e2d1b2; }
+
+/* 底部两栏：守城子任务 + 城破临战指令 */
+.gen-sub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.gen-sub-panel { padding: 13px 16px; gap: 10px; }
+.gen-seg-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.gen-seg-btn {
+  padding: 8px 6px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(12, 15, 20, 0.86);
+  border: 1px solid rgba(117, 131, 153, 0.38);
+  color: var(--hud-text-secondary);
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+.gen-seg-btn:hover:not(:disabled) {
+  border-color: rgba(232, 202, 128, 0.72);
+  color: #faeaac;
+}
+.gen-seg-btn.active {
+  background: rgba(201, 162, 77, 0.2);
+  border-color: #e8ca80;
+  color: #faeaac;
+}
+.gen-seg-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 960px) {
+  .generals-grid { grid-template-columns: 1fr; }
+  .gen-hero-card { grid-template-columns: 1fr; }
+  .gen-task-grid { grid-template-columns: repeat(2, 1fr); }
+  .gen-sub-grid { grid-template-columns: 1fr; }
+}
