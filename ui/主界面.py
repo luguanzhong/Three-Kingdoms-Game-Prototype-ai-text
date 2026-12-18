@@ -374,6 +374,7 @@ class 主窗口(tk.Tk):
         self._建地名志页()
         self._建行军补给页()
         self._建民生页()
+        self._建经济页()
         self._建事件页()
         self._建政治页()
         self._建走势页()
@@ -816,6 +817,132 @@ class 主窗口(tk.Tk):
         政令态 = "normal" if (可操作 and not 已施政 and bool(列表)) else "disabled"
         for 钮 in (self.兴农钮, self.安抚钮, self.减税钮):
             钮.configure(state=政令态)
+
+    def _建经济页(self):
+        """M6-B 府库钱帛、商贸军工与三国特色兵种标签页（零写死配色/字号，规则全交引擎）。"""
+        self.经济页 = ttk.Frame(self.书, padding=(6, 4, 6, 4))
+        self.经济页.columnconfigure(0, weight=1)
+        self.经济页.rowconfigure(2, weight=1)
+
+        顶条 = ttk.Frame(self.经济页)
+        顶条.grid(row=0, column=0, sticky="ew", pady=(0, 4))
+        self.经济概览签 = ttk.Label(顶条, text="府库与兵种：就绪", style="次.TLabel")
+        self.经济概览签.pack(side="left")
+
+        操作区 = ttk.Frame(顶条)
+        操作区.pack(side="right")
+        self.籴粮钮 = ttk.Button(操作区, text="籴粮济军", width=10, command=self._点击籴粮)
+        self.籴粮钮.pack(side="left", padx=(0, 4))
+        self.粜粮钮 = ttk.Button(操作区, text="粜粮充库", width=10, command=self._点击粜粮)
+        self.粜粮钮.pack(side="left", padx=(0, 4))
+        self.铸甲钮 = ttk.Button(操作区, text="铸造甲械", width=10, command=self._点击铸甲)
+        self.铸甲钮.pack(side="left", padx=(0, 4))
+        self.编军钮 = ttk.Button(操作区, text="编练特军", width=10, command=self._点击编练特军)
+        self.编军钮.pack(side="left")
+
+        档案签框 = ttk.Frame(self.经济页)
+        档案签框.grid(row=1, column=0, sticky="ew", pady=(0, 4))
+        self.特军档案签 = ttk.Label(档案签框, text="阵营特色兵种：—", style="提示.TLabel")
+        self.特军档案签.pack(side="left")
+
+        表框 = ttk.Frame(self.经济页)
+        表框.grid(row=2, column=0, sticky="nsew")
+        表框.rowconfigure(0, weight=1)
+        表框.columnconfigure(0, weight=1)
+        列 = ("敌方大城", "归属", "地形", "特军克制", "战力倍率", "强攻减损", "生效军工明细")
+        宽 = (74, 54, 76, 68, 66, 64, 180)
+        self.经济克制表 = ttk.Treeview(表框, columns=列, show="headings", height=5)
+        for 名, w in zip(列, 宽):
+            self.经济克制表.heading(名, text=名)
+            self.经济克制表.column(名, width=w, anchor=("w" if 名 == "生效军工明细" else "center"),
+                               stretch=(名 == "生效军工明细"))
+        self.经济克制表.tag_configure("偶", background=资产.颜色("行底斑马"))
+        self.经济克制表.grid(row=0, column=0, sticky="nsew")
+        滚 = ttk.Scrollbar(表框, orient="vertical", command=self.经济克制表.yview)
+        滚.grid(row=0, column=1, sticky="ns")
+        self.经济克制表.configure(yscrollcommand=滚.set)
+
+        self.书.add(self.经济页, text="  府库与兵种  ")
+
+    def _点击籴粮(self):
+        if self.自动演示中:
+            return
+        成功, 说明 = self.会话.执行籴粮()
+        self.刷新()
+        self._设状态(说明 if 成功 else f"籴粮未成：{说明}")
+
+    def _点击粜粮(self):
+        if self.自动演示中:
+            return
+        成功, 说明 = self.会话.执行粜粮()
+        self.刷新()
+        self._设状态(说明 if 成功 else f"粜粮未成：{说明}")
+
+    def _点击铸甲(self):
+        if self.自动演示中:
+            return
+        成功, 说明 = self.会话.铸造甲械()
+        self.刷新()
+        self._设状态(说明 if 成功 else f"铸甲未成：{说明}")
+
+    def _点击编练特军(self):
+        if self.自动演示中:
+            return
+        成功, 说明 = self.会话.编练特军()
+        self.刷新()
+        self._设状态(说明 if 成功 else f"编练未成：{说明}")
+
+    def _刷新经济页(self, 局面):
+        经 = 局面.get("经济") or {}
+        已行 = bool(经.get("本回合已行商"))
+        钱 = int(经.get("钱帛", 0))
+        上税 = int(经.get("上回商税", 0))
+        甲级 = int(经.get("甲械等级", 0))
+        甲名 = 经.get("甲械名称", "常规武备")
+        甲增 = int(经.get("甲械加成百分比", 0))
+        特名 = 经.get("特军名称", "—")
+        特营 = int(经.get("特军营数", 0))
+        特限 = int(经.get("特军上限营数", 3))
+
+        self.经济概览签.configure(
+            text=(
+                f"府库 {钱:,} 贯（上回商税 +{上税}） · 甲械 Lv.{甲级} {甲名}(+{甲增}%) · "
+                f"{特名} {特营}/{特限}营 · 商贸军务：{'已行' if 已行 else '可用'}"
+            )
+        )
+        下甲 = 经.get("下级甲械名称", "已满级")
+        下费 = int(经.get("下级甲械费用", 0))
+        甲提示 = f"下级「{下甲}」需 {下费} 贯" if 下费 > 0 else "甲械已满级"
+        self.特军档案签.configure(
+            text=(
+                f"【{特名}】{经.get('特军定位', '')}（专克{经.get('特军优势地形', '')}；"
+                f"编练需 {经.get('编练特军费用', 120)} 贯 + {经.get('编练特军耗粮', 10)} 粮）｜ {甲提示}"
+            )
+        )
+        self.籴粮钮.configure(text=f"籴粮(+{经.get('籴粮得粮', 25)}粮)")
+        self.粜粮钮.configure(text=f"粜粮(+{经.get('粜粮得钱', 70)}贯)")
+        self.铸甲钮.configure(text=(f"铸甲({下费}贯)" if 下费 > 0 else "甲械满级"))
+        self.编军钮.configure(text=(f"编{特名}" if 特营 < 特限 else f"{特名}满编"))
+
+        for 项 in self.经济克制表.get_children():
+            self.经济克制表.delete(项)
+        for 序, 条 in enumerate(经.get("大城克制表") or []):
+            self.经济克制表.insert(
+                "", "end",
+                values=(
+                    条["城池"], 条["归属"], 条["地形"], 条["特军克制"],
+                    f"×{条['战力倍率']:.2f}",
+                    (f"-{条['强攻减损']}%" if 条["强攻减损"] > 0 else "—"),
+                    条["说明"],
+                ),
+                tags=("偶",) if 序 % 2 == 1 else (),
+            )
+
+        可操作 = (not 局面.get("结局")) and (not self.自动演示中) and (not 已行)
+        self.籴粮钮.configure(state=("normal" if 可操作 else "disabled"))
+        self.粜粮钮.configure(state=("normal" if 可操作 else "disabled"))
+        self.铸甲钮.configure(state=("normal" if (可操作 and 下费 > 0) else "disabled"))
+        self.编军钮.configure(state=("normal" if (可操作 and 特营 < 特限) else "disabled"))
 
     def _建事件页(self):
         """M5-A：历史事件链、民生抉择与《本局编年史》标签页。"""
@@ -1574,6 +1701,7 @@ class 主窗口(tk.Tk):
         self._填表(self.蜀城表, [(城["城池"], f"{城['兵力']:,}", 城["将领"], "")
                               for 城 in 局面["蜀汉城池"]])
         self._刷新民生页(局面)
+        self._刷新经济页(局面)
         self._刷新事件页(局面)
         self._刷新政治页(局面)
         self._刷新走势页(局面)
@@ -2194,6 +2322,22 @@ def 自检():
                 窗口.update()
                 记(f"M5-C 人物政治与219年代：{襄局['日期']} · 水淹七军事件={有水淹} · 朝议={调成} · 关羽晋爵统御={关统} · 版本={局.游戏.游戏版本}",
                   襄局["日期"] == "建安二十四年八月" and 有水淹 and 调成 and 晋成 and 关统 == 10 and 局.游戏.游戏版本 == "v0.5.0")
+                # —— M6-B 经济钱帛体系与三国特色兵种（无当飞军 / 虎豹骑 / 楼船水师）自检 ——
+                窗口.新开局(问确认=False, 剧本标识="shuhan_208_09")
+                局.询问回调 = lambda 提示="": "0"
+                窗口.update()
+                上庸初倍 = 局.游戏.计算大城实战参数("上庸", 10000)["甲械特军倍率"]
+                编成, _ = 局.编练特军()
+                上庸后倍 = 局.游戏.计算大城实战参数("上庸", 10000)["甲械特军倍率"]
+                局.结束回合()
+                籴前粮 = 局.游戏.蜀汉["粮草"]
+                籴成, _ = 局.执行籴粮()
+                籴后粮 = 局.游戏.蜀汉["粮草"]
+                窗口.刷新()
+                窗口.update()
+                经表行 = len(窗口.经济克制表.get_children())
+                记(f"M6-B 经济与特色兵种：无当飞军编练={编成} · 上庸倍率 {上庸初倍:.2f}→{上庸后倍:.2f} · 籴粮={籴成}({籴前粮}→{籴后粮}) · 克制表={经表行}城",
+                  上庸初倍 == 1.0 and 编成 and 上庸后倍 > 1.05 and 籴成 and 籴后粮 > 籴前粮 and 经表行 >= 4)
                 窗口.新开局(问确认=False, 剧本标识="shuhan_208_09")
                 局.询问回调 = lambda 提示="": "0"
                 窗口.update()

@@ -185,10 +185,7 @@ class 会话:
             领将 = 可用[0] if 可用 else None
         if 领将 is None:
             return None
-        规则 = self.游戏.配置["战斗"]["前沿县攻略"]
-        可克, 偏师有效, 折损, 粮耗, 判定文 = self.游戏.war_geography.偏师攻略判定(
-            self.游戏.有效兵力计算(), 领将, 目标, 规则,
-        )
+        可克, 偏师有效, 折损, 粮耗, 判定文, _ = self.游戏.计算前沿县实战判定(领将, 目标)
         return {
             "目标": 目标,
             "领将名": 领将["姓名"],
@@ -270,6 +267,50 @@ class 会话:
         if self.游戏 is None:
             return False, "尚未开局"
         成功, 说明 = self.执行引擎函数("执行朝议调和")
+        if 说明:
+            self.输出(说明)
+        return 成功, 说明
+
+    def 执行籴粮(self):
+        """M6-B：斥府库钱帛购入军粮（每回合商贸军务共用 1 次，不占大事名额）。"""
+        if self.结局:
+            return False, "本局已结束"
+        if self.游戏 is None:
+            return False, "尚未开局"
+        成功, 说明 = self.执行引擎函数("执行籴粮")
+        if 说明:
+            self.输出(说明)
+        return 成功, 说明
+
+    def 执行粜粮(self):
+        """M6-B：出售富余军粮换取府库钱帛（每回合商贸军务共用 1 次，不占大事名额）。"""
+        if self.结局:
+            return False, "本局已结束"
+        if self.游戏 is None:
+            return False, "尚未开局"
+        成功, 说明 = self.执行引擎函数("执行粜粮")
+        if 说明:
+            self.输出(说明)
+        return 成功, 说明
+
+    def 铸造甲械(self):
+        """M6-B：升级甲械工坊（0→3 级，全军战力确定性提升）。"""
+        if self.结局:
+            return False, "本局已结束"
+        if self.游戏 is None:
+            return False, "尚未开局"
+        成功, 说明 = self.执行引擎函数("铸造甲械")
+        if 说明:
+            self.输出(说明)
+        return 成功, 说明
+
+    def 编练特军(self):
+        """M6-B：编练本阵营三国特色兵种（无当飞军 / 虎豹骑 / 楼船水师，上限 3 营）。"""
+        if self.结局:
+            return False, "本局已结束"
+        if self.游戏 is None:
+            return False, "尚未开局"
+        成功, 说明 = self.执行引擎函数("编练特军")
         if 说明:
             self.输出(说明)
         return 成功, 说明
@@ -430,6 +471,7 @@ class 会话:
             "民生": 游戏.获取民生汇总(),
             "事件": 游戏.获取事件汇总(),
             "政治": 游戏.获取政治汇总(),
+            "经济": 游戏.获取经济汇总(),
             "国势历史": 游戏.获取国势走势(),
             "前沿县列表": 游戏.前沿县可选目标(),
             "结局": self.结局,
