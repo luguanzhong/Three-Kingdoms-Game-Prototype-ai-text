@@ -109,8 +109,10 @@
   <main id="map-viewport" aria-label="十三州 195 县战略沙盘">
     <div id="map-stage">
       <img id="map-img" src="/static/map_195_relief.png" alt="九州经略 195 县立体山川舆图" draggable="false" />
+      <svg id="map-territory-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"></svg>
       <svg id="map-tactical-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div id="pass-layer" aria-label="战区六大雄关"></div>
+      <div id="frontier-layer" aria-label="可攻略前沿县"></div>
       <div id="city-layer"></div>
     </div>
   </main>
@@ -857,7 +859,59 @@
     </div>
   </dialog>
 
-  <!-- ══ DIALOG 9：轻量黑金抽屉（前沿偏师 / 存档菜单） ══ -->
+  <!-- ══ DIALOG 9：偏师攻略前沿县推演卡（沙盘点县即开，不占大事名额） ══ -->
+  <dialog id="dlg-frontier-raid" closedby="any" aria-labelledby="fraid-title">
+    <div class="hud-island battle-shell fraid-shell">
+      <svg class="orn-corner tl" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#E8CA80" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#E8CA80" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#E8CA80" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#E8CA80" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#2D6A4F" stroke="#E8CA80" stroke-width=".8"/></svg>
+      <svg class="orn-corner tr" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#E8CA80" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#E8CA80" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#E8CA80" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#E8CA80" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#2D6A4F" stroke="#E8CA80" stroke-width=".8"/></svg>
+      <svg class="orn-corner bl" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#E8CA80" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#E8CA80" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#E8CA80" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#E8CA80" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#2D6A4F" stroke="#E8CA80" stroke-width=".8"/></svg>
+      <svg class="orn-corner br" viewBox="0 0 36 36" fill="none"><path d="M2 32V6C2 3.8 3.8 2 6 2H32" stroke="#E8CA80" stroke-width="1.8" stroke-linecap="square"/><path d="M7 26V11C7 8.8 8.8 7 11 7H26" stroke="#E8CA80" stroke-width="1.2" opacity=".85"/><path d="M11 22V14C11 12.3 12.3 11 14 11H22" stroke="#E8CA80" stroke-width="1" opacity=".65"/><path d="M14 17C14 15.2 15.4 14 17.2 14C18.6 14 19.6 14.9 19.6 16.1C19.6 17.2 18.7 18 17.6 18" stroke="#E8CA80" stroke-width="1.2" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2.1" fill="#2D6A4F" stroke="#E8CA80" stroke-width=".8"/></svg>
+
+      <div class="battle-inner">
+        <div class="battle-head">
+          <div class="battle-title-wrap">
+            <h1 id="fraid-title" class="battle-title">偏师夺县 · 西城</h1>
+            <span id="fraid-region" class="terrain-tag">汉中郡 · 益州</span>
+            <span id="fraid-terrain" class="tag-chip gold">河谷走廊</span>
+          </div>
+          <span id="fraid-verdict" class="verdict-seal">偏师可克</span>
+        </div>
+
+        <div class="vs-grid">
+          <div class="vs-well atk">
+            <div class="vs-who">
+              <span>我方偏师领将</span>
+              <select id="fraid-general-select" class="general-select" aria-label="选择偏师领将"></select>
+            </div>
+            <div id="fraid-atk-num" class="vs-num atk">3,800</div>
+            <div id="fraid-atk-note" class="chip-row"></div>
+          </div>
+
+          <div class="vs-well def">
+            <div class="vs-who">
+              <span id="fraid-def-label">曹魏县防</span>
+            </div>
+            <div id="fraid-def-num" class="vs-num def">2,914</div>
+            <div id="fraid-def-note" class="chip-row"></div>
+          </div>
+        </div>
+
+        <div class="battle-foot">
+          <div class="cost-meta">
+            <span class="loss">预计折损 <span id="fraid-loss">-350</span></span>
+            <span class="grain">偏师粮耗 <span id="fraid-grain">-6</span></span>
+            <span class="grain">每回合限 1 次 · 不占大事</span>
+          </div>
+          <div class="btn-group">
+            <button id="btn-fraid-cancel" type="button" class="btn-ghost" autofocus>暂缓</button>
+            <button id="btn-fraid-go" type="button" class="btn-seal">偏师出击夺县</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ══ DIALOG 10：轻量黑金抽屉（前沿偏师列表 / 存档菜单） ══ -->
   <dialog id="dlg-drawer" closedby="any" aria-labelledby="drawer-title">
     <div class="hud-island drawer-shell">
       <div class="drawer-inner">

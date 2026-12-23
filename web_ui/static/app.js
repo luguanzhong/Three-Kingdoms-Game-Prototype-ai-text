@@ -10,6 +10,7 @@
   let activeChartMetric = "troops";
   let activeLedgerTab = "chronicle";
   let activeStrategyTab = "schemes";
+  let currentFrontierCountyId = null;
 
   // ── 1. 原生 <dialog closedby="any"> 跨浏览器轻量点击背景关闭回退（Modern Web Guidance）──
   if (!("closedBy" in HTMLDialogElement.prototype)) {
@@ -199,7 +200,7 @@
   }, { passive: false });
 
   viewportEl.addEventListener("pointerdown", (e) => {
-    if (e.target.closest(".city-pin")) return;
+    if (e.target.closest(".city-pin, .frontier-pin, .pass-pin")) return;
     mapView.dragging = true;
     mapView.sx = e.clientX - mapView.tx;
     mapView.sy = e.clientY - mapView.ty;
@@ -381,6 +382,125 @@
       layer.appendChild(el);
     }
   }
+
+  // ── 4C. 实时县域疆域着色 + 前沿县剑锋标牌 + 偏师夺县推演弹窗 ──
+  const dlgFrontierRaid = document.getElementById("dlg-frontier-raid");
+
+  function renderFrontierOverlay() {
+    if (!SNAP) return;
+    const st = SNAP.state;
+    const svg = document.getElementById("map-territory-svg");
+    const layer = document.getElementById("frontier-layer");
+    if (!svg || !layer) return;
+
+    const fillMap = {
+      "蜀汉": "rgba(45, 138, 100, 0.44)",
+      "曹魏": "rgba(59, 105, 184, 0.42)",
+      "东吴": "rgba(200, 88, 56, 0.40)",
+    };
+
+    const capturedPolys = (st["已占县多边形"] || []).map((p) => {
+      const fill = fillMap[p["归属"]] || "rgba(138, 117, 84, 0.35)";
+      return `<polygon class="captured-poly" data-cid="${esc(p["entity_id"])}" points="${p["svg_poly"]}" fill="${fill}" />`;
+    }).join("");
+
+    const frontiers = st["前沿县列表"] || [];
+    const frontierPolys = frontiers.filter((f) => f["svg_poly"]).map((f) =>
+      `<polygon class="frontier-poly" data-fcid="${esc(f["entity_id"])}" points="${f["svg_poly"]}" />`
+    ).join("");
+    svg.innerHTML = capturedPolys + frontierPolys;
+
+    const used = Boolean(st["本回合已攻前沿县"]) || Boolean(st["结局"]);
+    layer.innerHTML = "";
+    for (const f of frontiers) {
+      if (!f["坐标"]) continue;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `frontier-pin ${used ? "used" : ""}`;
+      btn.dataset.fcid = f["entity_id"];
+      btn.style.left = `${f["坐标"][0]}%`;
+      btn.style.top = `${f["坐标"][1]}%`;
+      const terr = f["河谷走廊"] ? "河谷走廊" : `山道 ${f["最小坡度"]}°`;
+      const linkNote = f["关联大城"] ? ` · 克复削弱「${f["关联大城"]}」` : "";
+      btn.title = `前沿县「${f["县名"]}」（${f["郡名"]}·${terr}·守备 ${f["守备值"]}${linkNote}）— 点击偏师推演`;
+      const label = (f["关联大城"] && f["县名"] === f["关联大城"]) ? `${f["县名"]}县` : f["县名"];
+      btn.innerHTML = `<span class="fpin-sword" aria-hidden="true">⚔</span><span>${esc(label)}</span>`;
+
+      const setHover = (on) => {
+        const poly = svg.querySelector(`polygon[data-fcid="${CSS.escape(f["entity_id"])}"]`);
+        if (poly) poly.classList.toggle("hovered", on);
+      };
+      btn.addEventListener("pointerenter", () => setHover(true));
+      btn.addEventListener("focus", () => setHover(true));
+      btn.addEventListener("pointerleave", () => setHover(false));
+      btn.addEventListener("blur", () => setHover(false));
+      btn.addEventListener("click", () => {
+        AncientAudio.play("click");
+        openFrontierRaidModal(f["entity_id"]);
+      });
+      layer.appendChild(btn);
+    }
+  }
+
+  async function openFrontierRaidModal(countyId, generalName = null) {
+    if (!countyId) return;
+    currentFrontierCountyId = countyId;
+    const qs = new URLSearchParams({ county_id: countyId });
+    if (generalName) qs.set("general", generalName);
+    const data = await apiGet(`/api/frontier_preview?${qs.toString()}`);
+    if (!data.ok || !data.preview) {
+      showToast(data.message || "无法获取该前沿县偏师推演。", true);
+      return;
+    }
+    const p = data.preview;
+    document.getElementById("fraid-title").textContent = `偏师夺县 · ${p.county_name}`;
+    document.getElementById("fraid-region").textContent = `${p.commandery} · ${p.province}`;
+    document.getElementById("fraid-terrain").textContent = p.corridor ? "河谷走廊（易攻）" : `山道 ${p.slope}°`;
+
+    const verdict = document.getElementById("fraid-verdict");
+    verdict.textContent = p.can_conquer ? "偏师可克" : "兵力不足";
+    verdict.className = "verdict-seal" + (p.can_conquer ? "" : " danger");
+
+    const genSel = document.getElementById("fraid-general-select");
+    genSel.innerHTML = (p.available_generals || []).map((g) =>
+      `<option value="${esc(g["姓名"])}" ${g["姓名"] === p.selected_general ? "selected" : ""}>${esc(g["姓名"])} (统${g["统御"]})</option>`
+    ).join("");
+
+    document.getElementById("fraid-atk-num").textContent = Number(p.detachment_power || 0).toLocaleString();
+    document.getElementById("fraid-atk-note").innerHTML = `<span class="tag-chip gold">${esc(p.note || "确定性偏师判定")}</span>`;
+
+    document.getElementById("fraid-def-label").textContent = `${p.owner} · 县域守备`;
+    document.getElementById("fraid-def-num").textContent = Number(p.defense || 0).toLocaleString();
+    document.getElementById("fraid-def-note").innerHTML = p.linked_city
+      ? `<span class="tag-chip good">克复削弱「${esc(p.linked_city)}」并拓展补给</span>`
+      : `<span class="tag-chip">拓展前线补给通道</span>`;
+
+    document.getElementById("fraid-loss").textContent = `-${Number(p.est_loss || 0).toLocaleString()}`;
+    document.getElementById("fraid-grain").textContent = `-${Number(p.grain_cost || 0)}`;
+
+    const goBtn = document.getElementById("btn-fraid-go");
+    const dis = p.used_this_turn || p.ended || !p.can_conquer;
+    goBtn.disabled = dis;
+    goBtn.textContent = p.used_this_turn ? "本回合已攻前沿县" : (p.can_conquer ? `偏师攻略${p.county_name}` : "兵力尚不足克县");
+
+    if (!dlgFrontierRaid.open) dlgFrontierRaid.showModal();
+  }
+
+  document.getElementById("fraid-general-select").addEventListener("change", (e) => {
+    openFrontierRaidModal(currentFrontierCountyId, e.target.value);
+  });
+  document.getElementById("btn-fraid-cancel").addEventListener("click", () => dlgFrontierRaid.close());
+  document.getElementById("btn-fraid-go").addEventListener("click", async () => {
+    if (!currentFrontierCountyId) return;
+    const general = document.getElementById("fraid-general-select").value;
+    const titleTxt = document.getElementById("fraid-title").textContent.replace("偏师夺县 · ", "");
+    AncientAudio.play("drum");
+    const res = await apiPost("/api/action/frontier", { county_id: currentFrontierCountyId, general });
+    if (res.ok) {
+      dlgFrontierRaid.close();
+      showCeremony(`偏师捷报 · 克复${titleTxt}`, `${general || "偏师"}夺县开道，疆域新拓`, "victory");
+    }
+  });
 
   function clearMarchRoute() {
     const svg = document.getElementById("map-tactical-svg");
@@ -2503,6 +2623,7 @@
     if (!SNAP) return;
     renderHUD();
     renderPasses();
+    renderFrontierOverlay();
     renderCities();
     if (!launcherEl.classList.contains("hidden")) renderLauncher();
     if (dlgTreasury.open) renderTreasuryModal();

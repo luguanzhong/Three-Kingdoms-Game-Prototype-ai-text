@@ -19,14 +19,16 @@ WEB_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(WEB_DIR, "static")
 REPO_ROOT = os.path.dirname(WEB_DIR)
 SRC_DIR = os.path.join(REPO_ROOT, "src")
+UI_DIR = os.path.join(REPO_ROOT, "ui")
 
-for p in (REPO_ROOT, SRC_DIR):
+for p in (REPO_ROOT, SRC_DIR, UI_DIR):
     if p not in sys.path:
         sys.path.insert(0, p)
 
 import economy  # noqa: E402
 import scenario_loader  # noqa: E402
 import 游戏接口  # noqa: E402
+import 地图  # noqa: E402
 
 # 与 static/map_195_relief.png（1920x1080 同源兰勃特投影）逐像素对齐的 15 城百分比坐标 [x%, y%]
 # 樊城相对襄阳微调北移，避免一江之隔双标牌重叠
@@ -58,6 +60,59 @@ import 游戏接口  # noqa: E402
     "pass-hangu": [46.41, 37.30],
     "pass-hulao": [59.50, 35.45],
 }
+
+
+def _构建县域画布索引():
+    """用与 map_195_relief.png 完全同源的兰勃特视窗计算 195 县质心百分比与 1920x1080 SVG 多边形。"""
+    索引 = {}
+    try:
+        地图数据, _ = 地图.载入地图数据()
+        共边, _ = 地图.载入共边地图()
+        if 共边 is None:
+            return 索引
+        城 = {c["名"]: 地图.投影(c["经度"], c["纬度"]) for c in 地图数据["城池"]}
+        for k, v in 地图.扩展阵营城池坐标.items():
+            城[k] = 地图.投影(v["经度"], v["纬度"]) if isinstance(v, dict) else 地图.投影(v[0], v[1])
+        xs = [城[k][0] for k in ("成都", "汉中", "上庸", "襄阳", "洛阳", "建业") if k in 城]
+        ys = [城[k][1] for k in ("成都", "汉中", "上庸", "襄阳", "洛阳", "建业") if k in 城]
+        wxc = (min(xs) + max(xs)) * 0.5 + 8.0
+        wyc = (min(ys) + max(ys)) * 0.5 - 8.0
+        ww = max(max(xs) - min(xs) + 210.0, 460.0)
+        wh = ww * 9.0 / 16.0
+        wx0, wy0 = wxc - ww * 0.5, wyc - wh * 0.5
+
+        城点列表 = list(城池画布坐标.values()) + list(雄关画布坐标.values())
+        for cid, 县 in 共边.县们.items():
+            环列表 = 县.get("世界环") or []
+            if not 环列表:
+                continue
+            环 = max(环列表, key=len) if isinstance(环列表[0], (list, tuple)) and len(环列表[0]) > 0 and isinstance(环列表[0][0], (list, tuple)) else 环列表
+            if len(环) < 3:
+                continue
+            sx = sum(p[0] for p in 环) / len(环)
+            sy = sum(p[1] for p in 环) / len(环)
+            px = (sx - wx0) / ww * 100.0
+            py = (sy - wy0) / wh * 100.0
+            # 若与大城或雄关标牌距离过近，轻微下移避让
+            for cx, cy in 城点列表:
+                if abs(px - cx) < 3.4 and abs(py - cy) < 2.6:
+                    py += 3.1
+                    break
+            步长 = max(1, len(环) // 80)
+            点串 = " ".join(
+                f"{(p[0] - wx0) / ww * 1920.0:.1f},{(p[1] - wy0) / wh * 1080.0:.1f}"
+                for p in 环[::步长]
+            )
+            索引[cid] = {
+                "coord": [round(max(2.0, min(98.0, px)), 2), round(max(4.0, min(95.0, py)), 2)],
+                "svg_poly": 点串,
+            }
+    except Exception:
+        return 索引
+    return 索引
+
+
+县域画布索引 = _构建县域画布索引()
 
 合法任务列表 = ("镇守城池", "后方屯田", "练兵", "驻守险关", "北伐先锋", "外交使节")
 合法子任务列表 = ("无", "练兵", "募兵")
@@ -143,6 +198,17 @@ class 游戏网桥:
                 城["坐标"] = 城池画布坐标.get(城["城池"])
             for 城 in 局面.get("蜀汉城池") or []:
                 城["坐标"] = 城池画布坐标.get(城["城池"])
+            for 县 in 局面.get("前沿县列表") or []:
+                印 = 县域画布索引.get(县.get("entity_id"))
+                if 印:
+                    县["坐标"] = 印["coord"]
+                    县["svg_poly"] = 印["svg_poly"]
+            已占多边形 = []
+            for cid, 归属 in (局面.get("县级覆写") or {}).items():
+                印 = 县域画布索引.get(cid)
+                if 印:
+                    已占多边形.append({"entity_id": cid, "归属": 归属, "svg_poly": 印["svg_poly"]})
+            局面["已占县多边形"] = 已占多边形
             经济配 = economy.载入经济配置()
             计谋目录 = {}
             if 游戏 is not None:
@@ -208,6 +274,43 @@ class 游戏网桥:
                         "trade_rules": 经济配.get("商贸规则") or {},
                         "base_tax": 经济配.get("基础商税") or {},
                     },
+                },
+            }
+
+    def 前沿县推演(self, 县id, 将领名=None):
+        with self.锁:
+            游戏 = self.会话.游戏
+            if 游戏 is None:
+                return {"ok": False, "message": "尚未开局"}
+            预 = self.会话.预览前沿县攻略(县id, 将领名 or None)
+            if 预 is None:
+                return {"ok": False, "message": "该县当前不在可攻略的共边前沿县范围内。"}
+            可用将 = [
+                {"姓名": g["姓名"], "统御": g["统御"], "任务": g["任务"]}
+                for g in 游戏.可行动将领()
+            ]
+            目标 = 预["目标"]
+            return {
+                "ok": True,
+                "preview": {
+                    "county_id": 目标["entity_id"],
+                    "county_name": 目标["县名"],
+                    "commandery": 目标.get("郡名", ""),
+                    "province": 目标.get("州名", ""),
+                    "owner": 目标.get("归属", "曹魏"),
+                    "linked_city": 目标.get("关联大城") or "",
+                    "corridor": bool(目标.get("河谷走廊")),
+                    "slope": float(目标.get("最小坡度", 0.0)),
+                    "defense": int(目标.get("守备值", 0)),
+                    "can_conquer": bool(预["可克"]),
+                    "detachment_power": int(预["偏师有效"]),
+                    "est_loss": int(预["预计折损"]),
+                    "grain_cost": int(预["粮耗"]),
+                    "note": 预["说明"],
+                    "selected_general": 预["领将名"],
+                    "available_generals": 可用将,
+                    "used_this_turn": bool(游戏.全局.get("本回合已攻前沿县", False)),
+                    "ended": bool(self.会话.结局),
                 },
             }
 
@@ -576,6 +679,12 @@ class 九州处理器(BaseHTTPRequestHandler):
             目标 = (qs.get("target") or [""])[0]
             将领 = (qs.get("general") or [""])[0]
             self._送json(网桥实例.战前推演(目标, 将领 or None))
+            return
+        if 路径 == "/api/frontier_preview":
+            qs = urllib.parse.parse_qs(解析.query)
+            县id = (qs.get("county_id") or [""])[0]
+            将领 = (qs.get("general") or [""])[0]
+            self._送json(网桥实例.前沿县推演(县id, 将领 or None))
             return
         if 路径 in ("/", "/index.html"):
             self._送静态("index.html")
