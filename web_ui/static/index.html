@@ -168,10 +168,13 @@
     </div>
   </section>
 
-  <!-- 顶部居中下方：实时围攻进度悬浮岛（围城进行中自动显现） -->
-  <div id="hud-siege-pill" class="hud-siege-pill" hidden role="status" aria-live="polite">
-    <span class="siege-dot" aria-hidden="true"></span>
-    <span id="hud-siege-text">围攻中 · 襄阳</span>
+  <!-- 顶部居中下方：实时围攻进度 + 确定性敌情预警垂直堆叠带（永不重叠） -->
+  <div class="hud-top-stack" aria-live="polite">
+    <div id="hud-siege-pill" class="hud-siege-pill" hidden role="status">
+      <span class="siege-dot" aria-hidden="true"></span>
+      <span id="hud-siege-text">围攻中 · 襄阳</span>
+    </div>
+    <div id="hud-alert-strip" class="hud-alert-strip" hidden role="region" aria-label="战区确定性敌情预警"></div>
   </div>
 
   <!-- 顶部右侧：精简功能芯片 -->

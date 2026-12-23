@@ -27,6 +27,7 @@ for p in (REPO_ROOT, SRC_DIR, UI_DIR):
 
 import economy  # noqa: E402
 import scenario_loader  # noqa: E402
+import war_geography  # noqa: E402
 import 游戏接口  # noqa: E402
 import 地图  # noqa: E402
 
@@ -190,29 +191,178 @@ class 游戏网桥:
             })
         return 卡片们
 
+    def _计算敌情预警(self, 游戏, 可劝目标们, 有高智使臣):
+        """基于引擎真实配置与确定性阈值，提前 1 回合汇总本回末必发危机与高价值军机（零复制规则）。"""
+        if 游戏 is None or self.会话.结局:
+            return []
+        预警 = []
+        玩家 = 游戏.玩家势力名()
+        主敌 = 游戏.主敌势力名()
+        第三方 = 游戏.第三方势力名()
+        角色 = getattr(游戏, "_阵营角色", {}) or {}
+        前线防区 = 角色.get("前线防区", "汉中")
+        背刺防区 = 角色.get("背刺防区", "江陵")
+        主目标 = 游戏.主目标城池名()
+        主敌未崩 = (游戏.敌方城池.get(主目标) or {}).get("归属") != 玩家
+
+        压力 = int(游戏.蜀汉.get("魏国压力", 0))
+        扩张 = int(游戏.曹魏.get("扩张倾向", 0))
+        观望 = int(游戏.东吴.get("观望态度", 0))
+
+        # 1. 主敌主动来犯预警（对应 结算回合 #7：扩张>70 且 压力>50）
+        if 主敌未崩:
+            预计压 = 压力 + (5 if 扩张 > 70 else 0)
+            if 扩张 > 70 and 预计压 > 50:
+                预警.append({
+                    "id": "warn_enemy_attack",
+                    "level": "danger",
+                    "tag": "敌军将犯",
+                    "text": f"{主敌}本回末将进犯「{前线防区}」（扩张 {扩张} · 压力 {压力}），建议派名将据险或行谋削敌",
+                    "action_label": "谋略削敌",
+                    "action_kind": "strategy",
+                    "action_payload": "schemes",
+                })
+            elif 扩张 >= 68 and 压力 >= 44:
+                预警.append({
+                    "id": "warn_enemy_near",
+                    "level": "warn",
+                    "tag": "边警渐急",
+                    "text": f"{主敌}扩张 {扩张} / 压力 {压力} 逼近出兵红线，注意稳固「{前线防区}」防务",
+                    "action_label": "调将驻防",
+                    "action_kind": "generals",
+                    "action_payload": "",
+                })
+
+        # 2. M6-C 主敌前沿县确定性反扑高危预警
+        if 主敌未崩:
+            反扑目标 = war_geography.选择敌军前沿反扑目标(
+                游戏.敌方城池,
+                县级覆写=游戏.疆域控制.get("县级覆写"),
+                玩家势力=玩家,
+                主敌势力=主敌,
+                魏国压力=压力 + (5 if 扩张 > 70 else 0),
+                扩张倾向=扩张,
+                初始县级覆写=(游戏.当前剧本 or {}).get("初始县级覆写"),
+            )
+            if 反扑目标 is not None:
+                有稳线将 = any(
+                    g.get("状态") == "正常"
+                    and int(g.get("统御", 0)) >= 8
+                    and g.get("任务") in ("北伐先锋", "驻守险关")
+                    for g in 游戏.将领们
+                )
+                if not 有稳线将:
+                    预警.append({
+                        "id": "warn_frontier_counter",
+                        "level": "danger",
+                        "tag": "前沿高危",
+                        "text": f"{主敌}回末将反扑收复「{反扑目标['县名']}」：请派统御≥8名将任北伐先锋或驻守险关",
+                        "action_label": "派将稳线",
+                        "action_kind": "generals",
+                        "action_payload": "",
+                    })
+
+        # 3. 第三方背刺预警（读取 config/diplomacy.json 真实阈值）
+        背刺配 = (游戏.配置.get("外交") or {}).get("背刺") or {}
+        背倾向 = 背刺配.get("触发倾向", "观望")
+        背阈值 = int(背刺配.get("观望阈值", 65))
+        当前倾向 = 游戏.全局.get("东吴外交倾向", "观望")
+        if 当前倾向 == 背倾向:
+            if 观望 > 背阈值:
+                预警.append({
+                    "id": "warn_third_backstab",
+                    "level": "danger",
+                    "tag": "背刺告警",
+                    "text": f"{第三方}回末将袭扰「{背刺防区}」（观望 {观望} > {背阈值}），亟须外交修好或驻将死守",
+                    "action_label": "外交修好",
+                    "action_kind": "strategy",
+                    "action_payload": "diplomacy",
+                })
+            elif 观望 >= 背阈值 - 8:
+                预警.append({
+                    "id": "warn_third_near",
+                    "level": "warn",
+                    "tag": "东吴暗流",
+                    "text": f"{第三方}观望已达 {观望}（超 {背阈值} 即生背刺），可派使节或结盟稳住后方",
+                    "action_label": "查看邦交",
+                    "action_kind": "strategy",
+                    "action_payload": "diplomacy",
+                })
+
+        # 4. 粮荒兵溃预警（依 结算回合 #2 估算本回末日常粮耗）
+        基础耗 = int(游戏.蜀汉.get("兵力", 0)) // 1000
+        险关们 = tuple(getattr(游戏, "险关位置", ()))
+        if any(g.get("状态") == "正常" and g.get("任务") == "驻守险关" and g.get("位置") in 险关们 for g in 游戏.将领们):
+            基础耗 = max(1, 基础耗 // 2)
+        if 游戏.季节 == "冬季":
+            冬惩 = (游戏.配置.get("季节") or {}).get("冬季惩罚") or {}
+            档位 = 冬惩.get("有进攻" if 游戏.有进攻行为判定() else "退守") or {}
+            基础耗 = max(1, int(基础耗 * float(档位.get("粮草系数", 1.0))))
+        屯田补 = sum(
+            int(g.get("内政", 0) * 2 * 游戏.蜀汉.get("民心", 100) / 100)
+            for g in 游戏.将领们
+            if g.get("状态") == "正常" and g.get("任务") == "后方屯田"
+        )
+        预计余粮 = int(游戏.蜀汉.get("粮草", 0)) - 基础耗 + 屯田补
+        if 预计余粮 < 30:
+            预警.append({
+                "id": "warn_famine",
+                "level": "danger",
+                "tag": "粮荒预警",
+                "text": f"本回末预计余粮仅 {max(0, 预计余粮)}（< 30 将致兵力溃损 5%），建议赴府库籴粮或调将屯田",
+                "action_label": "府库籴粮",
+                "action_kind": "economy",
+                "action_payload": "",
+            })
+
+        # 5. 田忌赛马前线空虚预警（结算回合 #5）
+        有前线名将 = any(
+            g.get("状态") == "正常"
+            and int(g.get("统御", 0)) >= 8
+            and g.get("任务") in ("镇守城池", "驻守险关", "北伐先锋")
+            for g in 游戏.将领们
+        )
+        if not 有前线名将:
+            预警.append({
+                "id": "warn_frontline_empty",
+                "level": "warn",
+                "tag": "前线空虚",
+                "text": "前线无统御≥8名将坐镇（镇守/险关/先锋），本回末敌压将骤增 +8",
+                "action_label": "调将赴前",
+                "action_kind": "generals",
+                "action_payload": "",
+            })
+
+        # 6. 军机良机：存在可不战劝降敌城且大事未用
+        if (not self.会话.大事已用) and 有高智使臣:
+            良机 = next((t for t in (可劝目标们 or []) if t.get("可劝")), None)
+            if 良机 is not None:
+                预警.append({
+                    "id": "opp_persuade",
+                    "level": "opportunity",
+                    "tag": "劝降良机",
+                    "text": f"「{良机['城池']}」守将{良机['守将']}（忠{良机['守将忠诚']}）可遣高智使臣不战而下",
+                    "action_label": "遣使劝降",
+                    "action_kind": "strategy",
+                    "action_payload": "schemes",
+                })
+
+        权重 = {"danger": 0, "warn": 1, "opportunity": 2}
+        预警.sort(key=lambda x: (权重.get(x["level"], 9), x["id"]))
+        return 预警
+
     def 完整状态(self):
         with self.锁:
             局面 = self.会话.局面()
             游戏 = self.会话.游戏
             可攻列表 = set(游戏.军事可选目标()) if 游戏 is not None else set()
-            for 城 in 局面.get("敌方城池") or []:
-                城["可攻"] = (城["城池"] in 可攻列表)
-                城["坐标"] = 城池画布坐标.get(城["城池"])
-            for 城 in 局面.get("蜀汉城池") or []:
-                城["坐标"] = 城池画布坐标.get(城["城池"])
-            for 县 in 局面.get("前沿县列表") or []:
-                印 = 县域画布索引.get(县.get("entity_id"))
-                if 印:
-                    县["坐标"] = 印["coord"]
-                    县["svg_poly"] = 印["svg_poly"]
-            已占多边形 = []
-            for cid, 归属 in (局面.get("县级覆写") or {}).items():
-                印 = 县域画布索引.get(cid)
-                if 印:
-                    已占多边形.append({"entity_id": cid, "归属": 归属, "svg_poly": 印["svg_poly"]})
-            局面["已占县多边形"] = 已占多边形
+            玩家 = 游戏.玩家势力名() if 游戏 is not None else "蜀汉"
+
             经济配 = economy.载入经济配置()
             计谋目录 = {}
+            可劝城集合 = set()
+            有高智使臣 = False
+            可劝目标们 = []
             if 游戏 is not None:
                 计配 = 游戏.配置.get("计谋") or {}
                 劝配 = 计配.get("劝降") or {}
@@ -220,17 +370,23 @@ class 游戏网桥:
                 据险任 = (计配.get("据险而守") or {}).get("前置任务", "驻守险关")
                 忠限 = int(劝配.get("守将忠诚上限", 5))
                 智限 = int(劝配.get("使臣智谋下限", 8))
-                可劝目标们 = []
+                有高智使臣 = any(
+                    将.get("状态") == "正常" and int(将.get("智谋", 0)) >= 智限
+                    for 将 in 游戏.将领们
+                )
                 for 城名 in 游戏.计谋可劝目标():
                     城数 = 游戏.敌方城池.get(城名) or {}
                     守将 = 城数.get("守将")
                     守名 = 守将.get("姓名") if isinstance(守将, dict) else "无"
                     守忠 = int(守将.get("忠诚", 99)) if isinstance(守将, dict) else 99
+                    可劝 = bool(isinstance(守将, dict) and 守忠 < 忠限)
+                    if 可劝 and 有高智使臣:
+                        可劝城集合.add(城名)
                     可劝目标们.append({
                         "城池": 城名,
                         "守将": 守名,
                         "守将忠诚": 守忠,
-                        "可劝": bool(isinstance(守将, dict) and 守忠 < 忠限),
+                        "可劝": 可劝,
                     })
                 据险候选 = []
                 for 将 in 游戏.将领们:
@@ -256,6 +412,67 @@ class 游戏网桥:
                     "persuade_targets": 可劝目标们,
                     "captured_generals": [将["姓名"] for 将 in 游戏.将领们 if 将.get("状态") == "被俘"],
                 }
+
+            基础出征 = (
+                int(游戏.有效兵力计算() * 游戏.配置["战斗"]["出征"]["兵力比例"])
+                if 游戏 is not None else 0
+            )
+            for 城 in 局面.get("敌方城池") or []:
+                城名 = 城["城池"]
+                城["可攻"] = (城名 in 可攻列表)
+                城["坐标"] = 城池画布坐标.get(城名)
+                徽章们 = []
+                if 游戏 is not None and 城.get("归属") != 玩家 and 城名 in 游戏.敌方城池:
+                    实战 = 游戏.计算大城实战参数(城名, 基础出征)
+                    出征 = int(实战["实战出征兵力"])
+                    守军 = int(实战["实战守军"])
+                    必胜, _, _ = 游戏.计算强攻判定(出征, 守军)
+                    可围, _ = 游戏.计算围攻判定(出征, 守军)
+                    断粮余 = int(实战.get("断粮剩余", 0))
+                    补给态 = 实战.get("补给状态", "前线可及")
+                    城["断粮剩余"] = 断粮余
+                    城["可劝降"] = (城名 in 可劝城集合)
+                    城["强攻必克"] = bool(城["可攻"] and 必胜)
+                    城["可围攻"] = bool(城["可攻"] and (not 必胜) and 可围 and 实战.get("允许围攻"))
+                    # 按高价值优先级精选至多 2 枚沙盘情报微标，保持清爽不杂乱
+                    if 城["可劝降"]:
+                        徽章们.append({"text": "可劝", "tone": "gold"})
+                    if 断粮余 > 0:
+                        徽章们.append({"text": f"断粮{断粮余}", "tone": "danger"})
+                    if 城["强攻必克"]:
+                        徽章们.append({"text": "必克", "tone": "victory"})
+                    elif 补给态 == "断绝":
+                        徽章们.append({"text": "断补", "tone": "warn"})
+                    elif 城["可围攻"]:
+                        徽章们.append({"text": "可围", "tone": "amber"})
+                城["情报标签"] = 徽章们[:2]
+
+            for 城 in 局面.get("蜀汉城池") or []:
+                城["坐标"] = 城池画布坐标.get(城["城池"])
+            for 县 in 局面.get("前沿县列表") or []:
+                印 = 县域画布索引.get(县.get("entity_id"))
+                if 印:
+                    县["坐标"] = 印["coord"]
+                    县["svg_poly"] = 印["svg_poly"]
+
+            # 整片疆域实时动态染色：凡与 208 底图基础势力不同的县（含整城攻占 + 偏师夺县 + 228 荆州归吴），全量渲染！
+            已占多边形 = []
+            if 游戏 is not None:
+                地理 = war_geography.载入战区地理()
+                基础表 = (地理 or {}).get("县基础势力") or {}
+                实时表 = war_geography.当前县级势力(游戏.敌方城池, 游戏.疆域控制.get("县级覆写"))
+                for cid, 归属 in sorted(实时表.items()):
+                    if 归属 != 基础表.get(cid):
+                        印 = 县域画布索引.get(cid)
+                        if 印:
+                            已占多边形.append({"entity_id": cid, "归属": 归属, "svg_poly": 印["svg_poly"]})
+            else:
+                for cid, 归属 in (局面.get("县级覆写") or {}).items():
+                    印 = 县域画布索引.get(cid)
+                    if 印:
+                        已占多边形.append({"entity_id": cid, "归属": 归属, "svg_poly": 印["svg_poly"]})
+            局面["已占县多边形"] = 已占多边形
+            局面["敌情预警"] = self._计算敌情预警(游戏, 可劝目标们, 有高智使臣)
             return {
                 "ok": True,
                 "state": 局面,

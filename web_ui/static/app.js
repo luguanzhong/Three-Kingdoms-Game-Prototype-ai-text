@@ -11,6 +11,7 @@
   let activeLedgerTab = "chronicle";
   let activeStrategyTab = "schemes";
   let currentFrontierCountyId = null;
+  let alertExpanded = false;
 
   // ── 1. 原生 <dialog closedby="any"> 跨浏览器轻量点击背景关闭回退（Modern Web Guidance）──
   if (!("closedBy" in HTMLDialogElement.prototype)) {
@@ -338,13 +339,19 @@
       btn.style.left = `${c["坐标"][0]}%`;
       btn.style.top = `${c["坐标"][1]}%`;
       btn.style.setProperty("--pin-color", factionColor(c["归属"]));
+      const intelBadges = (!isMine && Array.isArray(c["情报标签"]) && c["情报标签"].length)
+        ? `<span class="city-intel-row">${c["情报标签"].map((b) => `<span class="intel-badge ${esc(b.tone)}">${esc(b.text)}</span>`).join("")}</span>`
+        : "";
+      const intelNote = (!isMine && Array.isArray(c["情报标签"]) && c["情报标签"].length)
+        ? ` · 军情：${c["情报标签"].map((b) => b.text).join("/")}`
+        : "";
       btn.title = isMine
         ? `${c["城池"]}（已归${player}）`
-        : `${c["城池"]}（${c["归属"]} · 守军 ${c["守军"]} · 补给：${c["补给状态"]}）— 点击展开战前沙盘推演`;
+        : `${c["城池"]}（${c["归属"]} · 守军 ${c["守军"]} · 补给：${c["补给状态"]}${intelNote}）— 点击展开战前沙盘推演`;
       const rightTag = isMine
         ? `<span class="garrison" style="color:var(--status-victory)">已克</span>`
         : `<span class="garrison">${Number(c["守军"]).toLocaleString()}</span>`;
-      btn.innerHTML = `<span class="dot"></span><span>${esc(c["城池"])}</span>${rightTag}`;
+      btn.innerHTML = `${intelBadges}<span class="dot"></span><span>${esc(c["城池"])}</span>${rightTag}`;
       btn.dataset.city = c["城池"];
       btn.addEventListener("click", () => {
         AncientAudio.play("click");
@@ -2894,9 +2901,70 @@
     }
   });
 
+  function dispatchAlertAction(kind, payload) {
+    AncientAudio.play("click");
+    alertExpanded = false;
+    renderIntelAlerts();
+    if (kind === "strategy") {
+      activeStrategyTab = payload === "diplomacy" ? "diplomacy" : "schemes";
+      openStrategyModal();
+    } else if (kind === "generals") {
+      openDrawer("generals");
+    } else if (kind === "economy") {
+      openDrawer("economy");
+    } else if (kind === "governance") {
+      openDrawer("governance");
+    }
+  }
+
+  function renderIntelAlerts() {
+    const wrap = document.getElementById("hud-alert-strip");
+    if (!wrap || !SNAP) return;
+    const alerts = (SNAP.state && SNAP.state["敌情预警"]) || [];
+    if (!alerts.length) {
+      wrap.hidden = true;
+      wrap.innerHTML = "";
+      alertExpanded = false;
+      return;
+    }
+    wrap.hidden = false;
+    const top = alerts[0];
+    const rest = alerts.slice(1);
+    if (!rest.length) alertExpanded = false;
+
+    wrap.innerHTML = `
+      <div class="alert-pill ${esc(top.level)}">
+        <span class="alert-tag">${esc(top.tag)}</span>
+        <span class="alert-text" title="${esc(top.text)}">${esc(top.text)}</span>
+        <button type="button" class="alert-cta" data-ak="${esc(top.action_kind)}" data-ap="${esc(top.action_payload || "")}">${esc(top.action_label)}</button>
+        ${rest.length ? `<button type="button" class="alert-more-btn" id="btn-alert-more" aria-expanded="${alertExpanded ? "true" : "false"}">${alertExpanded ? "收起" : `+${rest.length} 项`}</button>` : ""}
+      </div>
+      ${rest.length ? `
+        <div class="alert-dropdown" id="hud-alert-dropdown" ${alertExpanded ? "" : "hidden"}>
+          ${rest.map((a) => `
+            <div class="alert-drop-row ${esc(a.level)}">
+              <span><strong>[${esc(a.tag)}]</strong> ${esc(a.text)}</span>
+              <button type="button" class="alert-cta" data-ak="${esc(a.action_kind)}" data-ap="${esc(a.action_payload || "")}">${esc(a.action_label)}</button>
+            </div>
+          `).join("")}
+        </div>
+      ` : ""}
+    `;
+
+    wrap.querySelector("#btn-alert-more")?.addEventListener("click", () => {
+      AncientAudio.play("click");
+      alertExpanded = !alertExpanded;
+      renderIntelAlerts();
+    });
+    for (const b of wrap.querySelectorAll("button.alert-cta")) {
+      b.addEventListener("click", () => dispatchAlertAction(b.dataset.ak, b.dataset.ap));
+    }
+  }
+
   function renderAll() {
     if (!SNAP) return;
     renderHUD();
+    renderIntelAlerts();
     renderPasses();
     renderFrontierOverlay();
     renderCities();
