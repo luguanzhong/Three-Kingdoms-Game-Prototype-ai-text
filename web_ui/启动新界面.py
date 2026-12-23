@@ -95,8 +95,8 @@ def _构建县域画布索引():
             py = (sy - wy0) / wh * 100.0
             # 若与大城或雄关标牌距离过近，轻微下移避让
             for cx, cy in 城点列表:
-                if abs(px - cx) < 3.4 and abs(py - cy) < 2.6:
-                    py += 3.1
+                if abs(px - cx) < 4.6 and abs(py - cy) < 2.8:
+                    py += 3.2
                     break
             步长 = max(1, len(环) // 80)
             点串 = " ".join(

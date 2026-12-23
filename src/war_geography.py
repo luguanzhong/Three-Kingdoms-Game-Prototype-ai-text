@@ -490,3 +490,68 @@ def 检查敌关阻扼(目标城名, 敌方城池=None, 县级覆写=None, 己�
     if any(关["归属"] == 己方势力 for 关 in 关列表):
         return False, []
     return True, [关["名称"] for 关 in 关列表]
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# M6-C：主敌前沿县确定性反扑 AI（零随机、硬条件触发、零漂移旧基线）
+# ═══════════════════════════════════════════════════════════════════════════
+
+def 选择敌军前沿反扑目标(敌方城池, 县级覆写=None, 玩家势力="蜀汉", 主敌势力="曹魏",
+                    魏国压力=0, 扩张倾向=0, 初始县级覆写=None, 地图包目录=None):
+    """M6-C：在高压局势下（压力 ≥ 65 且主敌扩张 ≥ 70），从玩家新夺取的前沿县中确定性选出至多 1 个反扑目标。
+
+    零回归保证：
+    - 仅扫描由玩家攻占记入 `县级覆写` 的己方县（排除剧本初始覆写）；
+    - 该县必须仍与主敌控制县共边相邻，且若存在关联敌城，则关联敌城须仍归主敌且未处于断粮状态；
+    - 无候选或未达高压阈值时返回 None。
+    """
+    if int(魏国压力 or 0) < 65 or int(扩张倾向 or 0) < 70:
+        return None
+    if not isinstance(县级覆写, dict) or not 县级覆写:
+        return None
+    地理 = 载入战区地理(地图包目录)
+    if 地理 is None:
+        return None
+
+    初覆 = 初始县级覆写 if isinstance(初始县级覆写, dict) else {}
+    势力表 = 当前县级势力(敌方城池, 县级覆写, 地图包目录)
+    元数据 = 地理["县元数据"]
+    邻接 = 地理["邻接表"]
+
+    候选 = []
+    for cid, 归属 in sorted(县级覆写.items()):
+        if 归属 != 玩家势力:
+            continue
+        if 初覆.get(cid) == 玩家势力:
+            continue
+        if cid not in 元数据 or 势力表.get(cid) != 玩家势力:
+            continue
+        # 若该县原本就是玩家基础势力县，跳过
+        if 地理["县基础势力"].get(cid) == 玩家势力:
+            continue
+        元 = 元数据[cid]
+        关联城 = 元.get("关联大城") or ""
+        城仍敌控 = False
+        if 关联城 and isinstance(敌方城池, dict) and 关联城 in 敌方城池:
+            城信 = 敌方城池[关联城]
+            if 城信.get("归属") != 主敌势力:
+                continue
+            if int(城信.get("断粮剩余", 0)) > 0:
+                continue
+            城仍敌控 = True
+        敌邻 = [nb for nb in 邻接.get(cid, []) if 势力表.get(nb["entity_id"]) == 主敌势力]
+        if not 敌邻 and not 城仍敌控:
+            continue
+        候选.append({
+            "entity_id": cid,
+            "县名": 元["县名"],
+            "郡名": 元["郡名"],
+            "关联大城": 关联城,
+            "优先键": (0 if 城仍敌控 else 1, cid),
+        })
+    if not 候选:
+        return None
+    候选.sort(key=lambda x: x["优先键"])
+    目标 = dict(候选[0])
+    目标.pop("优先键", None)
+    return 目标

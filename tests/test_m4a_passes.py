@@ -16,7 +16,7 @@ class M4A3核心雄关测试(unittest.TestCase):
 
     def test_六座核心雄关初态与版本号v040及存档v2持久(self):
         游戏 = 夹具.载入游戏()
-        self.assertIn(游戏.游戏版本, ("v0.4.0", "v0.5.0"))
+        self.assertIn(游戏.游戏版本, ("v0.4.0", "v0.5.0", "v0.6.0"))
         雄关 = {g["名称"]: g["归属"] for g in 游戏.核心雄关状态()}
         self.assertEqual(len(雄关), 6)
         self.assertEqual(雄关["阳平关"], "蜀汉")

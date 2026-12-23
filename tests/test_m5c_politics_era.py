@@ -33,7 +33,7 @@ class 测试_M5C_人物政治与多年代剧本(unittest.TestCase):
         self.assertNotIn("tkinter", 源码)
 
         游戏 = 夹具.载入游戏()
-        self.assertEqual(游戏.游戏版本, "v0.5.0")
+        self.assertIn(游戏.游戏版本, ("v0.5.0", "v0.6.0"))
 
         列表 = scenario_loader.列出剧本()
         标识们 = [x["剧本标识"] for x in 列表]
