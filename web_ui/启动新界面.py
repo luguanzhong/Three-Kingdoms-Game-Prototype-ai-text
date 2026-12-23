@@ -174,9 +174,18 @@ class 游戏网桥:
             名将 = [g.get("姓名") for g in (完整.get("初始将领") or []) if g.get("姓名")]
             前置 = "或".join(目标.get("粮道前置城池") or [])
             主目标 = 目标.get("主目标城池", "洛阳")
+            切面 = 项.get("历史切面", "208-09")
+            if 项["剧本标识"] == "sunwu_219_08":
+                题图 = "/static/event_chibi_wind.jpg"
+            elif 切面 == "219-08" and 势力 == "蜀汉":
+                题图 = "/static/event_han_river.jpg"
+            elif 势力 == "曹魏" and 切面 != "208-09":
+                题图 = "/static/unit_hubao.jpg"
+            else:
+                题图 = "/static/banner_jianmen.jpg"
             卡片们.append({
                 "id": 项["剧本标识"],
-                "era": 项.get("历史切面", "208-09"),
+                "era": 切面,
                 "name": 项.get("剧本名称", ""),
                 "faction": 势力,
                 "title_short": (项.get("剧本名称", "").split("·")[-1].strip() or 势力),
@@ -187,7 +196,7 @@ class 游戏网桥:
                 "special_unit": f"{特军['名称']} · 克{特军['优势地形']}",
                 "target": f"{主目标}（先通{前置}）" if 前置 else 主目标,
                 "generals": 名将[:6],
-                "banner": ("/static/event_han_river.jpg" if 项.get("历史切面") == "219-08" else "/static/banner_jianmen.jpg"),
+                "banner": 题图,
             })
         return 卡片们
 
@@ -481,6 +490,7 @@ class 游戏网桥:
                 "slots": self.会话.槽位概览(),
                 "logs": self.战报日志[-40:],
                 "last_turn_report": self.上回简报,
+                "achievements": self.会话.功业概览(),
                 "meta": {
                     "tasks": list(合法任务列表),
                     "sub_tasks": list(合法子任务列表),

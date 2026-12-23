@@ -36,6 +36,7 @@ if 源码目录 not in sys.path:
     sys.path.insert(0, 源码目录)
 
 from project_info import 项目名称  # noqa: E402
+import achievements  # noqa: E402  （本地模块，跨局九州功业榜）
 import save_manager  # noqa: E402  （本地模块，非第三方）
 import scenario_loader  # noqa: E402  （本地模块，只读多阵营剧本发现）
 
@@ -78,6 +79,10 @@ class 会话:
     def 可用剧本(self):
         """M4-C：返回 config/scenarios/ 下全部可用阵营剧本元数据列表。"""
         return scenario_loader.列出剧本()
+
+    def 功业概览(self):
+        """返回跨局持久化的《九州功业榜》快照（勋章墙 + 历代剧本通关纪录）。"""
+        return achievements.功业汇总()
 
     def 新开局(self, 输出回调, 询问回调, 剧本标识=None):
         """开一局新游戏：重新执行引擎模块，回到初始状态（208 年 9 月），支持按剧本标识切换三阵营。"""
@@ -212,6 +217,8 @@ class 会话:
                 return False, "当前无可用正常状态将领可率偏师出征"
             领将 = 可用[0]
         成功, 战报 = self.执行引擎函数("攻略前沿县", 县id, 领将)
+        if 成功:
+            achievements.同步局中勋章(self.游戏)
         if 战报:
             self.输出(战报)
         return 成功, 战报
@@ -256,6 +263,8 @@ class 会话:
         if self.游戏 is None:
             return False, "尚未开局"
         成功, 说明 = self.执行引擎函数("晋爵将领", 将领名, 属性名)
+        if 成功:
+            achievements.同步局中勋章(self.游戏)
         if 说明:
             self.输出(说明)
         return 成功, 说明
@@ -300,6 +309,8 @@ class 会话:
         if self.游戏 is None:
             return False, "尚未开局"
         成功, 说明 = self.执行引擎函数("铸造甲械")
+        if 成功:
+            achievements.同步局中勋章(self.游戏)
         if 说明:
             self.输出(说明)
         return 成功, 说明
@@ -311,6 +322,8 @@ class 会话:
         if self.游戏 is None:
             return False, "尚未开局"
         成功, 说明 = self.执行引擎函数("编练特军")
+        if 成功:
+            achievements.同步局中勋章(self.游戏)
         if 说明:
             self.输出(说明)
         return 成功, 说明
@@ -342,6 +355,7 @@ class 会话:
             消耗大事 = bool(返回值)
         if 消耗大事:
             self.大事已用 = True
+            achievements.同步局中勋章(self.游戏)
             self.输出("（本回合大事名额已用，请结束本回合）")
         return True, ""
 
@@ -357,6 +371,7 @@ class 会话:
         结局 = self.执行引擎函数("结局判定")     # ③ 结局判定
         if 结局 is not None:
             self.结局 = 结局
+            achievements.记录结局达成(self.游戏, 结局)
             self.输出("★" * 40)
             self.输出(结局)
             self.执行引擎函数("将领结局")       # ④ 将领结局汇总

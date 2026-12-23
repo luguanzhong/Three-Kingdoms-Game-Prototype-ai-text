@@ -18,22 +18,28 @@
         </div>
       </div>
 
-      <nav class="hud-island era-timeline" aria-label="历史年代时间轴">
-        <button type="button" class="era-node active" data-era="208-09">
-          <span class="era-dot"></span>
-          <span><span class="era-main">208 · 赤壁前夕</span><br><span class="era-sub">建安十三年</span></span>
+      <div class="launcher-top-right">
+        <nav class="hud-island era-timeline" aria-label="历史年代时间轴">
+          <button type="button" class="era-node active" data-era="208-09">
+            <span class="era-dot"></span>
+            <span><span class="era-main">208 · 赤壁前夕</span><br><span class="era-sub">建安十三年 · 3势</span></span>
+          </button>
+          <span class="era-line" aria-hidden="true"></span>
+          <button type="button" class="era-node" data-era="219-08">
+            <span class="era-dot"></span>
+            <span><span class="era-main">219 · 襄樊威震</span><br><span class="era-sub">建安二十四年 · 3势</span></span>
+          </button>
+          <span class="era-line" aria-hidden="true"></span>
+          <button type="button" class="era-node" data-era="228-02">
+            <span class="era-dot"></span>
+            <span><span class="era-main">228 · 出师北伐</span><br><span class="era-sub">建兴六年 · 2势</span></span>
+          </button>
+        </nav>
+        <button id="btn-launcher-hall" type="button" class="chip-btn gold-chip launcher-hall-btn" title="查看跨局持久化的《九州功业榜》与战略勋章">
+          <span>九州功业榜</span>
+          <span id="launcher-hall-badge" class="hall-count-pill">0/8</span>
         </button>
-        <span class="era-line" aria-hidden="true"></span>
-        <button type="button" class="era-node" data-era="219-08">
-          <span class="era-dot"></span>
-          <span><span class="era-main">219 · 襄樊威震</span><br><span class="era-sub">建安二十四年</span></span>
-        </button>
-        <span class="era-line" aria-hidden="true"></span>
-        <button type="button" class="era-node" data-era="228-02">
-          <span class="era-dot"></span>
-          <span><span class="era-main">228 · 出师北伐</span><br><span class="era-sub">建兴六年</span></span>
-        </button>
-      </nav>
+      </div>
     </header>
 
     <div class="launcher-body">
@@ -599,6 +605,7 @@
               <h1 id="chronicle-title" class="scroll-title chronicle-title">九州史册 · 战局复盘与编年史</h1>
             </div>
             <div class="chronicle-head-right">
+              <button id="btn-chronicle-hall" type="button" class="btn-scroll-hall" title="查看跨局战略勋章与历代剧本通关录">功业勋章馆</button>
               <span id="chronicle-seal-stamp" class="scroll-stamp">经略</span>
               <button id="btn-chronicle-close" type="button" class="parchment-close" aria-label="合卷关闭" autofocus>×</button>
             </div>
@@ -978,6 +985,30 @@
             <div class="sc-row"><span>关闭当前弹窗 / 简报</span><kbd class="sc-kbd">Esc</kbd></div>
           </section>
         </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ══ DIALOG 12：九州功业榜 · 跨局勋章殿堂与历代 8 剧本通关录 ══ -->
+  <dialog id="dlg-hall" closedby="any" aria-labelledby="hall-title">
+    <div class="hud-island micro-corners hall-shell">
+      <svg class="mc tl" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
+      <svg class="mc tr" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
+      <svg class="mc bl" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
+      <svg class="mc br" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
+      <div class="drawer-inner hall-inner">
+        <div class="drawer-head">
+          <div class="drawer-title-group">
+            <h1 id="hall-title" class="drawer-title">九州功业榜 · 勋章殿堂与历代战绩</h1>
+            <span class="drawer-sub">跨局永久镌刻于 saves/achievements.json · 记录三大年代八套剧本功业</span>
+          </div>
+          <button id="btn-hall-close" type="button" class="icon-close" aria-label="关闭功业榜" autofocus>×</button>
+        </div>
+        <div id="hall-kpi-strip" class="kpi-strip"></div>
+        <div class="drawer-sec-title"><span>战略勋章殿堂（8 枚确定性印玺）</span></div>
+        <div id="hall-medals-grid" class="hall-medals-grid"></div>
+        <div class="drawer-sec-title" style="margin-top:6px;"><span>三大年代 · 八套剧本通关录</span></div>
+        <div id="hall-scenarios-grid" class="hall-scenarios-grid"></div>
       </div>
     </div>
   </dialog>

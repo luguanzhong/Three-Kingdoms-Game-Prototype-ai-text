@@ -73,6 +73,7 @@ def 主函数():
         "--hidden-import", "events_engine",
         "--hidden-import", "politics",
         "--hidden-import", "economy",
+        "--hidden-import", "achievements",
         "--hidden-import", "save_manager",
         "--hidden-import", "游戏接口",
         "--hidden-import", "共边地图",

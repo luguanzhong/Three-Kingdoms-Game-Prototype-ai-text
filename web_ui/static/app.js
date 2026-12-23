@@ -43,6 +43,12 @@
     "evt_sunwu_jiangdong_gentry": "/static/chronicle_shanshui.jpg",
     "evt_228_jieting_choice": "/static/banner_jianmen.jpg",
     "evt_228_chencang_siege": "/static/banner_jianmen.jpg",
+    "evt_219_wei_xuhuang_relief": "/static/unit_hubao.jpg",
+    "evt_219_wei_caoren_fortify": "/static/event_han_river.jpg",
+    "evt_219_wu_white_robe": "/static/event_chibi_wind.jpg",
+    "evt_219_wu_pacify_jingzhou": "/static/event_farming.jpg",
+    "evt_228_wei_mengda_blitz": "/static/banner_jianmen.jpg",
+    "evt_228_wei_jieting_zhanghe": "/static/unit_hubao.jpg",
   };
 
   function renderPortraitSpan(name, baseClass) {
@@ -2698,6 +2704,11 @@
     const contBtn = document.getElementById("btn-launcher-continue");
     contBtn.disabled = !hasSave;
     contBtn.title = hasSave ? "打开存档槽位继续旧局" : "当前暂无可用存档";
+
+    const hallBadge = document.getElementById("launcher-hall-badge");
+    if (hallBadge && SNAP.achievements) {
+      hallBadge.textContent = `${SNAP.achievements["已获勋章数"] || 0}/${SNAP.achievements["勋章总数"] || 8}`;
+    }
   }
 
   for (const eb of document.querySelectorAll(".era-node[data-era]")) {
@@ -3021,6 +3032,78 @@
     }
   }
 
+  // ── 7.9 九州功业榜弹窗控制器（跨局勋章殿堂 + 8 剧本通关录） ──
+  const dlgHall = document.getElementById("dlg-hall");
+
+  function renderHallModal() {
+    if (!SNAP || !SNAP.achievements) return;
+    const h = SNAP.achievements;
+    document.getElementById("hall-kpi-strip").innerHTML = `
+      <div class="kpi-box"><div class="k">战略勋章</div><div class="v" style="color:var(--hud-accent-gold)">${h["已获勋章数"]} / ${h["勋章总数"]}</div></div>
+      <div class="kpi-box"><div class="k">历代通关剧本</div><div class="v" style="color:#7ce6b0">${h["已通剧本数"]} / ${h["剧本总数"]}</div></div>
+      <div class="kpi-box"><div class="k">累计完成战局</div><div class="v">${h["累计通关次"]} 局</div></div>
+    `;
+
+    document.getElementById("hall-medals-grid").innerHTML = (h["勋章列表"] || []).map((m) => `
+      <article class="medal-card ${m["已获得"] ? "unlocked" : ""}">
+        <div class="medal-head">
+          <span class="medal-seal" aria-hidden="true">${esc(m["印字"])}</span>
+          <div>
+            <div class="medal-name">${esc(m["名称"])}</div>
+            <div class="medal-state">${m["已获得"] ? `✓ ${esc(m["获得时间"] || "已点亮")}` : "尚未点亮"}</div>
+          </div>
+        </div>
+        <div class="medal-cond">${esc(m["已获得"] && m["说明"] ? m["说明"] : m["条件"])}</div>
+      </article>
+    `).join("");
+
+    const scWrap = document.getElementById("hall-scenarios-grid");
+    scWrap.innerHTML = (h["剧本记录"] || []).map((sc) => `
+      <article class="hall-sc-card ${sc["已通关"] ? "cleared" : ""}">
+        <div>
+          <div class="hsc-title">${esc(sc["历史切面"])} · ${esc(sc["默认阵营"])} · ${esc((sc["剧本名称"] || "").split("·").pop().trim())}</div>
+          <div class="hsc-meta">${sc["已通关"] ? `最佳：${esc(sc["最佳评级"])}${sc["最短胜局回合"] ? ` · 最短 ${sc["最短胜局回合"]} 回` : ""} · 峰值兵力 ${Number(sc["最高兵力"] || 0).toLocaleString()}` : "尚未留下通关纪录"}</div>
+        </div>
+        <div class="hsc-right">
+          <span class="tag-chip ${sc["已通关"] ? "good" : ""}">${esc(sc["最佳评级"] || "未启")}</span>
+          <button type="button" class="mini-btn seal" data-hall-sc="${esc(sc["剧本标识"])}">执印挑战</button>
+        </div>
+      </article>
+    `).join("");
+
+    for (const b of scWrap.querySelectorAll("button[data-hall-sc]")) {
+      b.addEventListener("click", async () => {
+        AncientAudio.play("seal");
+        hideTurnBrief();
+        const res = await apiPost("/api/action/scenario", { scenario_id: b.dataset.hallSc });
+        if (res.ok) {
+          dlgHall.close();
+          closeLauncher();
+          if (SNAP && SNAP.state) {
+            showCeremony(SNAP.state["剧本名称"] || "九州经略", `${SNAP.state["日期"] || ""} · 执印启幕`, "turn");
+          }
+        }
+      });
+    }
+  }
+
+  function openHallModal() {
+    if (!dlgHall) return;
+    renderHallModal();
+    if (!dlgHall.open) dlgHall.showModal();
+  }
+
+  document.getElementById("btn-launcher-hall")?.addEventListener("click", () => {
+    AncientAudio.play("click");
+    openHallModal();
+  });
+  document.getElementById("btn-chronicle-hall")?.addEventListener("click", () => {
+    AncientAudio.play("click");
+    dlgChronicle.close();
+    openHallModal();
+  });
+  document.getElementById("btn-hall-close")?.addEventListener("click", () => dlgHall?.close());
+
   function renderAll() {
     if (!SNAP) return;
     renderHUD();
@@ -3029,6 +3112,7 @@
     renderFrontierOverlay();
     renderCities();
     if (!launcherEl.classList.contains("hidden")) renderLauncher();
+    if (dlgHall && dlgHall.open) renderHallModal();
     if (dlgTreasury.open) renderTreasuryModal();
     if (dlgGenerals.open) renderGeneralsModal();
     if (dlgChronicle.open) renderChronicleModal();

@@ -4183,3 +4183,161 @@ body.in-launcher #city-layer {
   background: linear-gradient(180deg, rgba(112, 34, 28, 0.92), rgba(54, 18, 16, 0.95));
   border-color: rgba(232, 132, 112, 0.78);
 }
+
+/* ── 方向 3：跨三代 8 剧本与《九州功业榜》勋章殿堂 ── */
+.launcher-top-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.launcher-hall-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.hall-count-pill {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: rgba(154, 43, 30, 0.85);
+  border: 1px solid rgba(232, 202, 128, 0.7);
+  color: #fff2cc;
+}
+.btn-scroll-hall {
+  padding: 5px 11px;
+  border-radius: 5px;
+  border: 1px solid rgba(154, 119, 54, 0.72);
+  background: rgba(246, 234, 206, 0.86);
+  color: #5b2518;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-scroll-hall:hover { background: #fbf1d8; }
+
+.hall-shell {
+  width: min(94vw, 940px);
+  max-height: 88vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 162, 77, 0.45) transparent;
+}
+.hall-inner {
+  gap: 12px;
+}
+.hall-medals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+@media (max-width: 820px) {
+  .hall-medals-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.medal-card {
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(13, 16, 22, 0.78);
+  border: 1px dashed rgba(145, 130, 102, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  opacity: 0.74;
+}
+.medal-card.unlocked {
+  opacity: 1;
+  border-style: solid;
+  border-color: rgba(232, 202, 128, 0.82);
+  background: linear-gradient(180deg, rgba(42, 34, 20, 0.92), rgba(18, 17, 16, 0.96));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(250, 234, 172, 0.25);
+}
+.medal-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.medal-seal {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(168, 158, 138, 0.75);
+  background: rgba(28, 32, 40, 0.9);
+  border: 1px solid rgba(145, 130, 102, 0.4);
+  flex-shrink: 0;
+}
+.medal-card.unlocked .medal-seal {
+  background: linear-gradient(180deg, #a62d1f, #721c13);
+  border-color: #f3d78a;
+  color: #fff2c6;
+  box-shadow: 0 0 12px rgba(201, 162, 77, 0.4);
+}
+.medal-name {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: #e6dcc8;
+}
+.medal-card.unlocked .medal-name { color: #faeaac; }
+.medal-state {
+  font-size: 10.5px;
+  color: var(--hud-text-secondary);
+}
+.medal-card.unlocked .medal-state { color: #7ce6b0; }
+.medal-cond {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #b7ae9c;
+}
+
+.hall-scenarios-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (max-width: 720px) {
+  .hall-scenarios-grid { grid-template-columns: 1fr; }
+}
+.hall-sc-card {
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: rgba(15, 18, 24, 0.9);
+  border: 1px solid rgba(201, 162, 77, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.hall-sc-card.cleared {
+  border-color: rgba(104, 211, 145, 0.65);
+  background: linear-gradient(90deg, rgba(22, 44, 35, 0.88), rgba(14, 18, 22, 0.94));
+}
+.hsc-title {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: #faeaac;
+}
+.hsc-meta {
+  font-size: 11.5px;
+  color: var(--hud-text-secondary);
+  margin-top: 2px;
+}
+.hsc-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}

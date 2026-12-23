@@ -34,9 +34,10 @@ class 测试_M6C_出师北伐与敌军反扑(unittest.TestCase):
         列表 = scenario_loader.列出剧本()
         标识们 = [x["剧本标识"] for x in 列表]
         self.assertEqual(
-            标识们[:5],
-            ["shuhan_208_09", "caowei_208_09", "sunwu_208_09", "shuhan_219_08", "shuhan_228_02"],
+            标识们[:4],
+            ["shuhan_208_09", "caowei_208_09", "sunwu_208_09", "shuhan_219_08"],
         )
+        self.assertIn("shuhan_228_02", 标识们)
         项228 = next(x for x in 列表 if x["剧本标识"] == "shuhan_228_02")
         剧本 = scenario_loader.载入剧本(项228["文件路径"], 严格=True)
         self.assertEqual(scenario_loader.最后错误信息, "")
