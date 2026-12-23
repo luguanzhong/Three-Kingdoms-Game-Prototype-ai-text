@@ -13,6 +13,60 @@
   let currentFrontierCountyId = null;
   let alertExpanded = false;
 
+  // ── 方向 2：名将黑金水墨半身肖像与历史事件宣纸专属插画映射 ──
+  const PORTRAIT_MAP = {
+    "诸葛亮": "/static/portraits/zhugeliang.jpg",
+    "张飞": "/static/portraits/zhangfei.jpg",
+    "魏延": "/static/portraits/weiyan.jpg",
+    "姜维": "/static/portraits/jiangwei.jpg",
+    "曹操": "/static/portraits/caocao.jpg",
+    "司马懿": "/static/portraits/simayi.jpg",
+    "张辽": "/static/portraits/zhangliao.jpg",
+    "周瑜": "/static/portraits/zhouyu.jpg",
+    "鲁肃": "/static/portraits/lusu.jpg",
+    "陆逊": "/static/portraits/luxun.jpg",
+  };
+
+  const EVENT_ART_MAP = {
+    "evt_219_xiangfan_flood": "/static/event_han_river.jpg",
+    "evt_shuhan_chibi_wind": "/static/event_chibi_wind.jpg",
+    "evt_219_white_robe_alert": "/static/event_chibi_wind.jpg",
+    "evt_common_refugee_autumn": "/static/event_farming.jpg",
+    "evt_common_winter_corvee": "/static/event_farming.jpg",
+    "evt_common_new_county_gentry": "/static/event_farming.jpg",
+    "evt_common_spring_plowing": "/static/event_farming.jpg",
+    "evt_caowei_tuntian_decree": "/static/event_farming.jpg",
+    "evt_caowei_jingbei_pacify": "/static/event_farming.jpg",
+    "evt_sunwu_shanyue_pacify": "/static/event_farming.jpg",
+    "evt_228_chushibiao": "/static/chronicle_shanshui.jpg",
+    "evt_shuhan_yizhu_harmony": "/static/chronicle_shanshui.jpg",
+    "evt_sunwu_jiangdong_gentry": "/static/chronicle_shanshui.jpg",
+    "evt_228_jieting_choice": "/static/banner_jianmen.jpg",
+    "evt_228_chencang_siege": "/static/banner_jianmen.jpg",
+  };
+
+  function renderPortraitSpan(name, baseClass) {
+    const url = PORTRAIT_MAP[name];
+    const ch = (name || "将")[0];
+    if (url) {
+      return `<span class="${baseClass} has-portrait" aria-hidden="true"><img src="${url}" alt="${esc(name)}" /></span>`;
+    }
+    return `<span class="${baseClass}" aria-hidden="true">${esc(ch)}</span>`;
+  }
+
+  function applyPortraitElement(el, name) {
+    if (!el) return;
+    const url = PORTRAIT_MAP[name];
+    const ch = (name || "将")[0];
+    if (url) {
+      el.classList.add("has-portrait");
+      el.innerHTML = `<img src="${url}" alt="${esc(name)}" />`;
+    } else {
+      el.classList.remove("has-portrait");
+      el.textContent = ch;
+    }
+  }
+
   // ── 1. 原生 <dialog closedby="any"> 跨浏览器轻量点击背景关闭回退（Modern Web Guidance）──
   if (!("closedBy" in HTMLDialogElement.prototype)) {
     const outside = (e, dlg) => {
@@ -628,6 +682,7 @@
     document.getElementById("battle-ratio-diamond").style.left = `${p.power_ratio_pct}%`;
 
     document.getElementById("battle-atk-label").textContent = `${SNAP.state["玩家称谓"] || "我方"}主将`;
+    applyPortraitElement(document.getElementById("battle-atk-avatar"), p.selected_general);
     const genSel = document.getElementById("battle-general-select");
     genSel.innerHTML = (p.available_generals || []).map((g) =>
       `<option value="${esc(g["姓名"])}" ${g["姓名"] === p.selected_general ? "selected" : ""}>${esc(g["姓名"])} (统${g["统御"]})</option>`
@@ -645,6 +700,7 @@
     document.getElementById("battle-atk-chips").innerHTML = atkChips.join("");
 
     document.getElementById("battle-def-label").textContent = `${p.owner} · ${p.defender_general}`;
+    applyPortraitElement(document.getElementById("battle-def-avatar"), p.defender_general);
     document.getElementById("battle-def-num").textContent = Number(p.defender_power).toLocaleString();
     const defChips = [];
     if (p.grain_cut_left > 0) defChips.push(`<span class="tag-chip warn">断粮 ${p.grain_cut_left} 回合 (-20%)</span>`);
@@ -727,6 +783,11 @@
     document.getElementById("memorial-date").textContent = `${SNAP.state["日期"]} · ${cur["类别"] || "军机奏议"}`;
     document.getElementById("memorial-title").textContent = cur["标题"] || "军机急奏";
     document.getElementById("memorial-body").textContent = cur["正文"] || "";
+    const artEl = document.getElementById("memorial-art");
+    if (artEl) {
+      artEl.src = EVENT_ART_MAP[cur["事件id"]] || "/static/event_han_river.jpg";
+      artEl.alt = `${cur["标题"] || "水墨事件"}插画`;
+    }
 
     const wrap = document.getElementById("memorial-choices");
     wrap.innerHTML = (cur["选项"] || []).map((opt) => {
@@ -1120,11 +1181,10 @@
     rosterEl.innerHTML = list.map((g) => {
       const p = polMap[g["姓名"]] || {};
       const checked = g["姓名"] === selectedGeneralName;
-      const surname = (g["姓名"] || "将")[0];
       return `
         <label class="gen-roster-card ${g["状态"] !== "正常" ? "is-inactive" : ""}" style="--g-accent:${sealColor}">
           <input type="radio" name="selected-general" class="sr-only" value="${esc(g["姓名"])}" ${checked ? "checked" : ""} />
-          <span class="gen-seal-sm" aria-hidden="true">${esc(surname)}</span>
+          ${renderPortraitSpan(g["姓名"], "gen-seal-sm")}
           <span class="gen-rc-body">
             <span class="gen-rc-top">
               <span class="gen-rc-name">${esc(g["姓名"])}</span>
@@ -1152,7 +1212,7 @@
     const prefCity = prefectMap[g["姓名"]] || null;
     const isAlive = g["状态"] === "正常" && !st["结局"];
 
-    document.getElementById("gen-detail-seal").textContent = (g["姓名"] || "将")[0];
+    applyPortraitElement(document.getElementById("gen-detail-seal"), g["姓名"]);
     document.getElementById("gen-detail-name").textContent = g["姓名"];
     document.getElementById("gen-detail-rank").textContent = p["品阶"] || "偏将";
 
@@ -1585,7 +1645,7 @@
       return `
         <li class="merit-row">
           <div class="mr-left">
-            <span class="mr-seal" aria-hidden="true">${esc((g["姓名"] || "将")[0])}</span>
+            ${renderPortraitSpan(g["姓名"], "mr-seal")}
             <div>
               <div class="mr-name">${esc(g["姓名"])} · ${esc(p["品阶"] || "偏将")}</div>
               <div class="mr-meta">${esc(p["派系"] || faction)} · ${esc(g["位置"])} · ${esc(g["任务"])}</div>

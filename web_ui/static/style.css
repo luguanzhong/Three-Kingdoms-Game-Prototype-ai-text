@@ -4123,3 +4123,63 @@ body.in-launcher #city-layer {
     left: 41%;
   }
 }
+
+/* ── 方向 2：名将黑金水墨肖像框（名将谱 / 战前对峙 / 功勋榜） ── */
+.gen-seal-sm.has-portrait,
+.gen-seal-lg.has-portrait,
+.mr-seal.has-portrait,
+.battle-avatar.has-portrait {
+  padding: 0;
+  overflow: hidden;
+  background: #10141a;
+}
+.gen-seal-sm.has-portrait img,
+.gen-seal-lg.has-portrait img,
+.mr-seal.has-portrait img,
+.battle-avatar.has-portrait img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 14%;
+}
+.gen-seal-lg.has-portrait {
+  width: 86px;
+  height: 86px;
+  border-radius: 10px;
+  border: 1.8px solid rgba(232, 202, 128, 0.88);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), 0 0 18px rgba(201, 162, 77, 0.28);
+  flex-shrink: 0;
+}
+.gen-seal-sm.has-portrait {
+  border-color: rgba(232, 202, 128, 0.72);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+.mr-seal.has-portrait {
+  border: 1.2px solid rgba(154, 119, 54, 0.72);
+}
+.vs-who-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.battle-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: #faeaac;
+  background: linear-gradient(180deg, rgba(44, 78, 62, 0.92), rgba(20, 38, 30, 0.95));
+  border: 1.4px solid rgba(232, 202, 128, 0.78);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+  flex-shrink: 0;
+}
+.battle-avatar.def {
+  background: linear-gradient(180deg, rgba(112, 34, 28, 0.92), rgba(54, 18, 16, 0.95));
+  border-color: rgba(232, 132, 112, 0.78);
+}

@@ -249,7 +249,10 @@
         <div class="vs-grid">
           <div class="vs-well atk">
             <div class="vs-who">
-              <span id="battle-atk-label">蜀汉主将</span>
+              <div class="vs-who-left">
+                <span id="battle-atk-avatar" class="battle-avatar" aria-hidden="true">魏</span>
+                <span id="battle-atk-label">蜀汉主将</span>
+              </div>
               <select id="battle-general-select" class="general-select" aria-label="选择出征主将"></select>
             </div>
             <div id="battle-atk-num" class="vs-num atk">12,560</div>
@@ -258,7 +261,10 @@
 
           <div class="vs-well def">
             <div class="vs-who">
-              <span id="battle-def-label">曹魏 · 申耽</span>
+              <div class="vs-who-left">
+                <span id="battle-def-avatar" class="battle-avatar def" aria-hidden="true">曹</span>
+                <span id="battle-def-label">曹魏 · 申耽</span>
+              </div>
             </div>
             <div id="battle-def-num" class="vs-num def">4,000</div>
             <div id="battle-def-chips" class="chip-row"></div>
@@ -313,7 +319,7 @@
           </svg>
 
           <div class="story-panel">
-            <img class="story-art" src="/static/event_han_river.jpg" alt="水墨事件插画" />
+            <img id="memorial-art" class="story-art" src="/static/event_han_river.jpg" alt="水墨事件插画" />
             <p id="memorial-body" class="story-body"></p>
           </div>
 
