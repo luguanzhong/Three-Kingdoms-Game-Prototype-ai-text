@@ -126,6 +126,7 @@ class 游戏网桥:
         self.锁 = threading.Lock()
         self.会话 = 游戏接口.会话()
         self.战报日志 = []
+        self.上回简报 = None
         self._新开局("shuhan_208_09")
 
     def _追加日志(self, 行):
@@ -149,6 +150,7 @@ class 游戏网桥:
 
     def _新开局(self, 剧本标识=None):
         self.战报日志.clear()
+        self.上回简报 = None
         self.会话.新开局(
             输出回调=self._追加日志,
             询问回调=self._自动回答,
@@ -261,6 +263,7 @@ class 游戏网桥:
                 "scenario_cards": self._构建剧本展示卡(),
                 "slots": self.会话.槽位概览(),
                 "logs": self.战报日志[-40:],
+                "last_turn_report": self.上回简报,
                 "meta": {
                     "tasks": list(合法任务列表),
                     "sub_tasks": list(合法子任务列表),
@@ -538,12 +541,57 @@ class 游戏网桥:
 
         with self.锁:
             if 动作 == "end_turn":
+                游戏 = self.会话.游戏
                 前 = len(self.战报日志)
+                前事长 = len(游戏.全局.get("事件日志") or []) if 游戏 is not None else 0
+                前待决 = set((游戏.事件状态.get("待决事件") or [])) if 游戏 is not None else set()
+                前回合 = int(游戏.回合计数) if 游戏 is not None else 1
+                前日期 = 游戏.显示日期() if 游戏 is not None else ""
+                前兵 = int(游戏.蜀汉.get("兵力", 0)) if 游戏 is not None else 0
+                前粮 = int(游戏.蜀汉.get("粮草", 0)) if 游戏 is not None else 0
+                前钱 = int(游戏.经济状态.get("钱帛", 0)) if 游戏 is not None else 0
+                前民 = int(游戏.蜀汉.get("民心", 0)) if 游戏 is not None else 0
+                前压 = int(游戏.蜀汉.get("魏国压力", 0)) if 游戏 is not None else 0
+                前口 = sum(int(x.get("人口", 0)) for x in ((游戏.治国状态 or {}).get("治区") or {}).values()) if 游戏 is not None else 0
+
                 有结局, 结局 = self.会话.结束回合()
+
+                简报 = None
+                if 游戏 is not None:
+                    新事 = list((游戏.全局.get("事件日志") or [])[前事长:])
+                    后口 = sum(int(x.get("人口", 0)) for x in ((游戏.治国状态 or {}).get("治区") or {}).values())
+                    新待决ids = [eid for eid in (游戏.事件状态.get("待决事件") or []) if eid not in 前待决]
+                    新奏折标题 = []
+                    for ev in (游戏.事件库.get("事件列表") or []):
+                        if ev.get("事件id") in 新待决ids:
+                            新奏折标题.append(ev.get("标题", ev.get("事件id")))
+                    简报 = {
+                        "prev_turn": 前回合,
+                        "prev_date": 前日期,
+                        "new_turn": int(游戏.回合计数),
+                        "new_date": 游戏.显示日期(),
+                        "season": str(游戏.季节),
+                        "ended": bool(有结局),
+                        "ending": 结局,
+                        "deltas": {
+                            "troops": int(游戏.蜀汉.get("兵力", 0)) - 前兵,
+                            "grain": int(游戏.蜀汉.get("粮草", 0)) - 前粮,
+                            "coins": int(游戏.经济状态.get("钱帛", 0)) - 前钱,
+                            "tax": int(游戏.经济状态.get("上回商税", 0)),
+                            "morale": int(游戏.蜀汉.get("民心", 0)) - 前民,
+                            "pressure": int(游戏.蜀汉.get("魏国压力", 0)) - 前压,
+                            "population": 后口 - 前口,
+                        },
+                        "highlights": 新事[-8:],
+                        "new_events": 新奏折标题,
+                    }
+                    self.上回简报 = 简报
+
                 return {
                     "ok": True,
                     "ended": bool(有结局),
                     "ending": 结局,
+                    "turn_report": 简报,
                     "message": 结局 or f"已进入第 {self.会话.游戏.回合计数} 回合（{self.会话.游戏.显示日期()}）",
                     "new_logs": self.战报日志[前:],
                 }
@@ -628,6 +676,8 @@ class 游戏网桥:
 
             if 动作 == "load":
                 成, 文 = self.会话.保存读档(载荷.get("slot", "slot1"))
+                if 成:
+                    self.上回简报 = None
                 return {"ok": bool(成), "message": 文}
 
             return {"ok": False, "message": f"未知动作：{动作}"}

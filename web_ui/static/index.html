@@ -176,14 +176,16 @@
 
   <!-- 顶部右侧：精简功能芯片 -->
   <section class="hud-top-right" aria-label="战区与菜单控制">
-    <button id="btn-frontier" type="button" class="chip-btn green">前沿偏师 (<span id="hud-frontier-n">0</span>)</button>
+    <button id="btn-turn-brief" type="button" class="chip-btn gold-chip" hidden title="查看上回军政结算简报 (B)">上回简报</button>
+    <button id="btn-frontier" type="button" class="chip-btn green" title="查看可攻前沿县名录 (F)">前沿偏师 (<span id="hud-frontier-n">0</span>)</button>
     <button id="btn-open-launcher" type="button" class="chip-btn">择主重开</button>
-    <button id="btn-menu" type="button" class="chip-btn muted">存档</button>
+    <button id="btn-menu" type="button" class="chip-btn muted" title="存档与剧本切换">存档</button>
     <button id="btn-audio" type="button" class="chip-btn muted" aria-pressed="true" title="开关古风交互微音效">音效 开</button>
+    <button id="btn-shortcuts" type="button" class="chip-btn muted key-help-btn" title="快捷键速查 (H / ?)" aria-label="快捷键速查">?</button>
   </section>
 
   <!-- 左下：缩放复位轻标 -->
-  <button id="btn-reset-view" type="button" class="zoom-hint" title="点击或双击地图复位视野">滚轮缩放 · 拖拽漫游 · 复位</button>
+  <button id="btn-reset-view" type="button" class="zoom-hint" title="点击、双击地图或按 R 复位视野">滚轮缩放 · 拖拽漫游 · 复位 (R)</button>
 
   <!-- 底部居中：5 格精简系统 Dock -->
   <nav class="hud-island micro-corners hud-bottom-center" aria-label="内政与军政系统">
@@ -191,17 +193,17 @@
     <svg class="mc tr" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
     <svg class="mc bl" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
     <svg class="mc br" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
-    <button type="button" class="dock-btn" data-drawer="generals">将领</button>
-    <button type="button" class="dock-btn" data-drawer="governance">民生</button>
-    <button type="button" class="dock-btn" data-drawer="economy">府库</button>
-    <button type="button" class="dock-btn" data-drawer="politics">朝议</button>
-    <button type="button" class="dock-btn" data-drawer="chronicle">史册</button>
+    <button type="button" class="dock-btn" data-drawer="generals" title="名将谱 (1)">将领<kbd class="keycap">1</kbd></button>
+    <button type="button" class="dock-btn" data-drawer="governance" title="治国与民生 (2)">民生<kbd class="keycap">2</kbd></button>
+    <button type="button" class="dock-btn" data-drawer="economy" title="府库与兵种 (3)">府库<kbd class="keycap">3</kbd></button>
+    <button type="button" class="dock-btn" data-drawer="politics" title="朝堂议政 (4)">朝议<kbd class="keycap">4</kbd></button>
+    <button type="button" class="dock-btn" data-drawer="chronicle" title="九州史册 (5)">史册<kbd class="keycap">5</kbd></button>
   </nav>
 
   <!-- 右下角：谋略外交 + 出征推演 + 结束回合主行动钮 -->
   <section class="hud-bottom-right" aria-label="回合行动">
-    <button id="btn-strategy" type="button" class="btn-ghost strategy-hud-btn">谋略 · 外交</button>
-    <button id="btn-campaign" type="button" class="btn-gold">出征 · 推演</button>
+    <button id="btn-strategy" type="button" class="btn-ghost strategy-hud-btn" title="谋略与邦交 (S)">谋略 · 外交 <kbd class="keycap">S</kbd></button>
+    <button id="btn-campaign" type="button" class="btn-gold" title="战前攻城推演 (Space)">出征 · 推演</button>
     <button id="btn-end-turn" type="button" class="btn-seal">结束回合 →</button>
   </section>
 
@@ -911,18 +913,85 @@
     </div>
   </dialog>
 
-  <!-- ══ DIALOG 10：轻量黑金抽屉（前沿偏师列表 / 存档菜单） ══ -->
+  <!-- ══ DIALOG 10：高保真黑金抽屉（前沿偏师名录 / 存档与剧本管理） ══ -->
   <dialog id="dlg-drawer" closedby="any" aria-labelledby="drawer-title">
-    <div class="hud-island drawer-shell">
+    <div class="hud-island micro-corners drawer-shell">
+      <svg class="mc tl" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
+      <svg class="mc tr" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
+      <svg class="mc bl" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
+      <svg class="mc br" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
       <div class="drawer-inner">
         <div class="drawer-head">
-          <h1 id="drawer-title" class="drawer-title">府库与兵种</h1>
+          <div class="drawer-title-group">
+            <h1 id="drawer-title" class="drawer-title">府库与兵种</h1>
+            <span id="drawer-sub" class="drawer-sub"></span>
+          </div>
           <button id="btn-drawer-close" type="button" class="icon-close" aria-label="关闭窗口" autofocus>×</button>
         </div>
         <div id="drawer-content"></div>
       </div>
     </div>
   </dialog>
+
+  <!-- ══ DIALOG 11：单键快捷键速查指南（H / ?） ══ -->
+  <dialog id="dlg-shortcuts" closedby="any" aria-labelledby="shortcuts-title">
+    <div class="hud-island micro-corners shortcuts-shell">
+      <svg class="mc tl" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
+      <svg class="mc tr" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
+      <svg class="mc bl" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
+      <svg class="mc br" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
+      <div class="drawer-inner">
+        <div class="drawer-head">
+          <div class="drawer-title-group">
+            <h1 id="shortcuts-title" class="drawer-title">军机捷径 · 键盘快捷键</h1>
+            <span class="drawer-sub">无需切窗，一指运筹帷幄</span>
+          </div>
+          <button id="btn-shortcuts-close" type="button" class="icon-close" aria-label="关闭快捷键指南" autofocus>×</button>
+        </div>
+        <div class="shortcuts-grid">
+          <section class="sc-col">
+            <h2 class="sc-sec-title">五大内政军政堂</h2>
+            <div class="sc-row"><span>名将谱 · 将领派任</span><kbd class="sc-kbd">1</kbd></div>
+            <div class="sc-row"><span>治国与民生</span><kbd class="sc-kbd">2</kbd></div>
+            <div class="sc-row"><span>府库 · 工坊特军</span><kbd class="sc-kbd">3</kbd></div>
+            <div class="sc-row"><span>朝堂议政</span><kbd class="sc-kbd">4</kbd></div>
+            <div class="sc-row"><span>九州史册 · 编年复盘</span><kbd class="sc-kbd">5</kbd></div>
+          </section>
+          <section class="sc-col">
+            <h2 class="sc-sec-title">战区调度与速查</h2>
+            <div class="sc-row"><span>谋略与邦交</span><kbd class="sc-kbd">S</kbd></div>
+            <div class="sc-row"><span>展开出征战前推演</span><kbd class="sc-kbd">Space</kbd></div>
+            <div class="sc-row"><span>开启宣纸待批奏折</span><kbd class="sc-kbd">M</kbd></div>
+            <div class="sc-row"><span>前沿偏师名录</span><kbd class="sc-kbd">F</kbd></div>
+            <div class="sc-row"><span>回看上回军政简报</span><kbd class="sc-kbd">B</kbd></div>
+            <div class="sc-row"><span>复位全图沙盘视野</span><kbd class="sc-kbd">R</kbd></div>
+            <div class="sc-row"><span>开关本捷径指南</span><kbd class="sc-kbd">H / ?</kbd></div>
+            <div class="sc-row"><span>关闭当前弹窗 / 简报</span><kbd class="sc-kbd">Esc</kbd></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 非阻塞「上回军政简报」悬浮卡（原生 popover="manual" + 无障碍区域） -->
+  <aside id="turn-brief-card" popover="manual" role="region" aria-label="上回军政简报" class="hud-island micro-corners turn-brief-card">
+    <svg class="mc tl" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
+    <svg class="mc tr" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
+    <svg class="mc bl" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
+    <svg class="mc br" viewBox="0 0 14 14" fill="none"><path d="M1.5 13V3.5C1.5 2.4 2.4 1.5 3.5 1.5H13" stroke="#C9A24D" stroke-width="1.6"/><circle cx="4.5" cy="4.5" r="1.1" fill="#C9A24D"/></svg>
+    <div class="tb-inner">
+      <div class="tb-head">
+        <div>
+          <div class="tb-kicker">上回军政简报</div>
+          <div id="tb-period" class="tb-period">建安十三年九月 → 十月</div>
+        </div>
+        <button id="btn-tb-close" type="button" class="icon-close tb-close" popovertarget="turn-brief-card" popovertargetaction="hide" aria-label="收起军政简报">×</button>
+      </div>
+      <div id="tb-deltas" class="tb-deltas"></div>
+      <div id="tb-events" class="tb-events" hidden></div>
+      <ul id="tb-highlights" class="tb-highlights"></ul>
+    </div>
+  </aside>
 
   <div id="ceremony-banner" aria-live="polite" aria-atomic="true"></div>
   <div id="toast" role="status" aria-live="polite"></div>

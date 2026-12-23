@@ -280,6 +280,11 @@
       stratBtn.disabled = Boolean(st["结局"]);
     }
 
+    const briefBtn = document.getElementById("btn-turn-brief");
+    if (briefBtn) {
+      briefBtn.hidden = !Boolean(SNAP && SNAP.last_turn_report);
+    }
+
     const siegePill = document.getElementById("hud-siege-pill");
     const siege = st["围攻"];
     if (siegePill) {
@@ -2415,70 +2420,128 @@
     if (activeDrawer === "frontier") {
       const list = st["前沿县列表"] || [];
       const used = Boolean(st["本回合已攻前沿县"]);
-      drawerTitle.textContent = "偏师攻略前沿县（每回合限 1 次，不占大事）";
+      const linkedCount = list.filter((f) => Boolean(f["关联大城"])).length;
+      const drawerSub = document.getElementById("drawer-sub");
+      drawerTitle.textContent = "前沿偏师名录 · 逐县拓土";
+      if (drawerSub) drawerSub.textContent = "与我方疆域严格共边接壤的敌控前沿县（每回合限攻 1 县，不占大事）";
       drawerContent.innerHTML = `
-        <table class="data-table">
-          <thead><tr><th>前沿县</th><th>所属郡州</th><th>地形</th><th>县防</th><th>削弱大城</th><th>行动</th></tr></thead>
-          <tbody>
-            ${list.map((f) => `
-              <tr>
-                <td><strong>${esc(f["县名"])}</strong></td>
-                <td>${esc(f["郡名"])} · ${esc(f["州名"])}</td>
-                <td>${f["河谷走廊"] ? "河谷走廊" : `山道 ${f["最小坡度"]}°`}</td>
-                <td style="font-family:var(--font-mono)">${Number(f["守备值"]).toLocaleString()}</td>
-                <td style="color:var(--hud-accent-gold)">${esc(f["关联大城"] || "—")}</td>
-                <td><button type="button" class="mini-btn seal" data-cid="${esc(f["entity_id"])}" ${used || st["结局"] ? "disabled" : ""}>偏师攻略</button></td>
-              </tr>
-            `).join("") || '<tr><td colspan="6" style="text-align:center;color:var(--hud-text-secondary)">当前无共边敌控前沿县</td></tr>'}
-          </tbody>
-        </table>
+        <div class="kpi-strip">
+          <div class="kpi-box"><div class="k">共边前沿县</div><div class="v">${list.length} 县</div></div>
+          <div class="kpi-box"><div class="k">本回合偏师名额</div><div class="v" style="color:${used ? "var(--hud-text-secondary)" : "#7ce6b0"}">${used ? "已行偏师" : "待命可攻"}</div></div>
+          <div class="kpi-box"><div class="k">削弱大城要冲</div><div class="v" style="color:var(--hud-accent-gold)">${linkedCount} 处</div></div>
+        </div>
+        <div class="frontier-card-grid">
+          ${list.map((f) => `
+            <article class="frontier-card">
+              <div class="frontier-card-head">
+                <div>
+                  <div class="fc-name">⚔ ${esc(f["县名"])}</div>
+                  <div class="fc-region">${esc(f["郡名"])} · ${esc(f["州名"])}</div>
+                </div>
+                <span class="tag-chip ${f["河谷走廊"] ? "good" : "gold"}">${f["河谷走廊"] ? "河谷走廊" : `山道 ${f["最小坡度"]}°`}</span>
+              </div>
+              <div class="fc-meta">
+                ${f["关联大城"] ? `<span class="tag-chip gold">克复削弱「${esc(f["关联大城"])}」并通补给</span>` : `<span class="tag-chip">拓展前线共边补给通道</span>`}
+              </div>
+              <div class="fc-foot">
+                <span class="fc-def">县防 <strong>${Number(f["守备值"]).toLocaleString()}</strong></span>
+                <button type="button" class="mini-btn seal" data-fraid="${esc(f["entity_id"])}" ${used || st["结局"] ? "disabled" : ""}>偏师推演 →</button>
+              </div>
+            </article>
+          `).join("") || '<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--hud-text-secondary)">当前无共边敌控前沿县，可先攻占敌方大城或调整战线。</div>'}
+        </div>
       `;
-      for (const b of drawerContent.querySelectorAll("button[data-cid]")) {
-        b.addEventListener("click", () => apiPost("/api/action/frontier", { county_id: b.dataset.cid }));
+      for (const b of drawerContent.querySelectorAll("button[data-fraid]")) {
+        b.addEventListener("click", () => {
+          AncientAudio.play("click");
+          dlgDrawer.close();
+          openFrontierRaidModal(b.dataset.fraid);
+        });
       }
       return;
     }
 
     if (activeDrawer === "menu") {
-      drawerTitle.textContent = "阵营剧本切换与存档管理";
+      const drawerSub = document.getElementById("drawer-sub");
+      drawerTitle.textContent = "存档玉简与剧本快切";
+      if (drawerSub) drawerSub.textContent = "三槽位存档与单文件 exe 共用 saves/ 目录，支持跨年代无损读档";
+      const sealChars = ["壹", "贰", "叁"];
+      const eraGroups = [
+        { era: "208-09", label: "208 · 赤壁前夕" },
+        { era: "219-08", label: "219 · 襄樊威震" },
+        { era: "228-02", label: "228 · 出师北伐" },
+      ];
       drawerContent.innerHTML = `
-        <div style="font-family:var(--font-serif);color:var(--hud-accent-gold);font-size:15px;">切换历史年代与三阵营剧本（共 ${(SNAP.scenarios || []).length} 套）</div>
-        <div class="action-bar">
-          ${(SNAP.scenarios || []).map((sc) => `
-            <button type="button" class="mini-btn ${sc["剧本标识"] === st["剧本标识"] ? "seal" : ""}" data-sc="${esc(sc["剧本标识"])}">
-              ${esc(sc["历史切面"])} · ${esc(sc["默认阵营"])} · ${esc((sc["剧本名称"] || "").split("·").pop().trim())}
-            </button>
+        <div class="drawer-sec-title">
+          <span>三槽位玉简存档</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="mini-btn" id="btn-drawer-shortcuts">快捷键指南 (H)</button>
+            <button type="button" class="mini-btn" id="btn-drawer-launcher">返回择主门面</button>
+          </div>
+        </div>
+        <div class="save-slot-grid">
+          ${(SNAP.slots || []).map((sl, idx) => `
+            <article class="save-card ${sl["有档"] ? "" : "empty"}">
+              <div class="save-card-head">
+                <span class="save-seal"><span class="save-seal-badge">${sealChars[idx] || (idx + 1)}</span>${esc(sl["显示名"])}</span>
+                <span class="save-status-pill">${esc(sl["状态"])}</span>
+              </div>
+              <div class="save-summary">${sl["有档"] ? esc(sl["摘要"] || "已存档") : "空槽位 · 随时封存当前军政进度"}</div>
+              <div class="save-actions">
+                <button type="button" class="mini-btn seal" data-save="${esc(sl["槽位"])}">封存此槽</button>
+                <button type="button" class="mini-btn" data-load="${esc(sl["槽位"])}" ${!sl["有档"] ? "disabled" : ""}>启封读档</button>
+              </div>
+            </article>
           `).join("")}
         </div>
-        <div style="font-family:var(--font-serif);color:var(--hud-accent-gold);font-size:15px;margin-top:8px;">三槽位存档（与单文件 exe 共用 saves/ 目录）</div>
-        <table class="data-table">
-          <thead><tr><th>槽位</th><th>状态</th><th>摘要</th><th>操作</th></tr></thead>
-          <tbody>
-            ${(SNAP.slots || []).map((sl) => `
-              <tr>
-                <td><strong>${esc(sl["显示名"])}</strong></td>
-                <td>${esc(sl["状态"])}</td>
-                <td style="color:var(--hud-text-secondary);font-size:12px">${esc(sl["摘要"] || "—")}</td>
-                <td>
-                  <button type="button" class="mini-btn" data-save="${esc(sl["槽位"])}">保存</button>
-                  <button type="button" class="mini-btn" data-load="${esc(sl["槽位"])}" ${!sl["有档"] ? "disabled" : ""}>读取</button>
-                </td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
+        <div class="drawer-sec-title" style="margin-top:8px;">
+          <span>快速切换历史年代与阵营剧本（共 ${(SNAP.scenarios || []).length} 套）</span>
+        </div>
+        <div class="era-sc-groups">
+          ${eraGroups.map((eg) => {
+            const list = (SNAP.scenarios || []).filter((sc) => sc["历史切面"] === eg.era);
+            if (!list.length) return "";
+            return `
+              <div class="era-sc-row">
+                <div class="era-sc-label">${esc(eg.label)}</div>
+                <div class="era-sc-btns">
+                  ${list.map((sc) => `
+                    <button type="button" class="mini-btn ${sc["剧本标识"] === st["剧本标识"] ? "seal" : ""}" data-sc="${esc(sc["剧本标识"])}">
+                      ${esc(sc["默认阵营"])} · ${esc((sc["剧本名称"] || "").split("·").pop().trim())}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
       `;
+      document.getElementById("btn-drawer-shortcuts")?.addEventListener("click", () => {
+        dlgDrawer.close();
+        openShortcutsModal();
+      });
+      document.getElementById("btn-drawer-launcher")?.addEventListener("click", () => {
+        dlgDrawer.close();
+        openLauncher();
+      });
       for (const b of drawerContent.querySelectorAll("button[data-sc]")) {
         b.addEventListener("click", async () => {
+          AncientAudio.play("seal");
+          hideTurnBrief();
           await apiPost("/api/action/scenario", { scenario_id: b.dataset.sc });
           dlgDrawer.close();
         });
       }
       for (const b of drawerContent.querySelectorAll("button[data-save]")) {
-        b.addEventListener("click", () => apiPost("/api/action/save", { slot: b.dataset.save }));
+        b.addEventListener("click", () => {
+          AncientAudio.play("seal");
+          apiPost("/api/action/save", { slot: b.dataset.save });
+        });
       }
       for (const b of drawerContent.querySelectorAll("button[data-load]")) {
         b.addEventListener("click", async () => {
+          AncientAudio.play("click");
+          hideTurnBrief();
           await apiPost("/api/action/load", { slot: b.dataset.load });
           dlgDrawer.close();
         });
@@ -2490,6 +2553,7 @@
   const launcherEl = document.getElementById("launcher-overlay");
 
   function openLauncher() {
+    hideTurnBrief();
     document.body.classList.add("in-launcher");
     launcherEl.classList.remove("hidden");
     renderLauncher();
@@ -2595,6 +2659,215 @@
 
   document.getElementById("btn-open-launcher").addEventListener("click", openLauncher);
 
+  // ── 7.8 非阻塞「上回军政简报」悬浮卡 & 全局单键快捷键体系 ──
+  const turnBriefEl = document.getElementById("turn-brief-card");
+  const dlgShortcuts = document.getElementById("dlg-shortcuts");
+  const supportsPopover = Boolean(turnBriefEl && typeof turnBriefEl.showPopover === "function");
+
+  function isTurnBriefOpen() {
+    if (!turnBriefEl) return false;
+    if (supportsPopover) {
+      try { return turnBriefEl.matches(":popover-open"); } catch (_) {}
+    }
+    return turnBriefEl.classList.contains("is-open");
+  }
+
+  function hideTurnBrief() {
+    if (!turnBriefEl) return;
+    if (supportsPopover) {
+      try { if (turnBriefEl.matches(":popover-open")) turnBriefEl.hidePopover(); } catch (_) {}
+    }
+    turnBriefEl.classList.remove("is-open");
+  }
+
+  function showTurnBrief(report) {
+    if (!turnBriefEl || !report) return;
+    const d = report.deltas || {};
+    document.getElementById("tb-period").textContent =
+      `${report.prev_date || ""} → ${report.new_date || ""}（${report.season || ""} · 第${report.new_turn || ""}回）`;
+
+    const fmtDelta = (val, suffix = "", invertGood = false) => {
+      const n = Number(val || 0);
+      if (n === 0) return { text: `0${suffix}`, cls: "" };
+      const sign = n > 0 ? "+" : "";
+      const isGood = invertGood ? n < 0 : n > 0;
+      return { text: `${sign}${n.toLocaleString()}${suffix}`, cls: isGood ? "pos" : "neg" };
+    };
+
+    const items = [
+      { k: "兵力变化", ...fmtDelta(d.troops) },
+      { k: "粮草净变", ...fmtDelta(d.grain) },
+      { k: "钱帛入库", ...fmtDelta(d.coins, "贯"), sub: d.tax ? `商税 +${d.tax}` : "" },
+      { k: "民心起伏", ...fmtDelta(d.morale, "%") },
+      { k: "敌军压力", ...fmtDelta(d.pressure, "", true) },
+      { k: "治境人口", ...fmtDelta(d.population) },
+    ];
+    document.getElementById("tb-deltas").innerHTML = items.map((it) => `
+      <div class="tb-delta-box">
+        <span class="dk">${esc(it.k)}</span>
+        <span class="dv ${it.cls}">${esc(it.text)}</span>
+        ${it.sub ? `<span class="ds">${esc(it.sub)}</span>` : ""}
+      </div>
+    `).join("");
+
+    const evWrap = document.getElementById("tb-events");
+    const newEvs = report.new_events || [];
+    if (newEvs.length) {
+      evWrap.hidden = false;
+      evWrap.innerHTML = `<span style="font-size:11px;color:#f5c8be;font-weight:700;">新抵奏折：</span>` +
+        newEvs.map((t) => `<button type="button" class="tb-ev-btn">${esc(t)}</button>`).join("");
+      for (const btn of evWrap.querySelectorAll(".tb-ev-btn")) {
+        btn.addEventListener("click", () => {
+          hideTurnBrief();
+          openMemorialModal();
+        });
+      }
+    } else {
+      evWrap.hidden = true;
+      evWrap.innerHTML = "";
+    }
+
+    const highs = (report.highlights || []).slice(-6);
+    const ul = document.getElementById("tb-highlights");
+    ul.innerHTML = highs.map((line) => {
+      const clean = String(line).replace(/^【[^】]+】/, "");
+      const isAlert = /告急|失守|粮荒|冻伤|背刺|进攻|报复|压境|减损/.test(clean);
+      const isGood = /克复|击退|攻占|屯田|练兵|商税|农桑|入录|归队/.test(clean);
+      const cls = isAlert ? "alert" : (isGood ? "good" : "");
+      return `<li class="${cls}">${esc(clean)}</li>`;
+    }).join("") || `<li>本回合军政平稳，无额外异动。</li>`;
+
+    if (supportsPopover) {
+      try { if (!turnBriefEl.matches(":popover-open")) turnBriefEl.showPopover(); } catch (_) {}
+    }
+    turnBriefEl.classList.add("is-open");
+  }
+
+  function toggleTurnBrief() {
+    if (!SNAP || !SNAP.last_turn_report) {
+      showToast("本局尚无上回军政简报（结束首个回合后生成）。");
+      return;
+    }
+    if (isTurnBriefOpen()) hideTurnBrief();
+    else showTurnBrief(SNAP.last_turn_report);
+  }
+
+  document.getElementById("btn-tb-close")?.addEventListener("click", hideTurnBrief);
+  document.getElementById("btn-turn-brief")?.addEventListener("click", () => {
+    AncientAudio.play("click");
+    toggleTurnBrief();
+  });
+
+  function openShortcutsModal() {
+    if (!dlgShortcuts) return;
+    if (dlgShortcuts.open) dlgShortcuts.close();
+    else {
+      closeAllModals();
+      dlgShortcuts.showModal();
+    }
+  }
+  document.getElementById("btn-shortcuts")?.addEventListener("click", () => {
+    AncientAudio.play("click");
+    openShortcutsModal();
+  });
+  document.getElementById("btn-shortcuts-close")?.addEventListener("click", () => dlgShortcuts?.close());
+
+  function closeAllModals(exceptDlg = null) {
+    for (const d of document.querySelectorAll("dialog[open]")) {
+      if (d !== exceptDlg) d.close();
+    }
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (!launcherEl.classList.contains("hidden")) return;
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable) return;
+
+    const k = e.key;
+    const low = k.toLowerCase();
+    const anyModalOpen = Boolean(document.querySelector("dialog[open]"));
+
+    if (k === "Escape" && !anyModalOpen && isTurnBriefOpen()) {
+      hideTurnBrief();
+      return;
+    }
+    if (k === "?" || low === "h") {
+      e.preventDefault();
+      AncientAudio.play("click");
+      openShortcutsModal();
+      return;
+    }
+    const dockMap = {
+      "1": ["generals", dlgGenerals],
+      "2": ["governance", dlgGovernance],
+      "3": ["economy", dlgTreasury],
+      "4": ["politics", dlgPolitics],
+      "5": ["chronicle", dlgChronicle],
+    };
+    if (dockMap[k]) {
+      e.preventDefault();
+      AncientAudio.play("click");
+      const [name, targetDlg] = dockMap[k];
+      if (targetDlg && targetDlg.open) targetDlg.close();
+      else {
+        closeAllModals();
+        openDrawer(name);
+      }
+      return;
+    }
+    if (low === "s") {
+      e.preventDefault();
+      AncientAudio.play("click");
+      if (dlgStrategy.open) dlgStrategy.close();
+      else {
+        closeAllModals();
+        openStrategyModal();
+      }
+      return;
+    }
+    if (low === "m") {
+      e.preventDefault();
+      AncientAudio.play("click");
+      if (dlgMemorial.open) dlgMemorial.close();
+      else {
+        closeAllModals();
+        openMemorialModal();
+      }
+      return;
+    }
+    if (low === "f") {
+      e.preventDefault();
+      AncientAudio.play("click");
+      if (dlgDrawer.open && activeDrawer === "frontier") dlgDrawer.close();
+      else {
+        closeAllModals();
+        openDrawer("frontier");
+      }
+      return;
+    }
+    if (low === "b") {
+      e.preventDefault();
+      AncientAudio.play("click");
+      toggleTurnBrief();
+      return;
+    }
+    if (low === "r" && !anyModalOpen) {
+      e.preventDefault();
+      AncientAudio.play("click");
+      resetMapView();
+      return;
+    }
+    if (k === " " && !anyModalOpen && tag !== "BUTTON") {
+      const campBtn = document.getElementById("btn-campaign");
+      if (campBtn && !campBtn.disabled) {
+        e.preventDefault();
+        AncientAudio.play("click");
+        openBattleModal();
+      }
+    }
+  });
+
   // ── 8. 按钮绑定与启动加载 ──
   for (const b of document.querySelectorAll(".dock-btn")) {
     b.addEventListener("click", () => {
@@ -2611,11 +2884,13 @@
     clearMarchRoute();
     const res = await apiPost("/api/action/end_turn", {});
     if (res.ended && res.ending) {
+      hideTurnBrief();
       showToast(`【结局】${res.ending}`, false);
       showCeremony("青史留名", res.ending, "victory");
       openChronicleModal();
     } else if (SNAP && SNAP.state) {
       showCeremony(SNAP.state["日期"] || "新回合", `${SNAP.state["季节"] || ""} · 第 ${SNAP.state["回合"]}/${SNAP.state["总回合"]} 回合`, "turn");
+      if (res.turn_report) showTurnBrief(res.turn_report);
     }
   });
 
